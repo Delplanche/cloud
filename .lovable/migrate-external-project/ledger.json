@@ -1,0 +1,22 @@
+{
+  "source": "github:Delplanche/cloud@main",
+  "capabilities": [
+    {"capability": "code", "source": "TanStack Start site: pages, i18n (en/nl/fr), components, styles", "outcome": "migrate", "status": "in_progress", "next_action": "copy and verify build"},
+    {"capability": "schema", "source": "none (no database; supabase/config.toml holds only an unused project id)", "outcome": "not_applicable", "status": "verified", "next_action": null},
+    {"capability": "records", "source": "none", "outcome": "not_applicable", "status": "verified", "next_action": null},
+    {"capability": "auth identities", "source": "none", "outcome": "not_applicable", "status": "verified", "next_action": null},
+    {"capability": "authorization", "source": "MAIL_SELFTEST_TOKEN guards /api/public/mail-selftest", "outcome": "preserve", "status": "in_progress", "next_action": "needs MAIL_SELFTEST_TOKEN secret"},
+    {"capability": "uploaded file bytes", "source": "static files in public/ (fonts, og images, icons, .well-known)", "outcome": "migrate", "status": "in_progress", "next_action": "copy"},
+    {"capability": "external provider: Brevo email", "source": "src/lib/brevo.server.ts (HTTP API)", "outcome": "preserve", "status": "in_progress", "next_action": "needs BREVO_API_KEY, MAIL_FROM, MAIL_TO (optional MAIL_FROM_NAME)"},
+    {"capability": "external provider: kChat webhook", "source": "src/lib/kchat.server.ts", "outcome": "preserve", "status": "in_progress", "next_action": "needs KCHAT_WEBHOOK_URL"},
+    {"capability": "SMTP via nodemailer", "source": "src/lib/mailer.server.ts (unused dead code; needs TCP sockets)", "outcome": "dropped", "status": "accepted_pending_user", "next_action": "not imported anywhere; hosting runtime has no SMTP sockets. Brevo path covers sending."},
+    {"capability": "public endpoints", "source": "/api/public/contact, /api/contact, /api/public/health, /api/public/mail-selftest, /sitemap.xml, /go/$target, /cloud/$target", "outcome": "preserve", "status": "in_progress", "next_action": "verify responses"},
+    {"capability": "callbacks/webhooks", "source": "none inbound", "outcome": "not_applicable", "status": "verified", "next_action": null},
+    {"capability": "schedules", "source": "none", "outcome": "not_applicable", "status": "verified", "next_action": null},
+    {"capability": "edge rate limit", "source": "src/middleware.ts (Vercel Edge Middleware)", "outcome": "kept as file, inert off Vercel", "status": "noted", "next_action": "in-handler limiter in anti-abuse.server.ts still applies"},
+    {"capability": "secrets", "source": "BREVO_API_KEY, MAIL_FROM, MAIL_TO, MAIL_FROM_NAME, KCHAT_WEBHOOK_URL, MAIL_SELFTEST_TOKEN, SEO_BASE_URL(script only)", "outcome": "request via secret form", "status": "pending", "next_action": "user adds values"},
+    {"capability": "cutover", "source": "live at cloud-dlp.vercel.app / delplanche.cloud on Vercel", "outcome": "user decision", "status": "pending", "next_action": "publish here and move domain when ready"},
+    {"capability": "CI / e2e tooling", "source": ".github/workflows, playwright, lighthouse, Dockerfile, vercel.json", "outcome": "files kept", "status": "noted", "next_action": "@lhci/cli not installed locally"},
+    {"capability": "verification", "source": "-", "outcome": "-", "status": "pending", "next_action": "build, tests, browse routes"}
+  ]
+}

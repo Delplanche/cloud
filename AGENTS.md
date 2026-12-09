@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- No database or Supabase: the site is stateless and `scripts/verify-deps.mjs` bans Supabase packages. Why: contact intake only relays to Brevo and kChat.
+- Email goes out through the Brevo HTTP API (`src/lib/brevo.server.ts`), never SMTP/nodemailer. Why: the hosting runtime has no TCP sockets.
+- Every page lives under `/$lang/...` (en, nl, fr) with copy in `src/i18n/`. Why: all three languages must stay in step.
+- Unit tests live in `tests/*.test.ts` and `src/test/`; `tests/e2e/` is Playwright and excluded from vitest. Why: e2e needs a running site.
+- Keep `nitro: isVercel ? ...` in `vite.config.ts` and `vercel.json`. Why: the repo also deploys to Vercel.
