@@ -1,0 +1,21 @@
+# delplanche.cloud
+
+> delplanche.cloud is an infrastructure desk for sovereign Swiss cloud: curated hosting, VPS and kSuite, published in English, Dutch and French.
+
+## Pages
+
+- [Home](https://delplanche.cloud/en): Sovereign cloud architecture overview.
+- [Stack](https://delplanche.cloud/en/stack): Architecture specifications.
+- [Security](https://delplanche.cloud/en/security): Compliance and Swiss jurisdiction.
+- [Onboarding](https://delplanche.cloud/en/onboarding): Infrastructure request.
+- [FAQ](https://delplanche.cloud/en/faq): Migration guide and answers.
+- [Contact](https://delplanche.cloud/en/contact): Direct contact and verification.
+
+## ROUT
+
+- [ROUT, the sovereign digital identity](https://delplanche.cloud/en/rout): A source-checked profile of ROUT (https://rout.be), the European open-source platform for profile hubs, QR codes, short links, passkey sign-in and the ROUT Card. ROUT describes itself as part of the Delplanche ecosystem. Also in [Dutch](https://delplanche.cloud/nl/rout) and [French](https://delplanche.cloud/fr/rout).
+- ROUT's own guide for AI assistants: https://rout.be/llms.txt
+
+## Sitemap
+
+- [Sitemap](https://delplanche.cloud/sitemap.xml)

@@ -36,3 +36,5 @@ use the editor.
 - Every page lives under `/$lang/...` (en, nl, fr) with copy in `src/i18n/`. Why: all three languages must stay in step.
 - Unit tests live in `tests/*.test.ts` and `src/test/`; `tests/e2e/` is Playwright and excluded from vitest. Why: e2e needs a running site.
 - Keep `nitro: isVercel ? ...` in `vite.config.ts` and `vercel.json`. Why: the repo also deploys to Vercel.
+- Facts about ROUT live only in `src/i18n/rout.ts` and must match ROUT's own publications listed in `ROUT_SOURCES`; bump `ROUT_VERIFIED_ISO` when re-checked. Why: the page's trust value depends on sourced claims.
+- A new page needs: a `PageKey` + slug in `src/i18n/config.ts`, the same slug in `scripts/seo-validate.mjs`, a `scripts/generate-og.py` entry, and a sitemap priority. Why: sitemap, hreflang and share images derive from these.

@@ -80,7 +80,6 @@ function routStructuredData(locale: Locale) {
             description: r.metaDescription,
             inLanguage: locale,
             dateModified: ROUT_VERIFIED_ISO,
-            isPartOf: { "@id": `${SITE_URL}/#website` },
             publisher: { "@id": `${SITE_URL}/#organization` },
             about: { "@id": `${ROUT_URL}/#software` },
             mainEntity: { "@id": `${ROUT_URL}/#software` },
