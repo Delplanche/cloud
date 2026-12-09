@@ -25,6 +25,7 @@ const SLUGS = {
   onboarding: { en: "onboarding", nl: "onboarding", fr: "integration" },
   faq: { en: "faq", nl: "faq", fr: "faq" },
   gateway: { en: "gateway", nl: "gateway", fr: "gateway" },
+  rout: { en: "rout", nl: "rout", fr: "rout" },
   contact: { en: "contact", nl: "contact", fr: "contact" },
   legal: { en: "legal", nl: "juridisch", fr: "mentions-legales" },
   privacy: { en: "privacy", nl: "privacy", fr: "confidentialite" },

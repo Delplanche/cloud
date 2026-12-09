@@ -6,6 +6,7 @@ import {
   ogImageMeta,
   pageFromSlug,
   toLocale,
+  type Locale,
   type PageKey,
 } from "@/i18n/config";
 import { getDict } from "@/i18n";
@@ -18,6 +19,8 @@ import { LegalPage } from "@/components/pages/LegalPage";
 import { PrivacyPage } from "@/components/pages/PrivacyPage";
 import { FaqPage } from "@/components/pages/FaqPage";
 import { GatewayPage } from "@/components/pages/GatewayPage";
+import { RoutPage } from "@/components/pages/RoutPage";
+import { ROUT_REPO_URL, ROUT_URL, ROUT_VERIFIED_ISO, getRoutDict } from "@/i18n/rout";
 
 export const Route = createFileRoute("/$lang/$slug")({
   beforeLoad: ({ params }) => {
@@ -37,7 +40,9 @@ export const Route = createFileRoute("/$lang/$slug")({
         ? { title: extra.faq.metaTitle, description: extra.faq.metaDescription }
         : page === "gateway"
           ? { title: extra.gateway.metaTitle, description: extra.gateway.metaDescription }
-          : getDict(locale).meta[page as Exclude<PageKey, "home" | "faq" | "gateway">];
+          : page === "rout"
+            ? { title: getRoutDict(locale).metaTitle, description: getRoutDict(locale).metaDescription }
+            : getDict(locale).meta[page as Exclude<PageKey, "home" | "faq" | "gateway" | "rout">];
 
     return {
       meta: [
@@ -51,10 +56,65 @@ export const Route = createFileRoute("/$lang/$slug")({
         ...ogImageMeta(page, locale, meta.title),
       ],
       links: alternateLinks(locale, page),
+      ...(page === "rout" ? { scripts: routStructuredData(locale) } : {}),
     };
   },
   component: SlugRoute,
 });
+
+/** Structured data for the ROUT page: what the page is about, in a form search engines and AI assistants can read. */
+function routStructuredData(locale: Locale) {
+  const r = getRoutDict(locale);
+  const url = `${SITE_URL}${localePath(locale, "rout")}`;
+  return [
+    {
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "AboutPage",
+            "@id": `${url}#page`,
+            url,
+            name: r.metaTitle,
+            description: r.metaDescription,
+            inLanguage: locale,
+            dateModified: ROUT_VERIFIED_ISO,
+            isPartOf: { "@id": `${SITE_URL}/#website` },
+            publisher: { "@id": `${SITE_URL}/#organization` },
+            about: { "@id": `${ROUT_URL}/#software` },
+            mainEntity: { "@id": `${ROUT_URL}/#software` },
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": `${ROUT_URL}/#software`,
+            name: "ROUT",
+            url: ROUT_URL,
+            description: r.lead,
+            applicationCategory: "SecurityApplication",
+            operatingSystem: "Web",
+            license: "https://www.gnu.org/licenses/agpl-3.0.html",
+            codeRepository: ROUT_REPO_URL,
+            sameAs: [ROUT_REPO_URL],
+            offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: "delplanche.cloud",
+                item: `${SITE_URL}${localePath(locale, "home")}`,
+              },
+              { "@type": "ListItem", position: 2, name: "ROUT", item: url },
+            ],
+          },
+        ],
+      }),
+    },
+  ];
+}
 
 function SlugRoute() {
   const { lang, slug } = Route.useParams();
@@ -73,6 +133,8 @@ function SlugRoute() {
       return <FaqPage locale={locale} />;
     case "gateway":
       return <GatewayPage locale={locale} />;
+    case "rout":
+      return <RoutPage locale={locale} />;
     case "contact":
       return <ContactPage t={t} />;
     case "legal":
