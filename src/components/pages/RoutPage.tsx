@@ -56,6 +56,10 @@ export function RoutPage({ locale }: { locale: Locale }) {
 
   return (
     <PageShellLite index={r.index} title={r.title} lead={r.lead}>
+      <aside className="max-w-3xl border-l-2 border-moss py-1 pl-5 text-sm leading-relaxed text-ebony">
+        {r.disclosure}
+      </aside>
+
       <section>
         <SectionTitle index={idx(r.glance.label)} title={r.glance.title} />
         <dl className="mt-8 divide-y divide-gridline border-y border-gridline">
