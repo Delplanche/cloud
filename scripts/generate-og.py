@@ -157,6 +157,12 @@ PAGES = {
         "nl": ("Toegang", "Client Gateway", "Directe toegang tot je mail, drive, controlepaneel en supportdesk."),
         "fr": ("Accès", "Portail Client", "Accès direct à votre messagerie, drive, panneau de contrôle et support."),
     },
+    "rout": {
+        "accent": MOSS,
+        "en": ("Profile / ROUT", "ROUT, the sovereign digital identity", "Profile hub, QR codes, short links, passkey sign-in and the ROUT Card. Open source, European."),
+        "nl": ("Profiel / ROUT", "ROUT, de soevereine digitale identiteit", "Profielhub, QR-codes, korte links, inloggen met passkeys en de ROUT Card. Open source, Europees."),
+        "fr": ("Profil / ROUT", "ROUT, l'identité numérique souveraine", "Hub de profil, QR codes, liens courts, connexion par passkeys et ROUT Card. Open source, européen."),
+    },
     "legal": {
         "accent": EBONY,
         "en": ("Legal", "Legal Impressum", "Publisher identification, jurisdiction and liability statement."),

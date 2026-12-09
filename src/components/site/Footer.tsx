@@ -1,6 +1,7 @@
 import { BrandMark } from "@/components/site/TopNav";
 import { CopyAction } from "@/components/site/CopyAction";
 import { LocaleLink, useDict, useLocale } from "@/i18n";
+import { getRoutDict } from "@/i18n/rout";
 import { getExtraDict } from "@/i18n/extra";
 import type { PageKey } from "@/i18n/config";
 import { Arrow, actionClass } from "@/components/site/Layout";
@@ -62,6 +63,7 @@ export function Footer() {
         { label: t.onboardingPage.title, page: "onboarding" },
         { label: getExtraDict(locale).faq.title, page: "faq" },
         { label: getExtraDict(locale).gateway.title, page: "gateway" },
+        { label: getRoutDict(locale).footerLabel, page: "rout" },
         { label: t.contactPage.title, page: "contact" },
       ],
     },
