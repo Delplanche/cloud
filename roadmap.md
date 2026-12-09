@@ -4,3 +4,5 @@
 - [x] Restore `src/lib/mailer.server.ts` + nodemailer for a 1:1 copy
 - [x] Research ROUT (rout.be, Routbe/routbe-main-website) and build an extensive, dedicated ROUT page in en/nl/fr with SEO/GEO structure (structured data, sitemap, nav/footer link)
 - [ ] Contact form secrets (BREVO_API_KEY, MAIL_FROM, MAIL_TO, KCHAT_WEBHOOK_URL) — waits on the user filling the secure form
+- [ ] ROUT knowledge centre: ten in-depth pages under /{lang}/rout/{topic} in en/nl/fr (content, route, structured data, sitemap, share images, llms files, tests)
+- [ ] Name the founder as author on all ROUT pages (byline + structured data)
