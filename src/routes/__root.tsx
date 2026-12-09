@@ -171,6 +171,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           name: "delplanche.cloud",
           alternateName: "Delplanche Cloud Solutions",
           url: "https://delplanche.cloud",
+          // Same person identifier ROUT publishes, so both sites point at one founder.
+          founder: {
+            "@type": "Person",
+            "@id": "https://rout.be/#founder",
+            name: "Jona Zeno Delplanche",
+          },
           logo: {
             "@type": "ImageObject",
             url: "https://delplanche.cloud/logo.png",

@@ -20,7 +20,16 @@ import { PrivacyPage } from "@/components/pages/PrivacyPage";
 import { FaqPage } from "@/components/pages/FaqPage";
 import { GatewayPage } from "@/components/pages/GatewayPage";
 import { RoutPage } from "@/components/pages/RoutPage";
-import { ROUT_REPO_URL, ROUT_URL, ROUT_VERIFIED_ISO, getRoutDict } from "@/i18n/rout";
+import {
+  ROUT_FOUNDER_ID,
+  ROUT_FOUNDER_NAME,
+  ROUT_ORG_ID,
+  ROUT_PROFILES,
+  ROUT_REPO_URL,
+  ROUT_URL,
+  ROUT_VERIFIED_ISO,
+  getRoutDict,
+} from "@/i18n/rout";
 
 export const Route = createFileRoute("/$lang/$slug")({
   beforeLoad: ({ params }) => {
@@ -81,8 +90,28 @@ function routStructuredData(locale: Locale) {
             inLanguage: locale,
             dateModified: ROUT_VERIFIED_ISO,
             publisher: { "@id": `${SITE_URL}/#organization` },
-            about: { "@id": `${ROUT_URL}/#software` },
-            mainEntity: { "@id": `${ROUT_URL}/#software` },
+            author: { "@id": ROUT_FOUNDER_ID },
+            about: [{ "@id": ROUT_ORG_ID }, { "@id": `${ROUT_URL}/#software` }],
+            mainEntity: { "@id": ROUT_ORG_ID },
+          },
+          {
+            "@type": "Organization",
+            "@id": ROUT_ORG_ID,
+            name: "ROUT",
+            url: ROUT_URL,
+            logo: `${ROUT_URL}/icon-512.png`,
+            description: r.metaDescription,
+            founder: { "@id": ROUT_FOUNDER_ID },
+            foundingLocation: { "@type": "Place", name: "Brussels, Belgium" },
+            sameAs: [...ROUT_PROFILES],
+          },
+          {
+            "@type": "Person",
+            "@id": ROUT_FOUNDER_ID,
+            name: ROUT_FOUNDER_NAME,
+            url: SITE_URL,
+            jobTitle: "Founder",
+            worksFor: [{ "@id": ROUT_ORG_ID }, { "@id": `${SITE_URL}/#organization` }],
           },
           {
             "@type": "SoftwareApplication",
@@ -95,6 +124,8 @@ function routStructuredData(locale: Locale) {
             license: "https://www.gnu.org/licenses/agpl-3.0.html",
             codeRepository: ROUT_REPO_URL,
             sameAs: [ROUT_REPO_URL],
+            publisher: { "@id": ROUT_ORG_ID },
+            author: { "@id": ROUT_FOUNDER_ID },
             offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
           },
           {

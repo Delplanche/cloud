@@ -10,6 +10,16 @@ export const ROUT_URL = "https://rout.be";
 export const ROUT_REPO_URL = "https://github.com/Routbe/routbe-main-website";
 export const ROUT_VERIFIED_ISO = "2026-12-09";
 
+/** Identifiers ROUT uses in its own structured data, reused so both sites describe the same entities. */
+export const ROUT_ORG_ID = `${ROUT_URL}/#org`;
+export const ROUT_FOUNDER_ID = `${ROUT_URL}/#founder`;
+export const ROUT_FOUNDER_NAME = "Jona Zeno Delplanche";
+export const ROUT_PROFILES = [
+  "https://github.com/routbe",
+  "https://bsky.app/profile/rout.be",
+  "https://mastodon.social/@routbe",
+] as const;
+
 export const ROUT_PRODUCTS = [
   { name: "ROUT Profiles", href: `${ROUT_URL}/discover/profiles` },
   { name: "ROUT QR Studio", href: `${ROUT_URL}/discover/qr-studio` },
@@ -39,6 +49,8 @@ export const ROUT_SOURCES = [
   `${ROUT_URL}/llms.txt`,
   `${ROUT_URL}/press`,
   `${ROUT_URL}/manifesto`,
+  `${ROUT_URL}/terms`,
+  `${ROUT_URL}/privacy`,
   ROUT_REPO_URL,
 ] as const;
 
@@ -53,6 +65,7 @@ export type RoutDict = {
   title: string;
   lead: string;
   updated: string;
+  disclosure: string;
   glance: Block & { rows: [string, string][] };
   what: RoutProse;
   products: Block & { items: string[]; open: string };
@@ -79,12 +92,17 @@ const en: RoutDict = {
   title: "ROUT, the sovereign digital identity",
   lead: "ROUT (rout.be) is a European, open-source platform for digital identity: one place for a profile hub, QR codes and short links, passwordless sign-in and a card in your wallet. This page brings together what ROUT publishes about itself, with a link to every source.",
   updated: "Facts last checked against rout.be on 9 December 2026",
+  disclosure: "Transparency: ROUT and delplanche.cloud have the same founder, Jona Zeno Delplanche. This is a first-party profile, and every statement links to a public source you can check.",
   glance: {
     label: "At a glance",
-    title: "ROUT in ten facts",
+    title: "ROUT in twelve facts",
     rows: [
       ["Name", "ROUT"],
       ["Website", "rout.be"],
+      ["Oprichter", "Jona Zeno Delplanche, die ook delplanche.cloud uitgeeft"],
+      ["Gevestigd in", "Brussel, België; beheerd door een natuurlijke persoon onder Belgisch recht"],
+      ["Founder", "Jona Zeno Delplanche, who also publishes delplanche.cloud"],
+      ["Based in", "Brussels, Belgium; operated by a natural person under Belgian law"],
       [
         "What it is",
         "A sovereign digital identity platform: profile hub, QR codes, short links, sign-in provider and wallet card",
@@ -248,8 +266,10 @@ const en: RoutDict = {
     label: "Ecosystem",
     title: "ROUT and delplanche.cloud",
     paragraphs: [
+      "ROUT was founded by Jona Zeno Delplanche, who also publishes delplanche.cloud. ROUT names him as founder in its own structured data and points to delplanche.cloud as his website, so the link between the two is declared on both sides.",
+      "ROUT's terms describe it as an independent developer infrastructure project operated by a natural person established in Brussels, Belgium, rather than through a separate company. Its privacy policy names that creator as data controller, with the Belgian Data Protection Authority as supervisory authority.",
       "ROUT describes itself as part of the Delplanche ecosystem, and its ecosystem page names delplanche.cloud directly: the shared vision favours open protocols and independent hosting.",
-      "The two are sister projects with different jobs. delplanche.cloud is an infrastructure desk for Swiss hosting, VPS and kSuite. ROUT is the identity layer: profiles, sign-in, QR codes and cards. They even share suppliers such as Infomaniak and Brevo.",
+      "The two are sister projects with one founder and different jobs. delplanche.cloud is an infrastructure desk for Swiss hosting, VPS and kSuite. ROUT is the identity layer: profiles, sign-in, QR codes and cards. They even share suppliers such as Infomaniak and Brevo.",
       "ROUT adds an honest caveat that we repeat here: this relationship does not prove that every underlying supplier has identical legal or technical properties.",
     ],
   },
@@ -299,8 +319,12 @@ const en: RoutDict = {
         a: "Yes. ROUT offers a Model Context Protocol server, an llms.txt guide and machine-readable profiles. An agent can prepare a workspace, but a human has to claim it, and publishing always stays a human step.",
       },
       {
+        q: "Who is behind ROUT?",
+        a: "ROUT was founded by Jona Zeno Delplanche and is operated from Brussels, Belgium. Its terms describe it as an independent developer infrastructure project run by a natural person rather than a separate company, governed by Belgian law.",
+      },
+      {
         q: "How are ROUT and delplanche.cloud related?",
-        a: "ROUT describes itself as part of the Delplanche ecosystem. delplanche.cloud handles Swiss hosting and infrastructure; ROUT handles identity, profiles, QR codes and sign-in.",
+        a: "They share a founder, Jona Zeno Delplanche, and ROUT describes itself as part of the Delplanche ecosystem. delplanche.cloud handles Swiss hosting and infrastructure; ROUT handles identity, profiles, QR codes and sign-in.",
       },
     ],
   },
@@ -324,6 +348,8 @@ const en: RoutDict = {
       "llms.txt for AI assistants",
       "Brand and press kit",
       "Manifesto",
+      "Terms of service",
+      "Privacy policy",
       "Source code on GitHub",
     ],
   },
@@ -346,9 +372,10 @@ const nl: RoutDict = {
   title: "ROUT, de soevereine digitale identiteit",
   lead: "ROUT (rout.be) is een Europees open-source platform voor digitale identiteit: één plek voor een profielhub, QR-codes en korte links, inloggen zonder wachtwoord en een kaart in je wallet. Deze pagina bundelt wat ROUT over zichzelf publiceert, met een link naar elke bron.",
   updated: "Feiten laatst gecontroleerd op rout.be op 9 december 2026",
+  disclosure: "Transparantie: ROUT en delplanche.cloud hebben dezelfde oprichter, Jona Zeno Delplanche. Dit is een profiel uit eerste hand, en elke uitspraak verwijst naar een openbare bron die je kunt nakijken.",
   glance: {
     label: "In het kort",
-    title: "ROUT in tien feiten",
+    title: "ROUT in twaalf feiten",
     rows: [
       ["Naam", "ROUT"],
       ["Website", "rout.be"],
@@ -515,8 +542,10 @@ const nl: RoutDict = {
     label: "Ecosysteem",
     title: "ROUT en delplanche.cloud",
     paragraphs: [
+      "ROUT is opgericht door Jona Zeno Delplanche, die ook delplanche.cloud uitgeeft. ROUT noemt hem als oprichter in zijn eigen gestructureerde gegevens en verwijst naar delplanche.cloud als zijn website; de band is dus aan beide kanten verklaard.",
+      "De voorwaarden van ROUT omschrijven het als een onafhankelijk infrastructuurproject voor developers, beheerd door een natuurlijke persoon gevestigd in Brussel, België, en niet via een aparte vennootschap. Het privacybeleid noemt die maker als verwerkingsverantwoordelijke, met de Belgische Gegevensbeschermingsautoriteit als toezichthouder.",
       "ROUT omschrijft zichzelf als onderdeel van het Delplanche-ecosysteem en noemt delplanche.cloud rechtstreeks op zijn ecosysteempagina: de gedeelde visie kiest voor open protocollen en onafhankelijke hosting.",
-      "Het zijn zusterprojecten met een andere taak. delplanche.cloud is een infrastructuurdesk voor Zwitserse hosting, VPS en kSuite. ROUT is de identiteitslaag: profielen, inloggen, QR-codes en kaarten. Ze delen zelfs leveranciers zoals Infomaniak en Brevo.",
+      "Het zijn zusterprojecten met één oprichter en een andere taak. delplanche.cloud is een infrastructuurdesk voor Zwitserse hosting, VPS en kSuite. ROUT is de identiteitslaag: profielen, inloggen, QR-codes en kaarten. Ze delen zelfs leveranciers zoals Infomaniak en Brevo.",
       "ROUT voegt een eerlijke kanttekening toe die we hier herhalen: deze relatie bewijst niet dat elke onderliggende leverancier dezelfde juridische of technische eigenschappen heeft.",
     ],
   },
@@ -566,8 +595,12 @@ const nl: RoutDict = {
         a: "Ja. ROUT biedt een Model Context Protocol-server, een llms.txt-gids en machineleesbare profielen. Een agent kan een workspace voorbereiden, maar een mens moet die claimen, en publiceren blijft altijd een menselijke stap.",
       },
       {
+        q: "Wie zit er achter ROUT?",
+        a: "ROUT is opgericht door Jona Zeno Delplanche en wordt beheerd vanuit Brussel, België. De voorwaarden omschrijven het als een onafhankelijk infrastructuurproject voor developers dat door een natuurlijke persoon wordt gerund en niet door een aparte vennootschap, onder Belgisch recht.",
+      },
+      {
         q: "Wat is de band tussen ROUT en delplanche.cloud?",
-        a: "ROUT omschrijft zichzelf als onderdeel van het Delplanche-ecosysteem. delplanche.cloud verzorgt Zwitserse hosting en infrastructuur; ROUT verzorgt identiteit, profielen, QR-codes en inloggen.",
+        a: "Ze delen een oprichter, Jona Zeno Delplanche, en ROUT omschrijft zichzelf als onderdeel van het Delplanche-ecosysteem. delplanche.cloud verzorgt Zwitserse hosting en infrastructuur; ROUT verzorgt identiteit, profielen, QR-codes en inloggen.",
       },
     ],
   },
@@ -591,6 +624,8 @@ const nl: RoutDict = {
       "llms.txt voor AI-assistenten",
       "Merk- en persmap",
       "Manifest",
+      "Gebruiksvoorwaarden",
+      "Privacybeleid",
       "Broncode op GitHub",
     ],
   },
@@ -613,12 +648,15 @@ const fr: RoutDict = {
   title: "ROUT, l'identité numérique souveraine",
   lead: "ROUT (rout.be) est une plateforme européenne et open source d'identité numérique : un seul endroit pour un hub de profil, des QR codes et des liens courts, une connexion sans mot de passe et une carte dans votre wallet. Cette page rassemble ce que ROUT publie sur lui-même, avec un lien vers chaque source.",
   updated: "Faits vérifiés pour la dernière fois sur rout.be le 9 décembre 2026",
+  disclosure: "Transparence : ROUT et delplanche.cloud ont le même fondateur, Jona Zeno Delplanche. Il s'agit d'un profil de première main, et chaque affirmation renvoie à une source publique vérifiable.",
   glance: {
     label: "En bref",
-    title: "ROUT en dix faits",
+    title: "ROUT en douze faits",
     rows: [
       ["Nom", "ROUT"],
       ["Site web", "rout.be"],
+      ["Fondateur", "Jona Zeno Delplanche, qui édite aussi delplanche.cloud"],
+      ["Établi à", "Bruxelles, Belgique ; exploité par une personne physique sous droit belge"],
       [
         "Ce que c'est",
         "Une plateforme d'identité numérique souveraine : hub de profil, QR codes, liens courts, fournisseur de connexion et carte wallet",
@@ -782,8 +820,10 @@ const fr: RoutDict = {
     label: "Écosystème",
     title: "ROUT et delplanche.cloud",
     paragraphs: [
+      "ROUT a été fondé par Jona Zeno Delplanche, qui édite aussi delplanche.cloud. ROUT le nomme comme fondateur dans ses propres données structurées et renvoie vers delplanche.cloud comme son site ; le lien est donc déclaré des deux côtés.",
+      "Les conditions de ROUT le décrivent comme un projet indépendant d'infrastructure pour développeurs, exploité par une personne physique établie à Bruxelles, en Belgique, et non par une société distincte. Sa politique de confidentialité désigne ce créateur comme responsable du traitement, avec l'Autorité de protection des données belge comme autorité de contrôle.",
       "ROUT se décrit comme faisant partie de l'écosystème Delplanche et cite directement delplanche.cloud sur sa page écosystème : la vision commune privilégie les protocoles ouverts et l'hébergement indépendant.",
-      "Ce sont des projets frères aux rôles différents. delplanche.cloud est un bureau d'infrastructure pour l'hébergement suisse, les VPS et kSuite. ROUT est la couche d'identité : profils, connexion, QR codes et cartes. Ils partagent même des fournisseurs comme Infomaniak et Brevo.",
+      "Ce sont des projets frères, avec un même fondateur et des rôles différents. delplanche.cloud est un bureau d'infrastructure pour l'hébergement suisse, les VPS et kSuite. ROUT est la couche d'identité : profils, connexion, QR codes et cartes. Ils partagent même des fournisseurs comme Infomaniak et Brevo.",
       "ROUT ajoute une réserve honnête que nous reprenons ici : cette relation ne prouve pas que chaque fournisseur sous-jacent présente des propriétés juridiques ou techniques identiques.",
     ],
   },
@@ -833,8 +873,12 @@ const fr: RoutDict = {
         a: "Oui. ROUT propose un serveur Model Context Protocol, un guide llms.txt et des profils lisibles par les machines. Un agent peut préparer un workspace, mais un humain doit le réclamer, et la publication reste toujours une étape humaine.",
       },
       {
+        q: "Qui est derrière ROUT ?",
+        a: "ROUT a été fondé par Jona Zeno Delplanche et est exploité depuis Bruxelles, en Belgique. Ses conditions le décrivent comme un projet indépendant d'infrastructure pour développeurs géré par une personne physique et non par une société distincte, sous droit belge.",
+      },
+      {
         q: "Quel est le lien entre ROUT et delplanche.cloud ?",
-        a: "ROUT se décrit comme faisant partie de l'écosystème Delplanche. delplanche.cloud s'occupe de l'hébergement et de l'infrastructure suisses ; ROUT s'occupe de l'identité, des profils, des QR codes et de la connexion.",
+        a: "Ils ont le même fondateur, Jona Zeno Delplanche, et ROUT se décrit comme faisant partie de l'écosystème Delplanche. delplanche.cloud s'occupe de l'hébergement et de l'infrastructure suisses ; ROUT s'occupe de l'identité, des profils, des QR codes et de la connexion.",
       },
     ],
   },
@@ -858,6 +902,8 @@ const fr: RoutDict = {
       "llms.txt pour les assistants IA",
       "Kit presse et marque",
       "Manifeste",
+      "Conditions d'utilisation",
+      "Politique de confidentialité",
       "Code source sur GitHub",
     ],
   },
