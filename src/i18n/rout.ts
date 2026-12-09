@@ -6,19 +6,9 @@ import type { Locale } from "./config";
  * on the page. Re-check them before changing a fact here.
  */
 
-export const ROUT_URL = "https://rout.be";
-export const ROUT_REPO_URL = "https://github.com/Routbe/routbe-main-website";
-export const ROUT_VERIFIED_ISO = "2026-12-09";
+import { ROUT_REPO_URL, ROUT_URL } from "./rout-meta";
 
-/** Identifiers ROUT uses in its own structured data, reused so both sites describe the same entities. */
-export const ROUT_ORG_ID = `${ROUT_URL}/#org`;
-export const ROUT_FOUNDER_ID = `${ROUT_URL}/#founder`;
-export const ROUT_FOUNDER_NAME = "Jona Zeno Delplanche";
-export const ROUT_PROFILES = [
-  "https://github.com/routbe",
-  "https://bsky.app/profile/rout.be",
-  "https://mastodon.social/@routbe",
-] as const;
+export * from "./rout-meta";
 
 export const ROUT_PRODUCTS = [
   { name: "ROUT Profiles", href: `${ROUT_URL}/discover/profiles` },
@@ -99,8 +89,6 @@ const en: RoutDict = {
     rows: [
       ["Name", "ROUT"],
       ["Website", "rout.be"],
-      ["Oprichter", "Jona Zeno Delplanche, die ook delplanche.cloud uitgeeft"],
-      ["Gevestigd in", "Brussel, België; beheerd door een natuurlijke persoon onder Belgisch recht"],
       ["Founder", "Jona Zeno Delplanche, who also publishes delplanche.cloud"],
       ["Based in", "Brussels, Belgium; operated by a natural person under Belgian law"],
       [
@@ -379,6 +367,8 @@ const nl: RoutDict = {
     rows: [
       ["Naam", "ROUT"],
       ["Website", "rout.be"],
+      ["Oprichter", "Jona Zeno Delplanche, die ook delplanche.cloud uitgeeft"],
+      ["Gevestigd in", "Brussel, België; beheerd door een natuurlijke persoon onder Belgisch recht"],
       [
         "Wat het is",
         "Een platform voor soevereine digitale identiteit: profielhub, QR-codes, korte links, inlogdienst en walletkaart",
