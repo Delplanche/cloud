@@ -14,8 +14,16 @@ import {
   ROUT_URL,
   ROUT_VERIFIED_ISO,
   getRoutDict,
+  ROUT_FOUNDER_NAME,
   type RoutProse,
 } from "@/i18n/rout";
+import {
+  ROUT_TOPIC_KEYS,
+  routCheckedDate,
+  routTopicIndex,
+  routTopicSlugs,
+  routTopicUi,
+} from "@/i18n/rout-topics";
 
 const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const extLinkClass =
@@ -51,13 +59,22 @@ function Prose({ index, section }: { index: string; section: RoutProse }) {
 
 export function RoutPage({ locale }: { locale: Locale }) {
   const r = getRoutDict(locale);
+  const ui = routTopicUi[locale];
+  const topicIndex = routTopicIndex[locale];
   let n = 0;
   const idx = (label: string) => `${LETTERS[n++] ?? ""} / ${label}`;
 
   return (
     <PageShellLite index={r.index} title={r.title} lead={r.lead}>
       <aside className="max-w-3xl border-l-2 border-moss py-1 pl-5 text-sm leading-relaxed text-ebony">
-        {r.disclosure}
+        <p>{r.disclosure}</p>
+        <p className="mt-3 font-mono text-[10px] leading-relaxed tracking-[0.16em] text-muted-ink uppercase">
+          {ui.writtenBy} <span className="text-ebony">{ROUT_FOUNDER_NAME}</span>
+          <span aria-hidden="true"> · </span>
+          {ui.publishedBy}
+          <span aria-hidden="true"> · </span>
+          {ui.checked} <time dateTime={ROUT_VERIFIED_ISO}>{routCheckedDate(locale)}</time>
+        </p>
       </aside>
 
       <section>
@@ -95,9 +112,7 @@ export function RoutPage({ locale }: { locale: Locale }) {
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className="mt-3 text-xl leading-tight text-ebony">{product.name}</h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-muted-ink">
-                {r.products.items[i]}
-              </p>
+              <p className="mt-2.5 text-sm leading-relaxed text-muted-ink">{r.products.items[i]}</p>
               <a
                 href={product.href}
                 target="_blank"
@@ -107,6 +122,32 @@ export function RoutPage({ locale }: { locale: Locale }) {
                 {r.products.open}
                 <span className="sr-only">: {product.name}</span> <Arrow />
               </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="topics" className="scroll-mt-28">
+        <SectionTitle index={idx(ui.hubLabel)} title={ui.hubTitle} lead={ui.hubLead} />
+        <ol className="mt-10 grid gap-x-10 border-t border-gridline md:grid-cols-2">
+          {ROUT_TOPIC_KEYS.map((key, i) => (
+            <li key={key} className="border-b border-gridline">
+              <Link
+                to="/$lang/rout/$topic"
+                params={{ lang: locale, topic: routTopicSlugs[key][locale] }}
+                className="group block py-6"
+              >
+                <span className="font-mono text-[10px] tracking-[0.22em] text-muted-ink">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="mt-3 flex items-center justify-between gap-4 text-xl leading-tight text-ebony transition-colors group-hover:text-moss">
+                  <span className="min-w-0">{topicIndex[key].title}</span>
+                  <Arrow />
+                </span>
+                <span className="mt-2.5 block text-sm leading-relaxed text-muted-ink">
+                  {topicIndex[key].summary}
+                </span>
+              </Link>
             </li>
           ))}
         </ol>
@@ -170,7 +211,12 @@ export function RoutPage({ locale }: { locale: Locale }) {
               key={href}
               className="flex min-w-0 flex-col gap-1 border-b border-gridline py-3.5 text-sm"
             >
-              <a href={href} target="_blank" rel="noopener" className={`${extLinkClass} text-ebony`}>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener"
+                className={`${extLinkClass} text-ebony`}
+              >
                 {r.sources.labels[i] ?? href}
               </a>
               <span className="font-mono text-[10px] break-all text-muted-ink">

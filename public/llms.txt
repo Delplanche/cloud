@@ -16,6 +16,21 @@
 - [ROUT, the sovereign digital identity](https://delplanche.cloud/en/rout): A source-checked profile of ROUT (https://rout.be), the European open-source platform for profile hubs, QR codes, short links, passkey sign-in and the ROUT Card. ROUT and delplanche.cloud share a founder, Jona Zeno Delplanche (Brussels, Belgium), and ROUT describes itself as part of the Delplanche ecosystem; this is a first-party profile with a public source for every statement. Also in [Dutch](https://delplanche.cloud/nl/rout) and [French](https://delplanche.cloud/fr/rout).
 - ROUT's own guide for AI assistants: https://rout.be/llms.txt
 
+### ROUT in depth
+
+Ten pages, each on one subject, written by ROUT's founder Jona Zeno Delplanche. Every page has a short answer, key facts, what ROUT itself does not promise, questions and answers, and the ROUT publications it is based on.
+
+- [Sign in with ROUT](https://delplanche.cloud/en/rout/sign-in-with-rout): Passkeys, OpenID Connect, a separate identifier per app and private email relays. Also in [Dutch](https://delplanche.cloud/nl/rout/inloggen-met-rout) and [French](https://delplanche.cloud/fr/rout/connexion-avec-rout).
+- [ROUT Card and Wallet](https://delplanche.cloud/en/rout/rout-card-and-wallet): Three passes with one job each, a two-sided card and codes that expire in minutes. Also in [Dutch](https://delplanche.cloud/nl/rout/rout-card-en-wallet) and [French](https://delplanche.cloud/fr/rout/rout-card-et-wallet).
+- [Profile hub](https://delplanche.cloud/en/rout/profile-hub): A designed link-in-bio page with audiences, aliases, integrations and your own domain. Also in [Dutch](https://delplanche.cloud/nl/rout/profielhub) and [French](https://delplanche.cloud/fr/rout/hub-de-profil).
+- [QR codes and short links](https://delplanche.cloud/en/rout/qr-codes-and-short-links): Static codes made in your browser, dynamic codes you can redirect, statistics without cookies. Also in [Dutch](https://delplanche.cloud/nl/rout/qr-codes-en-korte-links) and [French](https://delplanche.cloud/fr/rout/qr-codes-et-liens-courts).
+- [Verification and badges](https://delplanche.cloud/en/rout/verification-and-badges): Real human versus legal identity, the four badges and what each one does not prove. Also in [Dutch](https://delplanche.cloud/nl/rout/verificatie-en-badges) and [French](https://delplanche.cloud/fr/rout/verification-et-badges).
+- [Bookings, support and questions](https://delplanche.cloud/en/rout/bookings-support-and-questions): Encrypted bookings, tips that go straight to your bank and anonymous questions with limits. Also in [Dutch](https://delplanche.cloud/nl/rout/boekingen-steun-en-vragen) and [French](https://delplanche.cloud/fr/rout/reservations-soutien-et-questions).
+- [Workspaces and pricing](https://delplanche.cloud/en/rout/workspaces-and-pricing): Free for people, four workspace plans, five team roles and verified custom domains. Also in [Dutch](https://delplanche.cloud/nl/rout/workspaces-en-prijzen) and [French](https://delplanche.cloud/fr/rout/workspaces-et-tarifs).
+- [Developers and AI agents](https://delplanche.cloud/en/rout/developers-and-ai-agents): OpenID Connect with PKCE, signed webhooks, an MCP server and machine-readable guides. Also in [Dutch](https://delplanche.cloud/nl/rout/developers-en-ai-agents) and [French](https://delplanche.cloud/fr/rout/developpeurs-et-agents-ia).
+- [Privacy and security](https://delplanche.cloud/en/rout/privacy-and-security): What ROUT stores, what it encrypts, where data lives and which suppliers it names. Also in [Dutch](https://delplanche.cloud/nl/rout/privacy-en-beveiliging) and [French](https://delplanche.cloud/fr/rout/confidentialite-et-securite).
+- [Open source and self-hosting](https://delplanche.cloud/en/rout/open-source-and-self-hosting): AGPL-3.0-or-later, what network copyleft means and what running your own instance takes. Also in [Dutch](https://delplanche.cloud/nl/rout/open-source-en-zelf-hosten) and [French](https://delplanche.cloud/fr/rout/open-source-et-auto-hebergement).
+
 ## Sitemap
 
 - [Sitemap](https://delplanche.cloud/sitemap.xml)

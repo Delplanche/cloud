@@ -47,9 +47,15 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
           cols: ["An app can receive", "An app never receives"],
           rows: [
             ["Its own code for you, valid only at that app", "Your code at another app"],
-            ["Your name and profile photo, if you allow it", "Your other accounts, such as Google or GitHub"],
+            [
+              "Your name and profile photo, if you allow it",
+              "Your other accounts, such as Google or GitHub",
+            ],
             ["The email address you pick: real or private relay", "Which other apps you use"],
-            ["Extra proof such as 'this is a real human', only if you approve it separately", "Your payment keys, documents or anonymous aliases"],
+            [
+              "Extra proof such as 'this is a real human', only if you approve it separately",
+              "Your payment keys, documents or anonymous aliases",
+            ],
           ],
         },
       },
@@ -72,7 +78,11 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
           rows: [
             ["sybil:verify", "Proof that this is one real human", "Verification tier 1 or 2"],
             ["identity:legal_name", "Legal name", "Verification tier 2"],
-            ["identity:national_id", "National id number", "Tier 2, a trusted KYC partner and a fresh step-up"],
+            [
+              "identity:national_id",
+              "National id number",
+              "Tier 2, a trusted KYC partner and a fresh step-up",
+            ],
           ],
         },
       },
@@ -143,8 +153,16 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
         table: {
           cols: ["Side", "What it is", "Who may scan it"],
           rows: [
-            ["Front, large QR", "Opens the profile you chose: public or alias", "Anyone. Never grants access, cannot pay"],
-            ["Back, small QR and NFC", "Your secure payment and access code", "Only a verified reader or till"],
+            [
+              "Front, large QR",
+              "Opens the profile you chose: public or alias",
+              "Anyone. Never grants access, cannot pay",
+            ],
+            [
+              "Back, small QR and NFC",
+              "Your secure payment and access code",
+              "Only a verified reader or till",
+            ],
           ],
         },
       },
@@ -157,7 +175,12 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
         table: {
           cols: ["Pass", "Purpose", "NFC", "QR code"],
           rows: [
-            ["ROUT card (Sovereign Key)", "Payments and access", "Yes", "Google Wallet: changes every minute, works once. Apple Wallet: none"],
+            [
+              "ROUT card (Sovereign Key)",
+              "Payments and access",
+              "Yes",
+              "Google Wallet: changes every minute, works once. Apple Wallet: none",
+            ],
             ["Public profile card", "Your business card", "No", "To your public profile"],
             ["Alias profile card", "Business card for your alias", "No", "To your alias profile"],
           ],
@@ -262,7 +285,10 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
           cols: ["Category", "Examples ROUT lists"],
           rows: [
             ["Music and video", "Spotify (now listening), YouTube channel card"],
-            ["Social", "Bluesky, Mastodon, Snapchat, Instagram, TikTok, X, LinkedIn, Discord, Twitch"],
+            [
+              "Social",
+              "Bluesky, Mastodon, Snapchat, Instagram, TikTok, X, LinkedIn, Discord, Twitch",
+            ],
             ["Code and work", "GitHub, GitLab, WakaTime"],
             ["Gaming and learning", "Chess.com, Lichess, Duolingo"],
             ["Publishing and payments", "RSS, Lightning, Monero, Ethereum"],
@@ -350,7 +376,11 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
         table: {
           cols: ["", "Static QR code", "Dynamic QR code"],
           rows: [
-            ["What the image contains", "The content itself: a URL, contact card or Wi-Fi key", "A short ROUT link"],
+            [
+              "What the image contains",
+              "The content itself: a URL, contact card or Wi-Fi key",
+              "A short ROUT link",
+            ],
             ["Where it is made", "In your own browser", "In your ROUT account"],
             ["Account needed", "No", "Yes"],
             ["Change the destination later", "No", "Yes, without reprinting"],
@@ -439,8 +469,16 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
         table: {
           cols: ["Level", "What it proves", "How"],
           rows: [
-            ["Real human", "You are one unique person, without revealing your name", "A verification service or manual review"],
-            ["Legal identity", "Your legal name, from an official document", "Passport or eID, for example via itsme"],
+            [
+              "Real human",
+              "You are one unique person, without revealing your name",
+              "A verification service or manual review",
+            ],
+            [
+              "Legal identity",
+              "Your legal name, from an official document",
+              "Passport or eID, for example via itsme",
+            ],
           ],
         },
       },
@@ -453,10 +491,26 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
         table: {
           cols: ["Badge", "What it says", "What it does not say"],
           rows: [
-            ["White seal", "This alias is linked to a verified human, without revealing the legal name", "That posts are accurate; it is not a reputation score"],
-            ["Blue checkmark", "The public identity of the main profile was verified", "A professional licence, financial guarantee or endorsement by ROUT"],
-            ["Pink checkmark", "Creator status, managed through an application", "A guarantee of content quality, reach or collaborations"],
-            ["Black checkmark", "The business identity was verified", "An endorsement of products, or that a person may act for that company"],
+            [
+              "White seal",
+              "This alias is linked to a verified human, without revealing the legal name",
+              "That posts are accurate; it is not a reputation score",
+            ],
+            [
+              "Blue checkmark",
+              "The public identity of the main profile was verified",
+              "A professional licence, financial guarantee or endorsement by ROUT",
+            ],
+            [
+              "Pink checkmark",
+              "Creator status, managed through an application",
+              "A guarantee of content quality, reach or collaborations",
+            ],
+            [
+              "Black checkmark",
+              "The business identity was verified",
+              "An endorsement of products, or that a person may act for that company",
+            ],
           ],
         },
       },
@@ -475,9 +529,18 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
           "ROUT gives three steps for reading a profile, and reminds readers that for sensitive transactions they should always check the domain, the context and the authorisation of the contact person.",
         ],
         steps: [
-          ["Read the meaning", "Open the badge explanation. A name check, a human link and account ownership are different checks."],
-          ["Check the source", "With a custom badge the origin must be clear. A name that resembles an official authority is not proof of a relationship."],
-          ["Check the context", "Do not use a badge in place of a contract, diploma validation, age verification or payment security."],
+          [
+            "Read the meaning",
+            "Open the badge explanation. A name check, a human link and account ownership are different checks.",
+          ],
+          [
+            "Check the source",
+            "With a custom badge the origin must be clear. A name that resembles an official authority is not proof of a relationship.",
+          ],
+          [
+            "Check the context",
+            "Do not use a badge in place of a contract, diploma validation, age verification or payment security.",
+          ],
         ],
       },
     ],
@@ -550,7 +613,10 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
             ["Name", "The chosen time"],
             ["Email address", "The meeting type"],
             ["Note", "The guest's time zone"],
-            ["Every answer to your questions", "Status, payment status and technical data such as an IP address"],
+            [
+              "Every answer to your questions",
+              "Status, payment status and technical data such as an IP address",
+            ],
           ],
         },
       },
@@ -659,8 +725,14 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
         table: {
           cols: ["Role", "What it can do"],
           rows: [
-            ["Owner", "Final responsibility: billing, transferring ownership and deleting the workspace"],
-            ["Admin", "Daily management: members, roles (except owner), name, custom domain and developer tools"],
+            [
+              "Owner",
+              "Final responsibility: billing, transferring ownership and deleting the workspace",
+            ],
+            [
+              "Admin",
+              "Daily management: members, roles (except owner), name, custom domain and developer tools",
+            ],
             ["Developer", "Developer Console: API keys, webhooks and OAuth apps of the workspace"],
             ["Editor", "Maintains the profile hub and makes QR codes and short links"],
             ["Viewer", "Can look at the profile hub and settings, not edit them"],
@@ -675,7 +747,10 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
         ],
         steps: [
           ["Enter the domain", "In Workspace, Settings, Domain, for example link.company.be."],
-          ["Copy the TXT record", "ROUT shows a record name (_rout.yourdomain) and a unique value."],
+          [
+            "Copy the TXT record",
+            "ROUT shows a record name (_rout.yourdomain) and a unique value.",
+          ],
           ["Add it at your DNS provider", "Create a TXT record with exactly that name and value."],
           ["Verify", "ROUT reads the record; if it matches, the domain is marked as verified."],
         ],
@@ -746,9 +821,18 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
         ],
         steps: [
           ["Discover the issuer", "Read /.well-known/openid-configuration of the actual issuer."],
-          ["Start the request", "Generate a state, a nonce and a PKCE verifier per request, with the S256 challenge."],
-          ["Handle the callback", "Check the state and exchange the one-time code with the original verifier."],
-          ["Validate the token", "Check issuer, audience, nonce, signature and validity, then create your own session."],
+          [
+            "Start the request",
+            "Generate a state, a nonce and a PKCE verifier per request, with the S256 challenge.",
+          ],
+          [
+            "Handle the callback",
+            "Check the state and exchange the one-time code with the original verifier.",
+          ],
+          [
+            "Validate the token",
+            "Check issuer, audience, nonce, signature and validity, then create your own session.",
+          ],
         ],
       },
       {
@@ -760,9 +844,21 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
         table: {
           cols: ["Scope", "Meaning", "Integration rule"],
           rows: [
-            ["openid", "The OpenID Connect identity", "Required; use issuer plus subject as the external key"],
-            ["profile", "Permitted profile information", "Treat name and avatar as changeable display values"],
-            ["email", "The shared address and its verification status", "It can be an alias or relay; do not assume a primary address"],
+            [
+              "openid",
+              "The OpenID Connect identity",
+              "Required; use issuer plus subject as the external key",
+            ],
+            [
+              "profile",
+              "Permitted profile information",
+              "Treat name and avatar as changeable display values",
+            ],
+            [
+              "email",
+              "The shared address and its verification status",
+              "It can be an alias or relay; do not assume a primary address",
+            ],
           ],
         },
       },
@@ -785,9 +881,17 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
           cols: ["MCP tool", "What it does", "Needs"],
           rows: [
             ["rout_read_profile", "Returns public JSON-LD for a profile", "No sign-in"],
-            ["rout_generate_qr", "Creates a tracked QR code or short link within plan limits", "Scope assets:write"],
+            [
+              "rout_generate_qr",
+              "Creates a tracked QR code or short link within plan limits",
+              "Scope assets:write",
+            ],
             ["rout_create_draft", "Prepares an unpublished Studio draft", "Scope profile:draft"],
-            ["rout_provision_workspace", "Creates an unowned staging workspace with a single-use claim address", "Scope assets:write"],
+            [
+              "rout_provision_workspace",
+              "Creates an unowned staging workspace with a single-use claim address",
+              "Scope assets:write",
+            ],
           ],
         },
       },
@@ -864,10 +968,26 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
         table: {
           cols: ["Area", "Stored", "Not stored"],
           rows: [
-            ["Calendar", "Start and end of busy blocks, a hashed event id", "Titles, descriptions, attendees, locations and meeting links"],
-            ["Sign-in", "Your account and the scopes you approved, encrypted connection keys", "Advertising or tracking profiles, data outside approved scopes"],
-            ["Donations", "Nothing of the money itself", "Copies of donated money; payments go by EPC QR straight to the creator's bank"],
-            ["Teams", "Your role per workspace, files labelled with their own scope", "Shared caches between personal and workspace scope"],
+            [
+              "Calendar",
+              "Start and end of busy blocks, a hashed event id",
+              "Titles, descriptions, attendees, locations and meeting links",
+            ],
+            [
+              "Sign-in",
+              "Your account and the scopes you approved, encrypted connection keys",
+              "Advertising or tracking profiles, data outside approved scopes",
+            ],
+            [
+              "Donations",
+              "Nothing of the money itself",
+              "Copies of donated money; payments go by EPC QR straight to the creator's bank",
+            ],
+            [
+              "Teams",
+              "Your role per workspace, files labelled with their own scope",
+              "Shared caches between personal and workspace scope",
+            ],
           ],
         },
       },
@@ -984,11 +1104,20 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
         steps: [
           ["Clone the repository", "Get the source and install dependencies with Bun or npm."],
           ["Create a database", "A Postgres-compatible project and its connection string."],
-          ["Configure the environment", "Server-side secrets go in your host, never in the repository."],
-          ["Run the migrations", "Apply the SQL files in the db folder to create tables, row-level security and grants."],
+          [
+            "Configure the environment",
+            "Server-side secrets go in your host, never in the repository.",
+          ],
+          [
+            "Run the migrations",
+            "Apply the SQL files in the db folder to create tables, row-level security and grants.",
+          ],
           ["Start the development server", "The app runs locally with hot reload."],
           ["Deploy", "Build the production bundle and point your own domain at it."],
-          ["Keep your fork compliant", "Publish the source of your modified version and keep the attribution and licence notice."],
+          [
+            "Keep your fork compliant",
+            "Publish the source of your modified version and keep the attribution and licence notice.",
+          ],
         ],
       },
       {

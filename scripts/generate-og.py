@@ -183,8 +183,28 @@ PAGES = {
     },
 }
 
+def rout_topics():
+    """Reads titles and summaries of the ROUT topic pages from src/i18n/rout-topics.ts."""
+    import re
+    src = open(os.path.join(ROOT, "src", "i18n", "rout-topics.ts"), encoding="utf-8").read()
+    block = src[src.index("export const routTopicIndex"):src.index("export function isRoutTopicKey")]
+    out = {}
+    for locale in ("en", "nl", "fr"):
+        start = block.index(f"\n  {locale}: {{")
+        end = block.index("\n  },", start)
+        for m in re.finditer(
+            r'\n    "?([\w-]+)"?: \{\s*title: "([^"]+)",\s*summary:\s*"([^"]+)",', block[start:end]
+        ):
+            out.setdefault(m.group(1), {})[locale] = (m.group(2), m.group(3))
+    return out
+
+
 if __name__ == "__main__":
     made = []
+    for i, (key, per_locale) in enumerate(rout_topics().items(), start=1):
+        for locale in ("en", "nl", "fr"):
+            title, sub = per_locale[locale]
+            made.append(banner(f"rout-{key}", locale, f"ROUT / {i:02d}", title, sub, MOSS))
     for page, cfg in PAGES.items():
         for locale in ("en", "nl", "fr"):
             eyebrow, title, sub = cfg[locale]

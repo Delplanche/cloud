@@ -19,6 +19,7 @@ import { Route as CloudTargetRouteImport } from './routes/cloud.$target'
 import { Route as GoTargetRouteImport } from './routes/go.$target'
 import { Route as LangCloudIndexRouteImport } from './routes/$lang.cloud.index'
 import { Route as LangCloudTargetRouteImport } from './routes/$lang.cloud.$target'
+import { Route as LangRoutTopicRouteImport } from './routes/$lang.rout.$topic'
 import { Route as ApiPublicContactRouteImport } from './routes/api/public/contact'
 import { Route as ApiPublicHealthRouteImport } from './routes/api/public/health'
 import { Route as ApiPublicMailSelftestRouteImport } from './routes/api/public/mail-selftest'
@@ -73,6 +74,11 @@ const LangCloudTargetRoute = LangCloudTargetRouteImport.update({
   path: '/cloud/$target',
   getParentRoute: () => LangRoute,
 } as any)
+const LangRoutTopicRoute = LangRoutTopicRouteImport.update({
+  id: '/rout/$topic',
+  path: '/rout/$topic',
+  getParentRoute: () => LangRoute,
+} as any)
 const ApiPublicContactRoute = ApiPublicContactRouteImport.update({
   id: '/api/public/contact',
   path: '/api/public/contact',
@@ -99,6 +105,7 @@ export interface FileRoutesByFullPath {
   '/go/$target': typeof GoTargetRoute
   '/$lang/': typeof LangIndexRoute
   '/$lang/cloud/$target': typeof LangCloudTargetRoute
+  '/$lang/rout/$topic': typeof LangRoutTopicRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/health': typeof ApiPublicHealthRoute
   '/api/public/mail-selftest': typeof ApiPublicMailSelftestRoute
@@ -113,6 +120,7 @@ export interface FileRoutesByTo {
   '/go/$target': typeof GoTargetRoute
   '/$lang': typeof LangIndexRoute
   '/$lang/cloud/$target': typeof LangCloudTargetRoute
+  '/$lang/rout/$topic': typeof LangRoutTopicRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/health': typeof ApiPublicHealthRoute
   '/api/public/mail-selftest': typeof ApiPublicMailSelftestRoute
@@ -129,6 +137,7 @@ export interface FileRoutesById {
   '/go/$target': typeof GoTargetRoute
   '/$lang/': typeof LangIndexRoute
   '/$lang/cloud/$target': typeof LangCloudTargetRoute
+  '/$lang/rout/$topic': typeof LangRoutTopicRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/health': typeof ApiPublicHealthRoute
   '/api/public/mail-selftest': typeof ApiPublicMailSelftestRoute
@@ -146,6 +155,7 @@ export interface FileRouteTypes {
     | '/go/$target'
     | '/$lang/'
     | '/$lang/cloud/$target'
+    | '/$lang/rout/$topic'
     | '/api/public/contact'
     | '/api/public/health'
     | '/api/public/mail-selftest'
@@ -160,6 +170,7 @@ export interface FileRouteTypes {
     | '/go/$target'
     | '/$lang'
     | '/$lang/cloud/$target'
+    | '/$lang/rout/$topic'
     | '/api/public/contact'
     | '/api/public/health'
     | '/api/public/mail-selftest'
@@ -175,6 +186,7 @@ export interface FileRouteTypes {
     | '/go/$target'
     | '/$lang/'
     | '/$lang/cloud/$target'
+    | '/$lang/rout/$topic'
     | '/api/public/contact'
     | '/api/public/health'
     | '/api/public/mail-selftest'
@@ -265,6 +277,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangCloudTargetRouteImport
       parentRoute: typeof LangRoute
     }
+    '/$lang/rout/$topic': {
+      id: '/$lang/rout/$topic'
+      path: '/rout/$topic'
+      fullPath: '/$lang/rout/$topic'
+      preLoaderRoute: typeof LangRoutTopicRouteImport
+      parentRoute: typeof LangRoute
+    }
     '/api/public/contact': {
       id: '/api/public/contact'
       path: '/api/public/contact'
@@ -293,6 +312,7 @@ interface LangRouteChildren {
   LangSlugRoute: typeof LangSlugRoute
   LangIndexRoute: typeof LangIndexRoute
   LangCloudTargetRoute: typeof LangCloudTargetRoute
+  LangRoutTopicRoute: typeof LangRoutTopicRoute
   LangCloudIndexRoute: typeof LangCloudIndexRoute
 }
 
@@ -300,6 +320,7 @@ const LangRouteChildren: LangRouteChildren = {
   LangSlugRoute: LangSlugRoute,
   LangIndexRoute: LangIndexRoute,
   LangCloudTargetRoute: LangCloudTargetRoute,
+  LangRoutTopicRoute: LangRoutTopicRoute,
   LangCloudIndexRoute: LangCloudIndexRoute,
 }
 

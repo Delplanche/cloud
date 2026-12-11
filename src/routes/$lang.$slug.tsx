@@ -21,6 +21,7 @@ import { FaqPage } from "@/components/pages/FaqPage";
 import { GatewayPage } from "@/components/pages/GatewayPage";
 import { RoutPage } from "@/components/pages/RoutPage";
 import {
+  ROUT_APP_ID,
   ROUT_FOUNDER_ID,
   ROUT_FOUNDER_NAME,
   ROUT_ORG_ID,
@@ -30,6 +31,7 @@ import {
   ROUT_VERIFIED_ISO,
   getRoutDict,
 } from "@/i18n/rout";
+import { ROUT_TOPIC_KEYS, routTopicIndex, routTopicPath, routTopicUi } from "@/i18n/rout-topics";
 
 export const Route = createFileRoute("/$lang/$slug")({
   beforeLoad: ({ params }) => {
@@ -50,7 +52,10 @@ export const Route = createFileRoute("/$lang/$slug")({
         : page === "gateway"
           ? { title: extra.gateway.metaTitle, description: extra.gateway.metaDescription }
           : page === "rout"
-            ? { title: getRoutDict(locale).metaTitle, description: getRoutDict(locale).metaDescription }
+            ? {
+                title: getRoutDict(locale).metaTitle,
+                description: getRoutDict(locale).metaDescription,
+              }
             : getDict(locale).meta[page as Exclude<PageKey, "home" | "faq" | "gateway" | "rout">];
 
     return {
@@ -89,9 +94,10 @@ function routStructuredData(locale: Locale) {
             description: r.metaDescription,
             inLanguage: locale,
             dateModified: ROUT_VERIFIED_ISO,
+            hasPart: { "@id": `${url}#topics` },
             publisher: { "@id": `${SITE_URL}/#organization` },
             author: { "@id": ROUT_FOUNDER_ID },
-            about: [{ "@id": ROUT_ORG_ID }, { "@id": `${ROUT_URL}/#software` }],
+            about: [{ "@id": ROUT_ORG_ID }, { "@id": ROUT_APP_ID }],
             mainEntity: { "@id": ROUT_ORG_ID },
           },
           {
@@ -115,7 +121,7 @@ function routStructuredData(locale: Locale) {
           },
           {
             "@type": "SoftwareApplication",
-            "@id": `${ROUT_URL}/#software`,
+            "@id": ROUT_APP_ID,
             name: "ROUT",
             url: ROUT_URL,
             description: r.lead,
@@ -127,6 +133,28 @@ function routStructuredData(locale: Locale) {
             publisher: { "@id": ROUT_ORG_ID },
             author: { "@id": ROUT_FOUNDER_ID },
             offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+          },
+          {
+            "@type": "FAQPage",
+            "@id": `${url}#faq`,
+            isPartOf: { "@id": `${url}#page` },
+            inLanguage: locale,
+            mainEntity: r.faq.items.map((item) => ({
+              "@type": "Question",
+              name: item.q,
+              acceptedAnswer: { "@type": "Answer", text: item.a },
+            })),
+          },
+          {
+            "@type": "ItemList",
+            "@id": `${url}#topics`,
+            name: routTopicUi[locale].hubTitle,
+            itemListElement: ROUT_TOPIC_KEYS.map((key, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name: routTopicIndex[locale][key].title,
+              url: `${SITE_URL}${routTopicPath(locale, key)}`,
+            })),
           },
           {
             "@type": "BreadcrumbList",
