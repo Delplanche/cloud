@@ -320,7 +320,7 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
   },
 
   "qr-links": {
-    metaTitle: "ROUT QR-codes en korte links: statisch, dynamisch, cookieloos",
+    metaTitle: "ROUT QR-codes en korte links: statisch of dynamisch",
     metaDescription:
       "Hoe QR-codes en korte links van ROUT werken: statische codes uit je eigen browser, dynamische codes die je na het drukken kunt omleiden, en statistieken zonder cookies.",
     eyebrow: "ROUT QR Studio en ROUT Links",
