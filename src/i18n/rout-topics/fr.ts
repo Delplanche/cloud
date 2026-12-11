@@ -119,7 +119,7 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
   card: {
     metaTitle: "ROUT Card et Wallet : les trois cartes expliquées",
     metaDescription:
-      "Comment fonctionne la ROUT Card : une carte à deux faces, trois cartes distinctes dans Apple ou Google Wallet, des codes éphémères et ce qui attend encore une approbation.",
+      "Comment fonctionne la ROUT Card : deux faces, trois cartes distinctes dans Apple ou Google Wallet, des codes éphémères et ce qui attend encore une approbation.",
     eyebrow: "ROUT Card",
     title: "La ROUT Card et le Wallet",
     lead: "ROUT sépare votre carte de visite de votre clé. Cette page explique les trois cartes, le rôle de chaque face, ce qui se passe en cas de perte et ce qui n'est pas encore disponible.",
