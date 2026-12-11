@@ -14,4 +14,12 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("matches the ROUT topic route for an in-depth ROUT page", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/nl/rout/inloggen-met-rout");
+
+    expect(matches.at(-1)?.routeId).toBe("/$lang/rout/$topic");
+  });
 });
