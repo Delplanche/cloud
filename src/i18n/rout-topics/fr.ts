@@ -511,3 +511,531 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
       },
     ],
   },
+
+  creators: {
+    metaTitle: "Réservations, soutien et questions anonymes sur ROUT",
+    metaDescription:
+      "Comment ROUT gère les réservations chiffrées, les pages de soutien payées directement sur votre compte bancaire et les questions anonymes, avec leurs limites.",
+    eyebrow: "ROUT Bookings, Support et Questions",
+    title: "Réservations, soutien et questions",
+    lead: "Trois outils font d'un profil un endroit où l'on peut vous réserver, vous remercier et vous poser une question. Cette page explique le fonctionnement de chacun et où, selon ROUT, sa protection s'arrête.",
+    answer:
+      "ROUT offre aux créateurs et aux indépendants trois outils sur leur profil : une page de réservation, une page de soutien pour les pourboires et une boîte de réception pour les questions anonymes. Les données des invités sont chiffrées dans leur navigateur, les pourboires arrivent directement sur votre compte bancaire sans commission, et l'expéditeur d'une question n'est jamais montré au destinataire.",
+    facts: [
+      "Réservations : les visiteurs n'ont pas besoin de compte, voient les horaires dans leur fuseau et bloquent un créneau choisi pendant 5 minutes.",
+      "Le nom, l'e-mail, la note et les réponses de l'invité sont chiffrés dans son navigateur avec ML-KEM-1024 et X25519.",
+      "Des agendas connectés, ROUT ne conserve que vos plages occupées, jamais les titres, les lieux ni les participants.",
+      "Les pages de soutien affichent un QR code SEPA et votre IBAN ; ROUT ne détient aucun compte intermédiaire et ne prélève aucune commission.",
+      "La réception de questions anonymes est désactivée par défaut ; le propriétaire choisit tout le monde, les membres ou les membres vérifiés.",
+      "Une question compte au plus 300 caractères ; une réponse au plus 1 000.",
+    ],
+    sections: [
+      {
+        id: "reservations",
+        title: "Réservations",
+        paragraphs: [
+          "Vous créez un type de rendez-vous avec une durée, un lieu (vidéo, adresse ou téléphone) et le choix de confirmer ou non chaque demande au préalable. Vous définissez vos heures de travail et vos exceptions, et vous pouvez connecter votre propre agenda par un lien d'agenda (ICS) ou CalDAV. Les visiteurs voient un calendrier mensuel avec les créneaux libres regroupés par matin, après-midi et soir, dans leur propre fuseau horaire.",
+          "Vos règles comprennent des pauses avant et après les rendez-vous, un préavis minimum, l'horizon de réservation et un maximum par jour, par semaine ou par mois. Les sessions de groupe ont un nombre fixe de places, et dans un workspace un rendez-vous peut être attribué à un membre de l'équipe, au premier disponible ou à tous les membres ensemble. Chaque réservation est contrôlée au moment où elle est faite : personne n'est réservé deux fois.",
+        ],
+      },
+      {
+        id: "donnees-chiffrees",
+        title: "Données des invités chiffrées",
+        paragraphs: [
+          "ROUT décrit précisément ce qui est caché ou non à son propre serveur. Chaque copie chiffrée est complétée jusqu'à 1, 4 ou 16 Kio : sa taille ne révèle donc pas la longueur du texte. Comme ROUT ne connaît pas l'adresse e-mail de l'invité, il n'envoie aucun e-mail de confirmation ; l'invité obtient une page de confirmation avec un bouton pour ajouter le rendez-vous à son agenda.",
+        ],
+        table: {
+          cols: ["Chiffré dans le navigateur de l'invité", "Visible pour le serveur"],
+          rows: [
+            ["Nom", "Le créneau choisi"],
+            ["Adresse e-mail", "Le type de rendez-vous"],
+            ["Note", "Le fuseau horaire de l'invité"],
+            ["Chaque réponse à vos questions", "Le statut, le statut de paiement et des données techniques comme une adresse IP"],
+          ],
+        },
+      },
+      {
+        id: "pages-de-soutien",
+        title: "Pages de soutien et de paiement",
+        paragraphs: [
+          "ROUT ne déplace jamais d'argent lui-même. Une page de soutien affiche un QR code EPC/SEPA et votre IBAN en texte ; le visiteur le scanne avec son application bancaire et confirme. Pour les paiements par carte, vous pouvez connecter votre propre compte Stripe ou Mollie. ROUT stocke la clé chiffrée et ne l'utilise qu'au moment du paiement ; pour Stripe, il n'accepte que des clés restreintes.",
+          "Pour empêcher quiconque de détourner des paiements via un alias gratuit, une page de soutien exige un compte vérifié, et le nom du titulaire du compte doit correspondre à votre nom légal confirmé ou à votre nom d'entreprise approuvé.",
+        ],
+      },
+      {
+        id: "questions-anonymes",
+        title: "Questions anonymes",
+        paragraphs: [
+          "Vous pouvez recevoir des questions par un bloc sur votre profil ou par une page de questions distincte. Même si un compte est exigé pour écrire, les données du compte ne sont jamais montrées au destinataire. Une question reçue n'est pas automatiquement publique : elle n'apparaît que lorsque vous la publiez avec une réponse. Vous pouvez mettre un expéditeur en sourdine sans apprendre de qui il s'agit.",
+          "Le Ghost Mode est une aide facultative pour l'expéditeur : sur demande, il propose une formulation plus neutre, que l'expéditeur relit, modifie ou rejette avant l'envoi. Pour les membres de moins de 16 ans, ROUT demande le consentement d'un parent ou d'un tuteur, et le parent choisit qui peut envoyer des messages.",
+        ],
+        bullets: [
+          "Messages : au plus cinq par minute et vingt par heure par adresse IP.",
+          "Reformulations avec le Ghost Mode : au plus trois par minute et vingt par heure par adresse IP.",
+          "Une confirmation d'envoi n'est ni un accusé de réception ni un accusé de lecture.",
+        ],
+      },
+    ],
+    limits: [
+      "ROUT précise qu'une réservation réelle sur le site en production avec ce chiffrement n'a pas encore été confirmée.",
+      "La clé publique de l'hôte provient du serveur de ROUT ; comme pour tout chiffrement dans un navigateur web, vous faites confiance au serveur pour fournir la bonne clé.",
+      "Les courtes demandes de réservation envoyées avant novembre 2026 restent stockées non chiffrées.",
+      "Anonyme ne veut pas dire intraçable : le texte, le contexte et le moment peuvent révéler l'identité, et des limites par adresse IP ainsi qu'un cookie d'appareil haché existent pour empêcher les abus.",
+      "Le Ghost Mode ne masque pas votre identité et ne garantit pas l'anonymat ; une reformulation envoie le texte au service d'IA configuré, par défaut Infomaniak AI Tools.",
+      "La boîte de questions n'est pas un canal d'urgence et n'est pas décrite comme une messagerie chiffrée de bout en bout.",
+    ],
+    faq: [
+      {
+        q: "Les visiteurs ont-ils besoin d'un compte ROUT pour réserver un rendez-vous ?",
+        a: "Non. Ils choisissent un créneau, saisissent leurs coordonnées et peuvent ajouter le rendez-vous à leur propre agenda.",
+      },
+      {
+        q: "ROUT peut-il lire les données saisies par les invités lors d'une réservation ?",
+        a: "ROUT indique que le nom, l'e-mail, la note et les réponses sont chiffrés dans le navigateur de l'invité et que le serveur ne stocke que du texte chiffré. Le créneau, le type de rendez-vous, le fuseau horaire et le statut restent lisibles.",
+      },
+      {
+        q: "ROUT garde-t-il une partie de mes pourboires ?",
+        a: "Non. L'argent va directement du visiteur à votre compte bancaire, ou à votre propre compte Stripe ou Mollie. ROUT n'est pas un compte intermédiaire et ne prélève aucune commission.",
+      },
+      {
+        q: "Puis-je voir qui m'a envoyé une question anonyme ?",
+        a: "Non. ROUT ne montre jamais l'expéditeur au destinataire. Il avertit toutefois les expéditeurs que le contenu d'un message peut tout de même les rendre reconnaissables.",
+      },
+      {
+        q: "Puis-je continuer à utiliser Cal.com ou Calendly ?",
+        a: "Oui. Vous pouvez afficher sur votre profil une carte avec un lien de réservation Cal.com ou Calendly ; ce service gère alors les rendez-vous et les confirmations.",
+      },
+    ],
+  },
+
+  workspaces: {
+    metaTitle: "Workspaces et tarifs ROUT : formules, rôles, domaines",
+    metaDescription:
+      "Ce que coûte ROUT et comment fonctionnent les workspaces : gratuit pour les particuliers, quatre formules de 0 € à 19,99 € par mois, cinq rôles et domaines vérifiés.",
+    eyebrow: "ROUT Workspaces",
+    title: "Workspaces et tarifs",
+    lead: "ROUT est gratuit pour les particuliers et demande aux organisations de payer pour des environnements partagés. Cette page reprend les formules publiées par ROUT, les cinq rôles d'équipe et la vérification d'un domaine personnalisé.",
+    answer:
+      "ROUT est gratuit pour les particuliers. Les organisations utilisent des workspaces : un environnement distinct avec sa propre page à rout.be/w/nom, son propre design, ses QR codes, ses rôles d'équipe et, en option, un domaine vérifié. ROUT publie quatre formules de workspace, de Starter à 0 € à Max à 19,99 € par mois.",
+    facts: [
+      "La page d'accueil de ROUT décrit l'usage personnel comme 100 % gratuit, pour toujours.",
+      "Quatre formules de workspace : Starter 0 €, Core 3,99 €, Pro 7,99 € et Max 19,99 € par mois.",
+      "Le paiement annuel coûte dix mensualités pour douze mois.",
+      "L'usage est compté par workspace, pas par personne ; votre environnement personnel a ses propres limites.",
+      "Cinq rôles : Owner, Admin, Developer, Editor et Viewer, contrôlés sur le serveur à chaque action.",
+      "Un domaine personnalisé est vérifié par un enregistrement TXT et ne peut appartenir qu'à un seul workspace à la fois.",
+    ],
+    sections: [
+      {
+        id: "definition",
+        title: "Ce qu'est un workspace",
+        paragraphs: [
+          "ROUT l'explique par une image : votre identité personnelle est la clé, et un workspace est un bâtiment auquel vous avez accès. Chaque environnement a ses propres membres et ses propres fichiers, QR codes et applications. Changer d'environnement ne change pas qui vous êtes, et les membres d'une équipe travaillent dans le workspace sans voir les comptes personnels des autres.",
+          "ROUT suggère les workspaces aux agences, aux créateurs ayant une marque et aux petites entreprises, par exemple un workspace par client.",
+        ],
+      },
+      {
+        id: "formules",
+        title: "Les formules publiées par ROUT",
+        paragraphs: [
+          "Une mise à niveau s'applique d'un coup à tout le workspace : tous les membres bénéficient des limites supérieures. Pro et Max donnent aussi une adresse de workspace sans suffixe aléatoire. Lorsque le stockage est plein, ROUT refuse les nouveaux envois jusqu'à ce que vous supprimiez des fichiers ou choisissiez une formule plus grande.",
+        ],
+        table: {
+          cols: ["Formule", "Prix par mois", "Stockage", "QR codes", "Applications OAuth"],
+          rows: [
+            ["Starter", "0 €", "Aucun", "5", "1"],
+            ["Core", "3,99 €", "5 Go", "50", "3"],
+            ["Pro", "7,99 €", "50 Go", "Illimité", "10"],
+            ["Max", "19,99 €", "250 Go", "Illimité", "Illimité"],
+          ],
+        },
+      },
+      {
+        id: "roles",
+        title: "Cinq rôles, un seul jeu de règles",
+        paragraphs: [
+          "Chaque personne d'un workspace a exactement un rôle. Modifier les rôles et retirer des membres exige une confirmation supplémentaire de votre identité, et le dernier propriétaire ne peut être ni retiré ni rétrogradé. Lorsque vous invitez quelqu'un par son @nom, vous ne voyez jamais son adresse e-mail.",
+        ],
+        table: {
+          cols: ["Rôle", "Ce qu'il peut faire"],
+          rows: [
+            ["Owner", "Responsabilité finale : facturation, transfert de propriété et suppression du workspace"],
+            ["Admin", "Gestion quotidienne : membres, rôles (sauf propriétaire), nom, domaine personnalisé et outils développeur"],
+            ["Developer", "Developer Console : clés API, webhooks et applications OAuth du workspace"],
+            ["Editor", "Entretient le hub de profil et crée des QR codes et des liens courts"],
+            ["Viewer", "Peut consulter le hub de profil et les réglages, sans les modifier"],
+          ],
+        },
+      },
+      {
+        id: "domaines",
+        title: "Vérifier votre propre domaine",
+        paragraphs: [
+          "Avec un domaine vérifié, la page du workspace affiche votre domaine comme lien officiel et prouve aux visiteurs que le workspace appartient à votre entreprise. Seul un Owner ou un Admin peut relier un domaine. La valeur de vérification est liée cryptographiquement à votre workspace : un autre workspace ne peut donc pas réutiliser le même enregistrement.",
+        ],
+        steps: [
+          ["Saisissez le domaine", "Dans Workspace, Settings, Domain, par exemple link.entreprise.be."],
+          ["Copiez l'enregistrement TXT", "ROUT affiche un nom d'enregistrement (_rout.votredomaine) et une valeur unique."],
+          ["Ajoutez-le chez votre fournisseur DNS", "Créez un enregistrement TXT avec exactement ce nom et cette valeur."],
+          ["Vérifiez", "ROUT lit l'enregistrement ; s'il correspond, le domaine est marqué comme vérifié."],
+        ],
+      },
+      {
+        id: "cles-du-workspace",
+        title: "Les clés appartiennent au workspace",
+        paragraphs: [
+          "Une clé API ou une application OAuth créée pendant qu'un workspace est actif appartient à ce workspace, pas à la personne qui l'a créée. Une intégration reste donc visible et gérable par l'équipe lorsqu'un développeur s'en va. ROUT conseille néanmoins de renouveler les clés lors d'un départ : créez une clé de remplacement, mettez vos serveurs à jour, testez, et seulement ensuite révoquez l'ancienne.",
+        ],
+      },
+    ],
+    limits: [
+      "ROUT précise que les limites payantes ne démarrent qu'après un paiement confirmé, et que le paiement depuis l'application n'est pas encore en service.",
+      "Le choix d'une formule à la création d'un workspace est enregistré comme une préférence ; il n'active aucun droit payant.",
+      "Les QR codes et les liens courts ne sont pas encore restreints par rôle : chaque membre d'un workspace peut en créer.",
+      "L'enregistrement de vos propres adresses de webhook dans la console est encore en préparation.",
+      "Les QR codes et liens courts entièrement en marque blanche sur votre propre domaine relèvent des formules supérieures et dépendent de droits actifs.",
+      "Les prix sont ceux que ROUT publiait lors de notre dernière vérification ; les pages de ROUT font référence.",
+    ],
+    faq: [
+      {
+        q: "ROUT est-il gratuit ?",
+        a: "Pour les particuliers, oui : ROUT décrit l'usage personnel comme 100 % gratuit, pour toujours. Les workspaces pour équipes ont une formule Starter gratuite et des formules payantes à partir de 3,99 € par mois.",
+      },
+      {
+        q: "Combien coûte un workspace ROUT ?",
+        a: "ROUT annonce Starter à 0 €, Core à 3,99 €, Pro à 7,99 € et Max à 19,99 € par mois. En paiement annuel, vous payez dix mensualités pour douze mois.",
+      },
+      {
+        q: "Mon équipe voit-elle mon profil personnel ?",
+        a: "Non. Un workspace et un compte personnel sont des environnements distincts, et le passage de l'un à l'autre efface les données mises temporairement en cache dans votre navigateur.",
+      },
+      {
+        q: "Qui peut changer la formule d'un workspace ?",
+        a: "La facturation relève du propriétaire du workspace.",
+      },
+      {
+        q: "Que deviennent les clés API quand un développeur s'en va ?",
+        a: "Les clés créées dans le workspace restent dans la liste du workspace. ROUT conseille de les renouveler lors d'un départ, afin que la personne partie ne puisse plus les utiliser.",
+      },
+    ],
+  },
+
+  developers: {
+    metaTitle: "ROUT pour développeurs et agents IA : OIDC, MCP",
+    metaDescription:
+      "Comment intégrer ROUT : OpenID Connect avec PKCE, webhooks signés, serveur MCP pour agents IA, llms.txt et profils lisibles par machine, avec les limites annoncées.",
+    eyebrow: "ROUT Developers",
+    title: "Développeurs et agents IA",
+    lead: "ROUT documente ses interfaces publiquement et est conçu pour être lu par des machines. Cette page résume l'intégration de la connexion, les webhooks, le serveur MCP et les règles que ROUT fixe aux agents IA.",
+    answer:
+      "Les développeurs ajoutent Se connecter avec ROUT avec n'importe quelle bibliothèque OpenID Connect standard, via le flux Authorization Code avec PKCE. ROUT signe aussi ses webhooks, publie une description OpenAPI et un guide llms.txt, et exploite un serveur MCP à rout.be/api/mcp grâce auquel des agents IA peuvent lire des profils publics ou préparer un workspace qu'un humain doit revendiquer.",
+    facts: [
+      "Aucun SDK n'est requis : toute bibliothèque OpenID Connect standard convient.",
+      "La découverte se trouve à rout.be/.well-known/openid-configuration ; ROUT documente les signatures ES256 et la méthode de défi S256.",
+      "Identifiez un utilisateur par l'émetteur et le sujet, jamais par l'adresse e-mail.",
+      "Les webhooks portent un en-tête X-Rout-Signature : HMAC-SHA256 sur l'horodatage et le corps brut.",
+      "Le serveur MCP se trouve à rout.be/api/mcp ; lire un profil public ne nécessite aucune connexion.",
+      "Publier un profil et vérifier une identité restent toujours des étapes humaines.",
+    ],
+    sections: [
+      {
+        id: "integration-de-la-connexion",
+        title: "Intégrer Se connecter avec ROUT",
+        paragraphs: [
+          "Vous enregistrez votre application dans la ROUT Console avec un nom reconnaissable et des adresses de rappel exactes. ROUT est l'émetteur et votre application la partie utilisatrice. Un client id est un identifiant, pas un secret ; un client secret n'a sa place que sur un serveur de confiance, et les applications de navigateur ou mobiles s'appuient sur PKCE.",
+        ],
+        steps: [
+          ["Découvrez l'émetteur", "Lisez /.well-known/openid-configuration de l'émetteur réel."],
+          ["Lancez la demande", "Générez un state, un nonce et un vérificateur PKCE par demande, avec le défi S256."],
+          ["Traitez le rappel", "Contrôlez le state et échangez le code à usage unique avec le vérificateur d'origine."],
+          ["Validez le jeton", "Contrôlez l'émetteur, l'audience, le nonce, la signature et la validité, puis créez votre propre session."],
+        ],
+      },
+      {
+        id: "scopes",
+        title: "Scopes et claims",
+        paragraphs: [
+          "ROUT conseille de ne demander que les données dont une application a réellement besoin, et d'utiliser des enregistrements de client distincts pour le test et la production.",
+        ],
+        table: {
+          cols: ["Scope", "Signification", "Règle d'intégration"],
+          rows: [
+            ["openid", "L'identité OpenID Connect", "Obligatoire ; utilisez émetteur plus sujet comme clé externe"],
+            ["profile", "Les informations de profil autorisées", "Traitez le nom et l'avatar comme des valeurs d'affichage modifiables"],
+            ["email", "L'adresse partagée et son statut de vérification", "Ce peut être un alias ou un relais ; ne supposez pas une adresse principale"],
+          ],
+        },
+      },
+      {
+        id: "webhooks",
+        title: "Webhooks signés",
+        paragraphs: [
+          "Lorsqu'un membre choisit une nouvelle adresse e-mail, ROUT peut en informer les applications que le membre sélectionne explicitement. Le message porte le sujet propre à l'application : vous faites donc la correspondance sur celui-ci et jamais sur l'e-mail. L'en-tête X-Rout-Signature contient un horodatage et une signature HMAC-SHA256 calculée avec votre secret de webhook sur l'horodatage, un point et le corps brut ; vérifiez-la sur le corps brut avant toute analyse.",
+          "Une adresse de webhook doit utiliser https sur le port 443, sans identifiants dans l'adresse, et ne peut pas pointer vers localhost, des noms internes ou des adresses IP privées. ROUT ne suit pas les redirections.",
+        ],
+      },
+      {
+        id: "mcp-et-agents",
+        title: "Le serveur MCP et les agents IA",
+        paragraphs: [
+          "ROUT exploite un serveur Model Context Protocol à rout.be/api/mcp. Les agents n'agissent que pour un humain consentant : un membre accorde des scopes sur rout.be/connect, et un jeton d'accès portant des scopes d'agent est valable une heure au maximum. La règle de base de ROUT pour les agents : ne jamais demander à un utilisateur un mot de passe ou un e-mail au nom de ROUT.",
+          "Un agent peut aussi préparer un workspace complet sans compte, dans un bac à sable : il résout un défi de preuve de travail, conçoit un brouillon de profil et prépare jusqu'à trois applications de connexion. Rien n'est public tant qu'un humain n'a pas revendiqué le workspace avec un lien, un QR code ou un code de revendication.",
+        ],
+        table: {
+          cols: ["Outil MCP", "Ce qu'il fait", "Condition"],
+          rows: [
+            ["rout_read_profile", "Renvoie le JSON-LD public d'un profil", "Aucune connexion"],
+            ["rout_generate_qr", "Crée un QR code ou un lien court suivi, dans les limites de la formule", "Scope assets:write"],
+            ["rout_create_draft", "Prépare un brouillon Studio non publié", "Scope profile:draft"],
+            ["rout_provision_workspace", "Crée un workspace de préparation sans propriétaire, avec une adresse de revendication à usage unique", "Scope assets:write"],
+          ],
+        },
+      },
+      {
+        id: "lisible-par-machine",
+        title: "Lisible par machine dès la conception",
+        paragraphs: [
+          "ROUT publie plusieurs documents pour les outils et les assistants, et toute adresse de profil public demandée avec l'en-tête Accept: application/json renvoie du JSON-LD schema.org au lieu de HTML. Les tableaux de bord, l'éditeur Studio et les interfaces internes sont exclus dans robots.txt ; les alias privés ne figurent pas dans le sitemap.",
+        ],
+        bullets: [
+          "Guide pour assistants : rout.be/llms.txt et rout.be/llms-full.txt",
+          "Configuration OpenID : rout.be/.well-known/openid-configuration",
+          "Description OpenAPI : rout.be/.well-known/openapi.json",
+          "Instructions pour agents : rout.be/.well-known/rout-agent.json",
+        ],
+      },
+    ],
+    limits: [
+      "La page OpenID Connect de ROUT décrit une implémentation de phase 1 et précise qu'une description de protocole n'est pas une garantie de disponibilité ; elle demande aux développeurs de tester avec un compte réel avant la mise en production.",
+      "L'envoi des webhooks d'e-mail se fait au mieux (best effort), avec un délai de cinq secondes et sans file de relance durable prouvée ; un message envoyé ne prouve pas sa réception.",
+      "L'étiquette ai_ready sur la documentation est une métadonnée, pas une autorisation : elle ne donne aucun accès à des données privées.",
+      "Il n'existe pas encore de point d'accès autorisé pour délivrer des attestations depuis une application.",
+      "Un workspace d'agent non revendiqué est supprimé automatiquement : le guide pour agents de ROUT indique après 24 heures, sa page sur les agents IA indique 48 heures.",
+      "ROUT indique ne pas être un équivalent d'Auth0 interchangeable sans vérification.",
+    ],
+    faq: [
+      {
+        q: "Ai-je besoin d'un SDK ROUT ?",
+        a: "Non. Toute bibliothèque OpenID Connect standard convient. ROUT conseille d'utiliser une bibliothèque maintenue plutôt que d'écrire votre propre validation de jetons.",
+      },
+      {
+        q: "Est-ce que je reçois les véritables adresses e-mail des utilisateurs ?",
+        a: "Seulement si l'utilisateur le choisit. Sinon, vous recevez une adresse de transfert privée : n'utilisez donc jamais l'e-mail comme clé d'un compte.",
+      },
+      {
+        q: "Un agent IA peut-il créer un compte ROUT ?",
+        a: "Un agent peut préparer un workspace dans un bac à sable, avec un design de profil et jusqu'à trois applications de connexion. Un humain le revendique ensuite avec un code et en devient propriétaire. La publication et la vérification d'identité restent des étapes humaines.",
+      },
+      {
+        q: "Comment vérifier un webhook ROUT ?",
+        a: "Calculez un HMAC-SHA256 avec votre secret de webhook sur l'horodatage, un point et le corps brut de la requête, comparez-le en temps constant à la valeur v1 de X-Rout-Signature et rejetez les horodatages anciens.",
+      },
+      {
+        q: "Où se trouve le serveur MCP de ROUT ?",
+        a: "À rout.be/api/mcp. Lire des profils publics ne nécessite aucune connexion ; les actions d'écriture exigent un jeton avec le bon scope, accordé par un humain.",
+      },
+    ],
+  },
+
+  privacy: {
+    metaTitle: "Confidentialité et sécurité de ROUT : ce qui est chiffré",
+    metaDescription:
+      "Ce que ROUT dit de la confidentialité et de la sécurité : pas de traceurs publicitaires, données dans l'EEE, réservations chiffrées, fournisseurs nommés et limites.",
+    eyebrow: "Confiance et sécurité",
+    title: "Confidentialité et sécurité",
+    lead: "ROUT publie une politique de confidentialité, un centre de confiance et une série d'articles sur la sécurité. Cette page rassemble ce qu'ils disent sur ce qui est stocké, ce qui est chiffré, où résident les données et ce qui reste non prouvé.",
+    answer:
+      "ROUT affirme n'utiliser aucun traceur publicitaire et ne pas vendre de données personnelles. Les QR codes statiques sont créés entièrement dans le navigateur, les données de compte sont conservées sur PostgreSQL managé au sein de l'Espace économique européen, et certaines données, comme celles des invités d'une réservation, sont chiffrées avant d'atteindre le serveur. ROUT dit tout aussi clairement qu'il n'est pas une infrastructure aveugle et que rien de cela n'est un audit externe.",
+    facts: [
+      "Responsable du traitement : un créateur individuel établi à Bruxelles, en Belgique ; contact vie privée contact@rout.be.",
+      "Autorité de contrôle : l'Autorité de protection des données belge (APD/GBA) à Bruxelles.",
+      "La politique de confidentialité de ROUT situe les bases de données principales, les sauvegardes automatiques et les proxys de routage dans l'EEE.",
+      "Les clés des services tiers connectés sont stockées chiffrées avec AES-256-GCM.",
+      "Des agendas connectés, seuls des blocs libre/occupé anonymes sont conservés, jamais les titres, les participants ni les lieux.",
+      "Les demandes des personnes concernées reçoivent une réponse dans un délai d'un mois calendaire.",
+    ],
+    sections: [
+      {
+        id: "donnees-conservees",
+        title: "Ce que ROUT conserve et ne conserve pas",
+        paragraphs: [
+          "Le centre de confiance de ROUT indique, domaine par domaine, ce qui est stocké et ce qui ne l'est pas. Les images de tiers sur les pages publiques passent par le proxy de ROUT : l'adresse IP d'un visiteur n'atteint donc pas ces services.",
+        ],
+        table: {
+          cols: ["Domaine", "Conservé", "Non conservé"],
+          rows: [
+            ["Agenda", "Début et fin des plages occupées, un identifiant d'événement haché", "Titres, descriptions, participants, lieux et liens de réunion"],
+            ["Connexion", "Votre compte et les scopes approuvés, des clés de connexion chiffrées", "Profils publicitaires ou de suivi, données hors des scopes approuvés"],
+            ["Dons", "Rien de l'argent lui-même", "Aucune copie de l'argent donné ; les paiements vont par QR code EPC directement à la banque du créateur"],
+            ["Équipes", "Votre rôle par workspace, des fichiers étiquetés avec leur propre périmètre", "Caches partagés entre périmètre personnel et workspace"],
+          ],
+        },
+      },
+      {
+        id: "chiffrement",
+        title: "Ce qui est chiffré, et comment",
+        paragraphs: [
+          "Les données des invités d'une réservation sont chiffrées dans le navigateur de l'invité pour la clé de réservation de l'hôte, avec ML-KEM-1024 associé à X25519 ; le serveur ne stocke que du texte chiffré et refuse les données d'invités non chiffrées.",
+          "Le registre chiffré facultatif utilise des clés générées dans le navigateur : RSA-OAEP avec des clés de 3072 bits protège l'enveloppe et AES-256-GCM protège le contenu. Le serveur stocke des clés publiques et des données chiffrées, jamais une clé privée en clair. La perte d'une clé de registre ne doit pas bloquer le compte, même si les contenus plus anciens du registre peuvent alors rester illisibles.",
+        ],
+      },
+      {
+        id: "localisation-des-donnees",
+        title: "Où résident les données et quels fournisseurs ROUT nomme",
+        paragraphs: [
+          "La politique de confidentialité s'engage à conserver les bases de données principales, les sauvegardes et les proxys de routage au sein de l'Espace économique européen, et les demandes de réservation chiffrées sont stockées chez Scaleway à Paris. ROUT publie aussi l'infrastructure qu'il paie et parle de fournisseurs payés, pas de partenariats.",
+        ],
+        table: {
+          cols: ["Fournisseur", "Rôle", "Siège de l'entreprise, selon ROUT"],
+          rows: [
+            ["Infomaniak", "E-mail", "Suisse"],
+            ["Scaleway", "Stockage de fichiers", "France"],
+            ["Brevo", "E-mail", "France"],
+            ["bunq", "Compte bancaire", "Pays-Bas"],
+            ["Didit", "Contrôles d'identité", "Espagne"],
+            ["Neon", "Base de données", "États-Unis"],
+          ],
+        },
+      },
+      {
+        id: "preuves",
+        title: "Les preuves que ROUT publie",
+        paragraphs: [
+          "Plutôt qu'un certificat, ROUT publie l'état de ses propres contrôles, avec à côté de chacun ce qui reste ouvert.",
+        ],
+        bullets: [
+          "Règles de base de données : 1 170 obligations de preuve sur 1 210 démontrées avec le solveur Z3 ; 10 déclassifiées volontairement, 30 à la frontière du serveur et 0 non démontrée.",
+          "Mesures de temps : 1 000 000 de mesures par opération pour X25519, ML-KEM-1024, la comparaison en temps constant et AES-256-GCM, toutes sous le seuil, avec 4,08 comme valeur la plus élevée.",
+          "Fonctions serveur : un test automatisé échoue pour toute nouvelle fonction qui ne vérifie pas qui fait la demande.",
+        ],
+      },
+      {
+        id: "vos-droits",
+        title: "Vos droits et la suppression des données",
+        paragraphs: [
+          "La politique de confidentialité décrit l'export d'une copie lisible par machine de vos données, la suppression en libre-service des comptes et des liens, le droit de limitation ou d'opposition, et le droit d'introduire une réclamation auprès de l'autorité belge. Vous pouvez déconnecter tout service lié dans le Studio, après quoi ses jetons sont supprimés.",
+        ],
+      },
+    ],
+    limits: [
+      "Selon les termes de ROUT : un test réussi n'est pas une garantie, et rien de cela n'est un audit externe.",
+      "Une connexion standard est visible pour ROUT. Chiffrer le contenu stocké ne rend pas l'infrastructure aveugle au trafic qu'elle traite.",
+      "RSA-OAEP et ES256 ne sont pas des algorithmes post-quantiques ; seul le chiffrement des données des invités d'une réservation est hybride.",
+      "La page de conformité de ROUT indique qu'il s'agit d'un cadre d'évaluation, pas d'un certificat ni d'une déclaration générale de pleine conformité.",
+      "ROUT note qu'une région européenne ne prouve à elle seule ni la conformité ni une indépendance complète, et sa liste de fournisseurs indique les États-Unis comme siège de son fournisseur de base de données.",
+      "Supprimer un compte ne se résume pas à supprimer une ligne de base de données : les fichiers, les services externes et les sauvegardes suivent leur propre processus, qui selon ROUT doit encore être confirmé de façon indépendante.",
+    ],
+    faq: [
+      {
+        q: "ROUT vend-il mes données ou utilise-t-il des traceurs ?",
+        a: "ROUT affirme qu'il n'y a ni traceurs publicitaires, ni profilage publicitaire, ni vente de données personnelles. Des cookies de session fonctionnels restent nécessaires pour la connexion.",
+      },
+      {
+        q: "Où ROUT stocke-t-il les données ?",
+        a: "Selon sa politique de confidentialité, sur PostgreSQL managé au sein de l'Espace économique européen, avec des sauvegardes et des proxys de routage également dans l'EEE. Les fichiers sont stockés chez Scaleway, en France.",
+      },
+      {
+        q: "ROUT est-il conforme au RGPD ?",
+        a: "La politique de confidentialité de ROUT est construite autour du RGPD : elle nomme le responsable du traitement, les bases légales et l'autorité de contrôle belge. Sa page de conformité ajoute qu'elle n'offre ni certificat ni déclaration générale de pleine conformité.",
+      },
+      {
+        q: "ROUT est-il sûr face au post-quantique ?",
+        a: "Pas dans son ensemble. ROUT indique que le chiffrement des données des invités d'une réservation combine ML-KEM-1024 et X25519, tandis que les jetons de connexion utilisent ES256, qui n'est pas résistant au post-quantique.",
+      },
+      {
+        q: "ROUT a-t-il fait l'objet d'un audit externe ?",
+        a: "ROUT répond non : il publie ses propres tests et preuves formelles et précise que rien de cela n'est un audit externe.",
+      },
+    ],
+  },
+
+  "open-source": {
+    metaTitle: "ROUT est open source : AGPL-3.0 et auto-hébergement",
+    metaDescription:
+      "ROUT est open source sous AGPL-3.0-or-later. Ce que signifie le copyleft réseau, ce que contient le dépôt public et ce qu'exige votre propre instance.",
+    eyebrow: "Open source",
+    title: "Open source et auto-hébergement",
+    lead: "ROUT publie son code et documente la manière de l'exploiter soi-même. Cette page explique la licence, les étapes de l'auto-hébergement et ce que ROUT entend par souveraineté.",
+    answer:
+      "ROUT est open source sous la GNU Affero General Public License, version 3 ou ultérieure (AGPL-3.0-or-later). Chacun peut lire le code dans son dépôt public, et quiconque exploite une version modifiée comme service en réseau doit publier ces modifications. ROUT documente aussi comment exploiter votre propre instance sur votre propre domaine et votre propre base de données.",
+    facts: [
+      "Licence : AGPL-3.0-or-later, une licence copyleft réseau.",
+      "Code source : github.com/Routbe/routbe-main-website.",
+      "L'auto-hébergement exige Node.js 18 ou plus récent ou Bun 1.0 ou plus récent, une base de données Postgres et un domaine avec accès DNS.",
+      "Un QR code statique continue de fonctionner même si le service disparaît.",
+      "Vous pouvez apporter votre propre fournisseur d'identité, comme Keycloak, Authentik ou Authelia.",
+      "ROUT a été fondé par Jona Zeno Delplanche et est exploité depuis Bruxelles, en Belgique.",
+    ],
+    sections: [
+      {
+        id: "la-licence",
+        title: "Ce que signifie AGPL-3.0-or-later",
+        paragraphs: [
+          "L'AGPL est une licence copyleft assortie d'une clause réseau. Vous pouvez lire, utiliser et modifier le code, et si vous mettez une version modifiée à la disposition d'autrui sur un réseau, vous devez lui proposer le code source correspondant. ROUT le formule ainsi : tout fork hébergé doit publier ses modifications, de sorte que les garanties voyagent avec le code.",
+          "ROUT ajoute deux rappels : le texte de la licence prime sur tout résumé, et sa page ne constitue pas un avis juridique.",
+        ],
+      },
+      {
+        id: "auto-hebergement",
+        title: "Exploiter votre propre instance",
+        paragraphs: [
+          "ROUT qualifie l'auto-hébergement de voie à part entière, pas d'ajout tardif : votre domaine, votre base de données, vos données. Son guide énumère sept étapes.",
+        ],
+        steps: [
+          ["Clonez le dépôt", "Récupérez le code source et installez les dépendances avec Bun ou npm."],
+          ["Créez une base de données", "Un projet compatible Postgres et sa chaîne de connexion."],
+          ["Configurez l'environnement", "Les secrets côté serveur vont chez votre hébergeur, jamais dans le dépôt."],
+          ["Exécutez les migrations", "Appliquez les fichiers SQL du dossier db pour créer les tables, la sécurité au niveau des lignes et les droits."],
+          ["Démarrez le serveur de développement", "L'application tourne en local avec rechargement à chaud."],
+          ["Déployez", "Construisez la version de production et pointez votre propre domaine dessus."],
+          ["Gardez votre fork conforme", "Publiez le code source de votre version modifiée et conservez l'attribution et la mention de licence."],
+        ],
+      },
+      {
+        id: "souverainete",
+        title: "Ce que ROUT entend par souveraineté",
+        paragraphs: [
+          "Pour ROUT, le contrôle inclut la capacité de changer de fournisseur. Des protocoles ouverts rendent explicites les demandes des applications et les données partagées ; l'accès au code source facilite l'inspection et la migration ; et des responsabilités séparées pour la base de données, le stockage et l'hébergement réduisent la dépendance.",
+          "Son document sur la souveraineté énumère quatre piliers : l'exécution locale du générateur de QR codes dans le navigateur, une infrastructure au sein de l'Espace économique européen, la connexion par passkeys avec en option votre propre fournisseur d'identité, et la licence AGPL.",
+        ],
+      },
+      {
+        id: "ecosysteme",
+        title: "ROUT et delplanche.cloud",
+        paragraphs: [
+          "ROUT et delplanche.cloud ont le même fondateur, Jona Zeno Delplanche. ROUT le nomme comme fondateur dans ses propres données structurées et désigne delplanche.cloud comme son site web, et sa page sur l'écosystème cite directement delplanche.cloud : la vision commune privilégie les protocoles ouverts et l'hébergement indépendant.",
+          "Les conditions de ROUT le décrivent comme un projet indépendant d'infrastructure pour développeurs, exploité par une personne physique établie à Bruxelles, en Belgique. Les deux projets ont des rôles différents : delplanche.cloud est un bureau d'infrastructure pour l'hébergement suisse, et ROUT est la couche d'identité.",
+        ],
+      },
+    ],
+    limits: [
+      "Le texte de la licence prime ; le résumé de ROUT, comme cette page, ne constitue pas un avis juridique.",
+      "Un code source public ne prouve ni un audit ni une certification de sécurité.",
+      "S'auto-héberger, c'est assurer soi-même l'exploitation : mises à jour, secrets, droits de base de données, stockage, e-mail, sauvegardes et gestion des incidents.",
+      "Aucune indépendance n'est absolue : les registraires de domaines, l'hébergement et les fournisseurs de connexion facultatifs restent des dépendances.",
+      "ROUT note que sa relation avec delplanche.cloud ne prouve pas que chaque fournisseur sous-jacent présente des propriétés juridiques ou techniques identiques.",
+    ],
+    faq: [
+      {
+        q: "ROUT est-il open source ?",
+        a: "Oui. ROUT est publié sous licence AGPL-3.0-or-later et son code source est public sur GitHub.",
+      },
+      {
+        q: "Puis-je héberger ROUT moi-même ?",
+        a: "Oui. ROUT publie un guide d'auto-hébergement. Il vous faut Node.js 18 ou plus récent ou Bun 1.0 ou plus récent, une base de données Postgres et un domaine avec accès DNS, et vous assurez vous-même l'exploitation.",
+      },
+      {
+        q: "Que dois-je faire si je modifie ROUT et l'exploite pour d'autres ?",
+        a: "Selon l'AGPL, vous devez publier le code source de la version modifiée que vous mettez à disposition sur un réseau, et conserver intactes l'attribution à ROUT et la mention de licence. Le texte de la licence fait référence.",
+      },
+      {
+        q: "Open source signifie-t-il que ROUT a été audité ?",
+        a: "Non. ROUT précise qu'un code source public ne prouve ni un audit ni une certification de sécurité.",
+      },
+      {
+        q: "Qui est derrière ROUT ?",
+        a: "ROUT a été fondé par Jona Zeno Delplanche et est exploité depuis Bruxelles, en Belgique, comme un projet indépendant géré par une personne physique. Il publie aussi delplanche.cloud.",
+      },
+    ],
+  },
+};
