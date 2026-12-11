@@ -127,7 +127,7 @@ def svg_logo(ink: str, word: str, tag: str, slash: str) -> str:
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {LOGO_W} {LOGO_H}" '
         f'width="{LOGO_W}" height="{LOGO_H}" role="img" aria-labelledby="t">'
         f'<title id="t">delplanche.cloud — Cloud Solutions</title>'
-        f'<g fill="{ink}"><path transform="scale({fmt(MONO_SCALE * 1e4 / 1e4) if False else repr(round(MONO_SCALE, 6))})" d="{MONO_D}"/>'
+        f'<g fill="{ink}"><path transform="scale({round(MONO_SCALE, 6)!r})" d="{MONO_D}"/>'
         f'<path d="{word}"/><path d="{tag}"/></g>'
         f'<path fill="{TERRACOTTA}" d="{slash}"/></svg>\n'
     )
