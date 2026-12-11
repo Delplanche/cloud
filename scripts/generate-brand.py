@@ -240,7 +240,7 @@ def main() -> None:
     )
     write(os.path.join(PUBLIC, "favicon.svg"), svg_monogram(EBONY, pad=0.04, style=style))
     tile = svg_monogram(EBONY, pad=0.17, bg=CANVAS, size=512)       # opaque app tile
-    maskable = svg_monogram(EBONY, pad=0.25, bg=CANVAS, size=512)   # inside the 80% safe zone
+    maskable = svg_monogram(EBONY, pad=0.22, bg=CANVAS, size=512)   # inside the 80% safe zone
     raster(tile, os.path.join(PUBLIC, "apple-touch-icon.png"), width=180)
     raster(tile, os.path.join(PUBLIC, "icon-192.png"), width=192)
     raster(tile, os.path.join(PUBLIC, "icon-512.png"), width=512)
