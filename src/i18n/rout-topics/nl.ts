@@ -43,9 +43,18 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
           cols: ["Een app kan krijgen", "Een app krijgt nooit"],
           rows: [
             ["Een eigen code voor jou, alleen geldig bij die app", "Je code bij een andere app"],
-            ["Je naam en profielfoto, als je dat toestaat", "Je andere accounts, zoals Google of GitHub"],
-            ["Het e-mailadres dat je kiest: echt of privé-doorstuuradres", "Welke andere apps je gebruikt"],
-            ["Extra bewijs zoals 'dit is een echt mens', alleen als je dat apart goedkeurt", "Je betaalsleutels, documenten of anonieme aliassen"],
+            [
+              "Je naam en profielfoto, als je dat toestaat",
+              "Je andere accounts, zoals Google of GitHub",
+            ],
+            [
+              "Het e-mailadres dat je kiest: echt of privé-doorstuuradres",
+              "Welke andere apps je gebruikt",
+            ],
+            [
+              "Extra bewijs zoals 'dit is een echt mens', alleen als je dat apart goedkeurt",
+              "Je betaalsleutels, documenten of anonieme aliassen",
+            ],
           ],
         },
       },
@@ -68,7 +77,11 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
           rows: [
             ["sybil:verify", "Bewijs dat dit één echt mens is", "Verificatieniveau 1 of 2"],
             ["identity:legal_name", "Wettelijke naam", "Verificatieniveau 2"],
-            ["identity:national_id", "Nationaal identificatienummer", "Niveau 2, een vertrouwde KYC-partner en een verse extra bevestiging"],
+            [
+              "identity:national_id",
+              "Nationaal identificatienummer",
+              "Niveau 2, een vertrouwde KYC-partner en een verse extra bevestiging",
+            ],
           ],
         },
       },
@@ -139,8 +152,16 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
         table: {
           cols: ["Kant", "Wat het is", "Wie mag scannen"],
           rows: [
-            ["Voorkant, grote QR", "Opent het profiel dat je koos: publiek of alias", "Iedereen. Geeft nooit toegang, kan niet betalen"],
-            ["Achterkant, kleine QR en NFC", "Je beveiligde betaal- en toegangscode", "Alleen een geverifieerde lezer of kassa"],
+            [
+              "Voorkant, grote QR",
+              "Opent het profiel dat je koos: publiek of alias",
+              "Iedereen. Geeft nooit toegang, kan niet betalen",
+            ],
+            [
+              "Achterkant, kleine QR en NFC",
+              "Je beveiligde betaal- en toegangscode",
+              "Alleen een geverifieerde lezer of kassa",
+            ],
           ],
         },
       },
@@ -153,7 +174,12 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
         table: {
           cols: ["Pas", "Doel", "NFC", "QR-code"],
           rows: [
-            ["ROUT-kaart (Sovereign Key)", "Betalingen en toegang", "Ja", "Google Wallet: verandert elke minuut, werkt één keer. Apple Wallet: geen"],
+            [
+              "ROUT-kaart (Sovereign Key)",
+              "Betalingen en toegang",
+              "Ja",
+              "Google Wallet: verandert elke minuut, werkt één keer. Apple Wallet: geen",
+            ],
             ["Publieke profielkaart", "Je visitekaartje", "Nee", "Naar je publieke profiel"],
             ["Alias-profielkaart", "Visitekaartje voor je alias", "Nee", "Naar je aliasprofiel"],
           ],
@@ -258,7 +284,10 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
           cols: ["Categorie", "Voorbeelden die ROUT noemt"],
           rows: [
             ["Muziek en video", "Spotify (nu aan het luisteren), YouTube-kanaalkaart"],
-            ["Sociaal", "Bluesky, Mastodon, Snapchat, Instagram, TikTok, X, LinkedIn, Discord, Twitch"],
+            [
+              "Sociaal",
+              "Bluesky, Mastodon, Snapchat, Instagram, TikTok, X, LinkedIn, Discord, Twitch",
+            ],
             ["Code en werk", "GitHub, GitLab, WakaTime"],
             ["Gaming en leren", "Chess.com, Lichess, Duolingo"],
             ["Publiceren en betalingen", "RSS, Lightning, Monero, Ethereum"],
@@ -346,7 +375,11 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
         table: {
           cols: ["", "Statische QR-code", "Dynamische QR-code"],
           rows: [
-            ["Wat het beeld bevat", "De inhoud zelf: een URL, contactkaart of wifi-sleutel", "Een korte ROUT-link"],
+            [
+              "Wat het beeld bevat",
+              "De inhoud zelf: een URL, contactkaart of wifi-sleutel",
+              "Een korte ROUT-link",
+            ],
             ["Waar ze gemaakt wordt", "In je eigen browser", "In je ROUT-account"],
             ["Account nodig", "Nee", "Ja"],
             ["Bestemming later wijzigen", "Nee", "Ja, zonder opnieuw te drukken"],
@@ -435,8 +468,16 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
         table: {
           cols: ["Niveau", "Wat het bewijst", "Hoe"],
           rows: [
-            ["Echt mens", "Je bent één unieke persoon, zonder je naam te onthullen", "Een verificatiedienst of handmatige controle"],
-            ["Wettelijke identiteit", "Je wettelijke naam, uit een officieel document", "Paspoort of eID, bijvoorbeeld via itsme"],
+            [
+              "Echt mens",
+              "Je bent één unieke persoon, zonder je naam te onthullen",
+              "Een verificatiedienst of handmatige controle",
+            ],
+            [
+              "Wettelijke identiteit",
+              "Je wettelijke naam, uit een officieel document",
+              "Paspoort of eID, bijvoorbeeld via itsme",
+            ],
           ],
         },
       },
@@ -449,10 +490,26 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
         table: {
           cols: ["Badge", "Wat ze zegt", "Wat ze niet zegt"],
           rows: [
-            ["Wit zegel", "Deze alias is gekoppeld aan een geverifieerd mens, zonder de wettelijke naam te tonen", "Dat berichten kloppen; het is geen reputatiescore"],
-            ["Blauw vinkje", "De publieke identiteit van het hoofdprofiel is geverifieerd", "Een beroepsvergunning, financiële garantie of aanbeveling door ROUT"],
-            ["Roze vinkje", "Creatorstatus, beheerd via een aanvraag", "Een garantie op kwaliteit van inhoud, bereik of samenwerkingen"],
-            ["Zwart vinkje", "De bedrijfsidentiteit is geverifieerd", "Een aanbeveling van producten, of dat iemand namens dat bedrijf mag handelen"],
+            [
+              "Wit zegel",
+              "Deze alias is gekoppeld aan een geverifieerd mens, zonder de wettelijke naam te tonen",
+              "Dat berichten kloppen; het is geen reputatiescore",
+            ],
+            [
+              "Blauw vinkje",
+              "De publieke identiteit van het hoofdprofiel is geverifieerd",
+              "Een beroepsvergunning, financiële garantie of aanbeveling door ROUT",
+            ],
+            [
+              "Roze vinkje",
+              "Creatorstatus, beheerd via een aanvraag",
+              "Een garantie op kwaliteit van inhoud, bereik of samenwerkingen",
+            ],
+            [
+              "Zwart vinkje",
+              "De bedrijfsidentiteit is geverifieerd",
+              "Een aanbeveling van producten, of dat iemand namens dat bedrijf mag handelen",
+            ],
           ],
         },
       },
@@ -471,9 +528,18 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
           "ROUT geeft drie stappen om een profiel te lezen, en herinnert eraan dat je bij gevoelige transacties altijd het domein, de context en de bevoegdheid van de contactpersoon controleert.",
         ],
         steps: [
-          ["Lees de betekenis", "Open de uitleg bij de badge. Een naamcontrole, een koppeling aan een mens en eigenaarschap van een account zijn verschillende controles."],
-          ["Controleer de bron", "Bij een eigen badge moet de herkomst duidelijk zijn. Een naam die op een officiële instantie lijkt, is geen bewijs van een band."],
-          ["Controleer de context", "Gebruik een badge niet in plaats van een contract, diplomacontrole, leeftijdscontrole of betaalbeveiliging."],
+          [
+            "Lees de betekenis",
+            "Open de uitleg bij de badge. Een naamcontrole, een koppeling aan een mens en eigenaarschap van een account zijn verschillende controles.",
+          ],
+          [
+            "Controleer de bron",
+            "Bij een eigen badge moet de herkomst duidelijk zijn. Een naam die op een officiële instantie lijkt, is geen bewijs van een band.",
+          ],
+          [
+            "Controleer de context",
+            "Gebruik een badge niet in plaats van een contract, diplomacontrole, leeftijdscontrole of betaalbeveiliging.",
+          ],
         ],
       },
     ],
@@ -546,7 +612,10 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
             ["Naam", "De gekozen tijd"],
             ["E-mailadres", "Het afspraaktype"],
             ["Notitie", "De tijdzone van de gast"],
-            ["Elk antwoord op je vragen", "Status, betaalstatus en technische gegevens zoals een IP-adres"],
+            [
+              "Elk antwoord op je vragen",
+              "Status, betaalstatus en technische gegevens zoals een IP-adres",
+            ],
           ],
         },
       },
@@ -655,9 +724,18 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
         table: {
           cols: ["Rol", "Wat ze kan"],
           rows: [
-            ["Eigenaar", "Eindverantwoordelijke: facturatie, eigenaarschap overdragen en de workspace verwijderen"],
-            ["Admin", "Dagelijks beheer: leden, rollen (behalve eigenaar), naam, eigen domein en developer-tools"],
-            ["Developer", "Developer Console: API-sleutels, webhooks en OAuth-apps van de workspace"],
+            [
+              "Eigenaar",
+              "Eindverantwoordelijke: facturatie, eigenaarschap overdragen en de workspace verwijderen",
+            ],
+            [
+              "Admin",
+              "Dagelijks beheer: leden, rollen (behalve eigenaar), naam, eigen domein en developer-tools",
+            ],
+            [
+              "Developer",
+              "Developer Console: API-sleutels, webhooks en OAuth-apps van de workspace",
+            ],
             ["Editor", "Onderhoudt de profielhub en maakt QR-codes en korte links"],
             ["Viewer", "Kan de profielhub en instellingen bekijken, niet bewerken"],
           ],
@@ -670,8 +748,14 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
           "Met een geverifieerd domein toont de workspacepagina jullie domein als officiële link en bewijs je bezoekers dat de workspace echt van jullie bedrijf is. Alleen een Eigenaar of Admin kan een domein koppelen. De verificatiewaarde is cryptografisch aan jullie workspace gebonden, zodat een andere workspace hetzelfde record niet kan hergebruiken.",
         ],
         steps: [
-          ["Vul het domein in", "In Workspace, Instellingen, Domein, bijvoorbeeld link.bedrijf.be."],
-          ["Kopieer het TXT-record", "ROUT toont een recordnaam (_rout.jouwdomein) en een unieke waarde."],
+          [
+            "Vul het domein in",
+            "In Workspace, Instellingen, Domein, bijvoorbeeld link.bedrijf.be.",
+          ],
+          [
+            "Kopieer het TXT-record",
+            "ROUT toont een recordnaam (_rout.jouwdomein) en een unieke waarde.",
+          ],
           ["Zet het bij je DNS-provider", "Maak een TXT-record met exact die naam en waarde."],
           ["Verifieer", "ROUT leest het record; klopt het, dan staat het domein als geverifieerd."],
         ],
@@ -742,9 +826,18 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
         ],
         steps: [
           ["Ontdek de issuer", "Lees /.well-known/openid-configuration van de echte issuer."],
-          ["Start het verzoek", "Genereer per verzoek een state, een nonce en een PKCE-verifier, met de S256-challenge."],
-          ["Verwerk de callback", "Controleer de state en wissel de eenmalige code in met de oorspronkelijke verifier."],
-          ["Valideer het token", "Controleer issuer, audience, nonce, handtekening en geldigheid, en maak dan je eigen sessie."],
+          [
+            "Start het verzoek",
+            "Genereer per verzoek een state, een nonce en een PKCE-verifier, met de S256-challenge.",
+          ],
+          [
+            "Verwerk de callback",
+            "Controleer de state en wissel de eenmalige code in met de oorspronkelijke verifier.",
+          ],
+          [
+            "Valideer het token",
+            "Controleer issuer, audience, nonce, handtekening en geldigheid, en maak dan je eigen sessie.",
+          ],
         ],
       },
       {
@@ -756,9 +849,21 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
         table: {
           cols: ["Scope", "Betekenis", "Regel voor je integratie"],
           rows: [
-            ["openid", "De OpenID Connect-identiteit", "Verplicht; gebruik issuer plus subject als externe sleutel"],
-            ["profile", "Toegestane profielinformatie", "Behandel naam en avatar als veranderlijke weergave"],
-            ["email", "Het gedeelde adres en de verificatiestatus", "Het kan een alias of doorstuuradres zijn; ga niet uit van een hoofdadres"],
+            [
+              "openid",
+              "De OpenID Connect-identiteit",
+              "Verplicht; gebruik issuer plus subject als externe sleutel",
+            ],
+            [
+              "profile",
+              "Toegestane profielinformatie",
+              "Behandel naam en avatar als veranderlijke weergave",
+            ],
+            [
+              "email",
+              "Het gedeelde adres en de verificatiestatus",
+              "Het kan een alias of doorstuuradres zijn; ga niet uit van een hoofdadres",
+            ],
           ],
         },
       },
@@ -780,10 +885,26 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
         table: {
           cols: ["MCP-tool", "Wat ze doet", "Vereist"],
           rows: [
-            ["rout_read_profile", "Geeft publieke JSON-LD van een profiel terug", "Geen aanmelding"],
-            ["rout_generate_qr", "Maakt een gevolgde QR-code of korte link binnen de planlimieten", "Scope assets:write"],
-            ["rout_create_draft", "Bereidt een ongepubliceerd Studio-concept voor", "Scope profile:draft"],
-            ["rout_provision_workspace", "Maakt een workspace zonder eigenaar met een eenmalig claimadres", "Scope assets:write"],
+            [
+              "rout_read_profile",
+              "Geeft publieke JSON-LD van een profiel terug",
+              "Geen aanmelding",
+            ],
+            [
+              "rout_generate_qr",
+              "Maakt een gevolgde QR-code of korte link binnen de planlimieten",
+              "Scope assets:write",
+            ],
+            [
+              "rout_create_draft",
+              "Bereidt een ongepubliceerd Studio-concept voor",
+              "Scope profile:draft",
+            ],
+            [
+              "rout_provision_workspace",
+              "Maakt een workspace zonder eigenaar met een eenmalig claimadres",
+              "Scope assets:write",
+            ],
           ],
         },
       },
@@ -860,10 +981,26 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
         table: {
           cols: ["Domein", "Bewaard", "Niet bewaard"],
           rows: [
-            ["Agenda", "Begin en einde van bezette blokken, een gehashte afspraak-id", "Titels, beschrijvingen, deelnemers, locaties en vergaderlinks"],
-            ["Inloggen", "Je account en de scopes die je goedkeurde, versleutelde koppelsleutels", "Reclame- of trackingprofielen, gegevens buiten goedgekeurde scopes"],
-            ["Donaties", "Niets van het geld zelf", "Kopieën van gedoneerd geld; betalingen gaan per EPC-QR rechtstreeks naar de bank van de creator"],
-            ["Teams", "Je rol per workspace, bestanden met hun eigen bereik", "Gedeelde caches tussen persoonlijk en workspace"],
+            [
+              "Agenda",
+              "Begin en einde van bezette blokken, een gehashte afspraak-id",
+              "Titels, beschrijvingen, deelnemers, locaties en vergaderlinks",
+            ],
+            [
+              "Inloggen",
+              "Je account en de scopes die je goedkeurde, versleutelde koppelsleutels",
+              "Reclame- of trackingprofielen, gegevens buiten goedgekeurde scopes",
+            ],
+            [
+              "Donaties",
+              "Niets van het geld zelf",
+              "Kopieën van gedoneerd geld; betalingen gaan per EPC-QR rechtstreeks naar de bank van de creator",
+            ],
+            [
+              "Teams",
+              "Je rol per workspace, bestanden met hun eigen bereik",
+              "Gedeelde caches tussen persoonlijk en workspace",
+            ],
           ],
         },
       },
@@ -978,13 +1115,25 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
           "ROUT noemt zelf hosten een volwaardige weg, geen bijzaak: jouw domein, jouw database, jouw gegevens. De gids telt zeven stappen.",
         ],
         steps: [
-          ["Kloon de repository", "Haal de broncode op en installeer de afhankelijkheden met Bun of npm."],
+          [
+            "Kloon de repository",
+            "Haal de broncode op en installeer de afhankelijkheden met Bun of npm.",
+          ],
           ["Maak een database", "Een Postgres-compatibel project met zijn verbindingsadres."],
-          ["Stel de omgeving in", "Geheimen voor de server horen bij je host, nooit in de repository."],
-          ["Voer de migraties uit", "Pas de SQL-bestanden in de map db toe voor tabellen, beveiliging per rij en rechten."],
+          [
+            "Stel de omgeving in",
+            "Geheimen voor de server horen bij je host, nooit in de repository.",
+          ],
+          [
+            "Voer de migraties uit",
+            "Pas de SQL-bestanden in de map db toe voor tabellen, beveiliging per rij en rechten.",
+          ],
           ["Start de ontwikkelserver", "De app draait lokaal en herlaadt bij wijzigingen."],
           ["Zet live", "Bouw de productieversie en laat je eigen domein ernaar wijzen."],
-          ["Houd je afsplitsing in orde", "Publiceer de broncode van je aangepaste versie en behoud de naamsvermelding en licentie."],
+          [
+            "Houd je afsplitsing in orde",
+            "Publiceer de broncode van je aangepaste versie en behoud de naamsvermelding en licentie.",
+          ],
         ],
       },
       {

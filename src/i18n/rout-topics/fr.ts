@@ -34,7 +34,10 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
         steps: [
           ["Créez votre passkey", "Une seule confirmation avec votre empreinte ou votre visage."],
           ["Choisissez Se connecter avec ROUT", "Dans toute application qui prend ROUT en charge."],
-          ["Ne partagez que le nécessaire", "Cochez ce que l'application peut voir. Le reste demeure chez vous."],
+          [
+            "Ne partagez que le nécessaire",
+            "Cochez ce que l'application peut voir. Le reste demeure chez vous.",
+          ],
         ],
       },
       {
@@ -46,10 +49,22 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
         table: {
           cols: ["Une application peut recevoir", "Une application ne reçoit jamais"],
           rows: [
-            ["Son propre code pour vous, valable uniquement chez elle", "Votre code auprès d'une autre application"],
-            ["Votre nom et votre photo de profil, si vous l'autorisez", "Vos autres comptes, comme Google ou GitHub"],
-            ["L'adresse e-mail que vous choisissez : réelle ou relais privé", "Les autres applications que vous utilisez"],
-            ["Une preuve supplémentaire telle que « ceci est une personne réelle », uniquement si vous l'approuvez séparément", "Vos clés de paiement, vos documents ou vos alias anonymes"],
+            [
+              "Son propre code pour vous, valable uniquement chez elle",
+              "Votre code auprès d'une autre application",
+            ],
+            [
+              "Votre nom et votre photo de profil, si vous l'autorisez",
+              "Vos autres comptes, comme Google ou GitHub",
+            ],
+            [
+              "L'adresse e-mail que vous choisissez : réelle ou relais privé",
+              "Les autres applications que vous utilisez",
+            ],
+            [
+              "Une preuve supplémentaire telle que « ceci est une personne réelle », uniquement si vous l'approuvez séparément",
+              "Vos clés de paiement, vos documents ou vos alias anonymes",
+            ],
           ],
         },
       },
@@ -70,9 +85,17 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
         table: {
           cols: ["Scope", "Ce que l'application obtient", "Condition"],
           rows: [
-            ["sybil:verify", "La preuve qu'il s'agit d'une seule personne réelle", "Niveau de vérification 1 ou 2"],
+            [
+              "sybil:verify",
+              "La preuve qu'il s'agit d'une seule personne réelle",
+              "Niveau de vérification 1 ou 2",
+            ],
             ["identity:legal_name", "Nom légal", "Niveau de vérification 2"],
-            ["identity:national_id", "Numéro d'identification national", "Niveau 2, un partenaire KYC de confiance et une confirmation récente"],
+            [
+              "identity:national_id",
+              "Numéro d'identification national",
+              "Niveau 2, un partenaire KYC de confiance et une confirmation récente",
+            ],
           ],
         },
       },
@@ -143,8 +166,16 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
         table: {
           cols: ["Face", "Ce que c'est", "Qui peut la scanner"],
           rows: [
-            ["Recto, grand QR code", "Ouvre le profil que vous avez choisi : public ou alias", "Tout le monde. Ne donne jamais d'accès, ne permet pas de payer"],
-            ["Verso, petit QR code et NFC", "Votre code sécurisé de paiement et d'accès", "Uniquement un lecteur ou une caisse vérifiés"],
+            [
+              "Recto, grand QR code",
+              "Ouvre le profil que vous avez choisi : public ou alias",
+              "Tout le monde. Ne donne jamais d'accès, ne permet pas de payer",
+            ],
+            [
+              "Verso, petit QR code et NFC",
+              "Votre code sécurisé de paiement et d'accès",
+              "Uniquement un lecteur ou une caisse vérifiés",
+            ],
           ],
         },
       },
@@ -157,9 +188,19 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
         table: {
           cols: ["Carte", "Usage", "NFC", "QR code"],
           rows: [
-            ["Carte ROUT (Sovereign Key)", "Paiements et accès", "Oui", "Google Wallet : change chaque minute, fonctionne une fois. Apple Wallet : aucun"],
+            [
+              "Carte ROUT (Sovereign Key)",
+              "Paiements et accès",
+              "Oui",
+              "Google Wallet : change chaque minute, fonctionne une fois. Apple Wallet : aucun",
+            ],
             ["Carte de profil public", "Votre carte de visite", "Non", "Vers votre profil public"],
-            ["Carte de profil alias", "Carte de visite de votre alias", "Non", "Vers votre profil alias"],
+            [
+              "Carte de profil alias",
+              "Carte de visite de votre alias",
+              "Non",
+              "Vers votre profil alias",
+            ],
           ],
         },
       },
@@ -262,7 +303,10 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
           cols: ["Catégorie", "Exemples cités par ROUT"],
           rows: [
             ["Musique et vidéo", "Spotify (écoute en cours), carte de chaîne YouTube"],
-            ["Réseaux sociaux", "Bluesky, Mastodon, Snapchat, Instagram, TikTok, X, LinkedIn, Discord, Twitch"],
+            [
+              "Réseaux sociaux",
+              "Bluesky, Mastodon, Snapchat, Instagram, TikTok, X, LinkedIn, Discord, Twitch",
+            ],
             ["Code et travail", "GitHub, GitLab, WakaTime"],
             ["Jeu et apprentissage", "Chess.com, Lichess, Duolingo"],
             ["Publication et paiements", "RSS, Lightning, Monero, Ethereum"],
@@ -280,7 +324,11 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
           rows: [
             ["@nom", "Identité personnelle", "Identifiant et visibilité du profil"],
             ["w/entreprise", "Organisation", "Propriété et droits des membres"],
-            ["Domaine personnalisé", "Votre propre adresse web", "Vérification DNS, certificat et routage"],
+            [
+              "Domaine personnalisé",
+              "Votre propre adresse web",
+              "Vérification DNS, certificat et routage",
+            ],
           ],
         },
       },
@@ -350,7 +398,11 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
         table: {
           cols: ["", "QR code statique", "QR code dynamique"],
           rows: [
-            ["Ce que contient l'image", "Le contenu lui-même : une URL, une carte de contact ou une clé Wi-Fi", "Un lien court ROUT"],
+            [
+              "Ce que contient l'image",
+              "Le contenu lui-même : une URL, une carte de contact ou une clé Wi-Fi",
+              "Un lien court ROUT",
+            ],
             ["Où il est créé", "Dans votre propre navigateur", "Dans votre compte ROUT"],
             ["Compte nécessaire", "Non", "Oui"],
             ["Modifier la destination plus tard", "Non", "Oui, sans réimprimer"],
@@ -439,8 +491,16 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
         table: {
           cols: ["Niveau", "Ce qu'il prouve", "Comment"],
           rows: [
-            ["Personne réelle", "Vous êtes une personne unique, sans révéler votre nom", "Un service de vérification ou un examen manuel"],
-            ["Identité légale", "Votre nom légal, d'après un document officiel", "Passeport ou eID, par exemple via itsme"],
+            [
+              "Personne réelle",
+              "Vous êtes une personne unique, sans révéler votre nom",
+              "Un service de vérification ou un examen manuel",
+            ],
+            [
+              "Identité légale",
+              "Votre nom légal, d'après un document officiel",
+              "Passeport ou eID, par exemple via itsme",
+            ],
           ],
         },
       },
@@ -453,10 +513,26 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
         table: {
           cols: ["Badge", "Ce qu'il dit", "Ce qu'il ne dit pas"],
           rows: [
-            ["Sceau blanc", "Cet alias est relié à une personne vérifiée, sans révéler le nom légal", "Que les publications sont exactes ; ce n'est pas un score de réputation"],
-            ["Coche bleue", "L'identité publique du profil principal a été vérifiée", "Une licence professionnelle, une garantie financière ou une caution de ROUT"],
-            ["Coche rose", "Statut de créateur, géré par candidature", "Une garantie de qualité de contenu, de portée ou de collaborations"],
-            ["Coche noire", "L'identité de l'entreprise a été vérifiée", "Une caution des produits, ni qu'une personne peut agir au nom de cette entreprise"],
+            [
+              "Sceau blanc",
+              "Cet alias est relié à une personne vérifiée, sans révéler le nom légal",
+              "Que les publications sont exactes ; ce n'est pas un score de réputation",
+            ],
+            [
+              "Coche bleue",
+              "L'identité publique du profil principal a été vérifiée",
+              "Une licence professionnelle, une garantie financière ou une caution de ROUT",
+            ],
+            [
+              "Coche rose",
+              "Statut de créateur, géré par candidature",
+              "Une garantie de qualité de contenu, de portée ou de collaborations",
+            ],
+            [
+              "Coche noire",
+              "L'identité de l'entreprise a été vérifiée",
+              "Une caution des produits, ni qu'une personne peut agir au nom de cette entreprise",
+            ],
           ],
         },
       },
@@ -475,9 +551,18 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
           "ROUT donne trois étapes pour lire un profil, et rappelle que pour les transactions sensibles il faut toujours vérifier le domaine, le contexte et l'habilitation de l'interlocuteur.",
         ],
         steps: [
-          ["Lisez la signification", "Ouvrez l'explication du badge. Un contrôle de nom, un lien avec une personne et la propriété d'un compte sont des contrôles différents."],
-          ["Vérifiez la source", "Pour un badge personnalisé, l'origine doit être claire. Un nom qui ressemble à celui d'une autorité officielle ne prouve aucun lien."],
-          ["Vérifiez le contexte", "N'utilisez pas un badge à la place d'un contrat, d'une validation de diplôme, d'une vérification d'âge ou d'une sécurité de paiement."],
+          [
+            "Lisez la signification",
+            "Ouvrez l'explication du badge. Un contrôle de nom, un lien avec une personne et la propriété d'un compte sont des contrôles différents.",
+          ],
+          [
+            "Vérifiez la source",
+            "Pour un badge personnalisé, l'origine doit être claire. Un nom qui ressemble à celui d'une autorité officielle ne prouve aucun lien.",
+          ],
+          [
+            "Vérifiez le contexte",
+            "N'utilisez pas un badge à la place d'un contrat, d'une validation de diplôme, d'une vérification d'âge ou d'une sécurité de paiement.",
+          ],
         ],
       },
     ],
@@ -550,7 +635,10 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
             ["Nom", "Le créneau choisi"],
             ["Adresse e-mail", "Le type de rendez-vous"],
             ["Note", "Le fuseau horaire de l'invité"],
-            ["Chaque réponse à vos questions", "Le statut, le statut de paiement et des données techniques comme une adresse IP"],
+            [
+              "Chaque réponse à vos questions",
+              "Le statut, le statut de paiement et des données techniques comme une adresse IP",
+            ],
           ],
         },
       },
@@ -659,9 +747,18 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
         table: {
           cols: ["Rôle", "Ce qu'il peut faire"],
           rows: [
-            ["Owner", "Responsabilité finale : facturation, transfert de propriété et suppression du workspace"],
-            ["Admin", "Gestion quotidienne : membres, rôles (sauf propriétaire), nom, domaine personnalisé et outils développeur"],
-            ["Developer", "Developer Console : clés API, webhooks et applications OAuth du workspace"],
+            [
+              "Owner",
+              "Responsabilité finale : facturation, transfert de propriété et suppression du workspace",
+            ],
+            [
+              "Admin",
+              "Gestion quotidienne : membres, rôles (sauf propriétaire), nom, domaine personnalisé et outils développeur",
+            ],
+            [
+              "Developer",
+              "Developer Console : clés API, webhooks et applications OAuth du workspace",
+            ],
             ["Editor", "Entretient le hub de profil et crée des QR codes et des liens courts"],
             ["Viewer", "Peut consulter le hub de profil et les réglages, sans les modifier"],
           ],
@@ -674,10 +771,22 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
           "Avec un domaine vérifié, la page du workspace affiche votre domaine comme lien officiel et prouve aux visiteurs que le workspace appartient à votre entreprise. Seul un Owner ou un Admin peut relier un domaine. La valeur de vérification est liée cryptographiquement à votre workspace : un autre workspace ne peut donc pas réutiliser le même enregistrement.",
         ],
         steps: [
-          ["Saisissez le domaine", "Dans Workspace, Settings, Domain, par exemple link.entreprise.be."],
-          ["Copiez l'enregistrement TXT", "ROUT affiche un nom d'enregistrement (_rout.votredomaine) et une valeur unique."],
-          ["Ajoutez-le chez votre fournisseur DNS", "Créez un enregistrement TXT avec exactement ce nom et cette valeur."],
-          ["Vérifiez", "ROUT lit l'enregistrement ; s'il correspond, le domaine est marqué comme vérifié."],
+          [
+            "Saisissez le domaine",
+            "Dans Workspace, Settings, Domain, par exemple link.entreprise.be.",
+          ],
+          [
+            "Copiez l'enregistrement TXT",
+            "ROUT affiche un nom d'enregistrement (_rout.votredomaine) et une valeur unique.",
+          ],
+          [
+            "Ajoutez-le chez votre fournisseur DNS",
+            "Créez un enregistrement TXT avec exactement ce nom et cette valeur.",
+          ],
+          [
+            "Vérifiez",
+            "ROUT lit l'enregistrement ; s'il correspond, le domaine est marqué comme vérifié.",
+          ],
         ],
       },
       {
@@ -746,9 +855,18 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
         ],
         steps: [
           ["Découvrez l'émetteur", "Lisez /.well-known/openid-configuration de l'émetteur réel."],
-          ["Lancez la demande", "Générez un state, un nonce et un vérificateur PKCE par demande, avec le défi S256."],
-          ["Traitez le rappel", "Contrôlez le state et échangez le code à usage unique avec le vérificateur d'origine."],
-          ["Validez le jeton", "Contrôlez l'émetteur, l'audience, le nonce, la signature et la validité, puis créez votre propre session."],
+          [
+            "Lancez la demande",
+            "Générez un state, un nonce et un vérificateur PKCE par demande, avec le défi S256.",
+          ],
+          [
+            "Traitez le rappel",
+            "Contrôlez le state et échangez le code à usage unique avec le vérificateur d'origine.",
+          ],
+          [
+            "Validez le jeton",
+            "Contrôlez l'émetteur, l'audience, le nonce, la signature et la validité, puis créez votre propre session.",
+          ],
         ],
       },
       {
@@ -760,9 +878,21 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
         table: {
           cols: ["Scope", "Signification", "Règle d'intégration"],
           rows: [
-            ["openid", "L'identité OpenID Connect", "Obligatoire ; utilisez émetteur plus sujet comme clé externe"],
-            ["profile", "Les informations de profil autorisées", "Traitez le nom et l'avatar comme des valeurs d'affichage modifiables"],
-            ["email", "L'adresse partagée et son statut de vérification", "Ce peut être un alias ou un relais ; ne supposez pas une adresse principale"],
+            [
+              "openid",
+              "L'identité OpenID Connect",
+              "Obligatoire ; utilisez émetteur plus sujet comme clé externe",
+            ],
+            [
+              "profile",
+              "Les informations de profil autorisées",
+              "Traitez le nom et l'avatar comme des valeurs d'affichage modifiables",
+            ],
+            [
+              "email",
+              "L'adresse partagée et son statut de vérification",
+              "Ce peut être un alias ou un relais ; ne supposez pas une adresse principale",
+            ],
           ],
         },
       },
@@ -785,9 +915,17 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
           cols: ["Outil MCP", "Ce qu'il fait", "Condition"],
           rows: [
             ["rout_read_profile", "Renvoie le JSON-LD public d'un profil", "Aucune connexion"],
-            ["rout_generate_qr", "Crée un QR code ou un lien court suivi, dans les limites de la formule", "Scope assets:write"],
+            [
+              "rout_generate_qr",
+              "Crée un QR code ou un lien court suivi, dans les limites de la formule",
+              "Scope assets:write",
+            ],
             ["rout_create_draft", "Prépare un brouillon Studio non publié", "Scope profile:draft"],
-            ["rout_provision_workspace", "Crée un workspace de préparation sans propriétaire, avec une adresse de revendication à usage unique", "Scope assets:write"],
+            [
+              "rout_provision_workspace",
+              "Crée un workspace de préparation sans propriétaire, avec une adresse de revendication à usage unique",
+              "Scope assets:write",
+            ],
           ],
         },
       },
@@ -864,10 +1002,26 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
         table: {
           cols: ["Domaine", "Conservé", "Non conservé"],
           rows: [
-            ["Agenda", "Début et fin des plages occupées, un identifiant d'événement haché", "Titres, descriptions, participants, lieux et liens de réunion"],
-            ["Connexion", "Votre compte et les scopes approuvés, des clés de connexion chiffrées", "Profils publicitaires ou de suivi, données hors des scopes approuvés"],
-            ["Dons", "Rien de l'argent lui-même", "Aucune copie de l'argent donné ; les paiements vont par QR code EPC directement à la banque du créateur"],
-            ["Équipes", "Votre rôle par workspace, des fichiers étiquetés avec leur propre périmètre", "Caches partagés entre périmètre personnel et workspace"],
+            [
+              "Agenda",
+              "Début et fin des plages occupées, un identifiant d'événement haché",
+              "Titres, descriptions, participants, lieux et liens de réunion",
+            ],
+            [
+              "Connexion",
+              "Votre compte et les scopes approuvés, des clés de connexion chiffrées",
+              "Profils publicitaires ou de suivi, données hors des scopes approuvés",
+            ],
+            [
+              "Dons",
+              "Rien de l'argent lui-même",
+              "Aucune copie de l'argent donné ; les paiements vont par QR code EPC directement à la banque du créateur",
+            ],
+            [
+              "Équipes",
+              "Votre rôle par workspace, des fichiers étiquetés avec leur propre périmètre",
+              "Caches partagés entre périmètre personnel et workspace",
+            ],
           ],
         },
       },
@@ -982,13 +1136,31 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
           "ROUT qualifie l'auto-hébergement de voie à part entière, pas d'ajout tardif : votre domaine, votre base de données, vos données. Son guide énumère sept étapes.",
         ],
         steps: [
-          ["Clonez le dépôt", "Récupérez le code source et installez les dépendances avec Bun ou npm."],
+          [
+            "Clonez le dépôt",
+            "Récupérez le code source et installez les dépendances avec Bun ou npm.",
+          ],
           ["Créez une base de données", "Un projet compatible Postgres et sa chaîne de connexion."],
-          ["Configurez l'environnement", "Les secrets côté serveur vont chez votre hébergeur, jamais dans le dépôt."],
-          ["Exécutez les migrations", "Appliquez les fichiers SQL du dossier db pour créer les tables, la sécurité au niveau des lignes et les droits."],
-          ["Démarrez le serveur de développement", "L'application tourne en local avec rechargement à chaud."],
-          ["Déployez", "Construisez la version de production et pointez votre propre domaine dessus."],
-          ["Gardez votre fork conforme", "Publiez le code source de votre version modifiée et conservez l'attribution et la mention de licence."],
+          [
+            "Configurez l'environnement",
+            "Les secrets côté serveur vont chez votre hébergeur, jamais dans le dépôt.",
+          ],
+          [
+            "Exécutez les migrations",
+            "Appliquez les fichiers SQL du dossier db pour créer les tables, la sécurité au niveau des lignes et les droits.",
+          ],
+          [
+            "Démarrez le serveur de développement",
+            "L'application tourne en local avec rechargement à chaud.",
+          ],
+          [
+            "Déployez",
+            "Construisez la version de production et pointez votre propre domaine dessus.",
+          ],
+          [
+            "Gardez votre fork conforme",
+            "Publiez le code source de votre version modifiée et conservez l'attribution et la mention de licence.",
+          ],
         ],
       },
       {

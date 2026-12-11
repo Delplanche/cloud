@@ -31,12 +31,7 @@ import {
   ROUT_VERIFIED_ISO,
   getRoutDict,
 } from "@/i18n/rout";
-import {
-  ROUT_TOPIC_KEYS,
-  routTopicIndex,
-  routTopicPath,
-  routTopicUi,
-} from "@/i18n/rout-topics";
+import { ROUT_TOPIC_KEYS, routTopicIndex, routTopicPath, routTopicUi } from "@/i18n/rout-topics";
 
 export const Route = createFileRoute("/$lang/$slug")({
   beforeLoad: ({ params }) => {
@@ -57,7 +52,10 @@ export const Route = createFileRoute("/$lang/$slug")({
         : page === "gateway"
           ? { title: extra.gateway.metaTitle, description: extra.gateway.metaDescription }
           : page === "rout"
-            ? { title: getRoutDict(locale).metaTitle, description: getRoutDict(locale).metaDescription }
+            ? {
+                title: getRoutDict(locale).metaTitle,
+                description: getRoutDict(locale).metaDescription,
+              }
             : getDict(locale).meta[page as Exclude<PageKey, "home" | "faq" | "gateway" | "rout">];
 
     return {

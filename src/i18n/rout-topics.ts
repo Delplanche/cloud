@@ -236,7 +236,8 @@ export const routTopicUi: Record<Locale, RoutTopicUi> = {
     publishedBy: "Published by delplanche.cloud",
     writtenBy: "Written by",
     notFoundTitle: "This ROUT page does not exist",
-    notFoundLead: "The address may be mistyped or the page may have moved. The overview lists every ROUT subject.",
+    notFoundLead:
+      "The address may be mistyped or the page may have moved. The overview lists every ROUT subject.",
     answerLabel: "Short answer",
     factsLabel: "Key facts",
     factsTitle: "The essentials",
@@ -271,7 +272,8 @@ export const routTopicUi: Record<Locale, RoutTopicUi> = {
     publishedBy: "Uitgegeven door delplanche.cloud",
     writtenBy: "Geschreven door",
     notFoundTitle: "Deze ROUT-pagina bestaat niet",
-    notFoundLead: "Het adres is misschien verkeerd getypt of de pagina is verplaatst. In het overzicht staan alle onderwerpen over ROUT.",
+    notFoundLead:
+      "Het adres is misschien verkeerd getypt of de pagina is verplaatst. In het overzicht staan alle onderwerpen over ROUT.",
     answerLabel: "Kort antwoord",
     factsLabel: "Kernfeiten",
     factsTitle: "De essentie",
@@ -306,7 +308,8 @@ export const routTopicUi: Record<Locale, RoutTopicUi> = {
     publishedBy: "Publié par delplanche.cloud",
     writtenBy: "Rédigé par",
     notFoundTitle: "Cette page ROUT n'existe pas",
-    notFoundLead: "L'adresse est peut-être mal saisie ou la page a été déplacée. La vue d'ensemble reprend tous les sujets sur ROUT.",
+    notFoundLead:
+      "L'adresse est peut-être mal saisie ou la page a été déplacée. La vue d'ensemble reprend tous les sujets sur ROUT.",
     answerLabel: "Réponse courte",
     factsLabel: "Faits clés",
     factsTitle: "L'essentiel",
@@ -334,7 +337,10 @@ export const routTopicUi: Record<Locale, RoutTopicUi> = {
 };
 
 /** Short titles and summaries, used for navigation between the pages. */
-export const routTopicIndex: Record<Locale, Record<RoutTopicKey, { title: string; summary: string }>> = {
+export const routTopicIndex: Record<
+  Locale,
+  Record<RoutTopicKey, { title: string; summary: string }>
+> = {
   en: {
     identity: {
       title: "Sign in with ROUT",
@@ -346,27 +352,33 @@ export const routTopicIndex: Record<Locale, Record<RoutTopicKey, { title: string
     },
     profiles: {
       title: "Profile hub",
-      summary: "A designed link-in-bio page with audiences, aliases, integrations and your own domain.",
+      summary:
+        "A designed link-in-bio page with audiences, aliases, integrations and your own domain.",
     },
     "qr-links": {
       title: "QR codes and short links",
-      summary: "Static codes made in your browser, dynamic codes you can redirect, statistics without cookies.",
+      summary:
+        "Static codes made in your browser, dynamic codes you can redirect, statistics without cookies.",
     },
     verification: {
       title: "Verification and badges",
-      summary: "Real human versus legal identity, the four badges and what each one does not prove.",
+      summary:
+        "Real human versus legal identity, the four badges and what each one does not prove.",
     },
     creators: {
       title: "Bookings, support and questions",
-      summary: "Encrypted bookings, tips that go straight to your bank and anonymous questions with limits.",
+      summary:
+        "Encrypted bookings, tips that go straight to your bank and anonymous questions with limits.",
     },
     workspaces: {
       title: "Workspaces and pricing",
-      summary: "Free for people, four workspace plans, five team roles and verified custom domains.",
+      summary:
+        "Free for people, four workspace plans, five team roles and verified custom domains.",
     },
     developers: {
       title: "Developers and AI agents",
-      summary: "OpenID Connect with PKCE, signed webhooks, an MCP server and machine-readable guides.",
+      summary:
+        "OpenID Connect with PKCE, signed webhooks, an MCP server and machine-readable guides.",
     },
     privacy: {
       title: "Privacy and security",
@@ -374,7 +386,8 @@ export const routTopicIndex: Record<Locale, Record<RoutTopicKey, { title: string
     },
     "open-source": {
       title: "Open source and self-hosting",
-      summary: "AGPL-3.0-or-later, what network copyleft means and what running your own instance takes.",
+      summary:
+        "AGPL-3.0-or-later, what network copyleft means and what running your own instance takes.",
     },
   },
   nl: {
@@ -384,81 +397,100 @@ export const routTopicIndex: Record<Locale, Record<RoutTopicKey, { title: string
     },
     card: {
       title: "ROUT Card en Wallet",
-      summary: "Drie passen met elk één taak, een kaart met twee kanten en codes die binnen minuten vervallen.",
+      summary:
+        "Drie passen met elk één taak, een kaart met twee kanten en codes die binnen minuten vervallen.",
     },
     profiles: {
       title: "Profielhub",
-      summary: "Een ontworpen link-in-bio-pagina met doelgroepen, aliassen, koppelingen en je eigen domein.",
+      summary:
+        "Een ontworpen link-in-bio-pagina met doelgroepen, aliassen, koppelingen en je eigen domein.",
     },
     "qr-links": {
       title: "QR-codes en korte links",
-      summary: "Statische codes uit je eigen browser, dynamische codes die je kunt omleiden, statistieken zonder cookies.",
+      summary:
+        "Statische codes uit je eigen browser, dynamische codes die je kunt omleiden, statistieken zonder cookies.",
     },
     verification: {
       title: "Verificatie en badges",
-      summary: "Echt mens tegenover wettelijke identiteit, de vier badges en wat elk ervan niet bewijst.",
+      summary:
+        "Echt mens tegenover wettelijke identiteit, de vier badges en wat elk ervan niet bewijst.",
     },
     creators: {
       title: "Boekingen, steun en vragen",
-      summary: "Versleutelde boekingen, fooien die rechtstreeks naar je bank gaan en anonieme vragen met grenzen.",
+      summary:
+        "Versleutelde boekingen, fooien die rechtstreeks naar je bank gaan en anonieme vragen met grenzen.",
     },
     workspaces: {
       title: "Workspaces en prijzen",
-      summary: "Gratis voor personen, vier workspaceplannen, vijf teamrollen en geverifieerde eigen domeinen.",
+      summary:
+        "Gratis voor personen, vier workspaceplannen, vijf teamrollen en geverifieerde eigen domeinen.",
     },
     developers: {
       title: "Developers en AI-agents",
-      summary: "OpenID Connect met PKCE, ondertekende webhooks, een MCP-server en machineleesbare gidsen.",
+      summary:
+        "OpenID Connect met PKCE, ondertekende webhooks, een MCP-server en machineleesbare gidsen.",
     },
     privacy: {
       title: "Privacy en beveiliging",
-      summary: "Wat ROUT bewaart, wat het versleutelt, waar gegevens staan en welke leveranciers het noemt.",
+      summary:
+        "Wat ROUT bewaart, wat het versleutelt, waar gegevens staan en welke leveranciers het noemt.",
     },
     "open-source": {
       title: "Open source en zelf hosten",
-      summary: "AGPL-3.0-or-later, wat netwerk-copyleft betekent en wat een eigen installatie vraagt.",
+      summary:
+        "AGPL-3.0-or-later, wat netwerk-copyleft betekent en wat een eigen installatie vraagt.",
     },
   },
   fr: {
     identity: {
       title: "Se connecter avec ROUT",
-      summary: "Passkeys, OpenID Connect, un identifiant distinct par application et des relais e-mail privés.",
+      summary:
+        "Passkeys, OpenID Connect, un identifiant distinct par application et des relais e-mail privés.",
     },
     card: {
       title: "ROUT Card et Wallet",
-      summary: "Trois cartes avec chacune un rôle, une carte à deux faces et des codes qui expirent en quelques minutes.",
+      summary:
+        "Trois cartes avec chacune un rôle, une carte à deux faces et des codes qui expirent en quelques minutes.",
     },
     profiles: {
       title: "Hub de profil",
-      summary: "Une page link-in-bio soignée avec audiences, alias, intégrations et votre propre domaine.",
+      summary:
+        "Une page link-in-bio soignée avec audiences, alias, intégrations et votre propre domaine.",
     },
     "qr-links": {
       title: "QR codes et liens courts",
-      summary: "Des codes statiques créés dans votre navigateur, des codes dynamiques redirigeables, des statistiques sans cookies.",
+      summary:
+        "Des codes statiques créés dans votre navigateur, des codes dynamiques redirigeables, des statistiques sans cookies.",
     },
     verification: {
       title: "Vérification et badges",
-      summary: "Personne réelle ou identité légale, les quatre badges et ce que chacun ne prouve pas.",
+      summary:
+        "Personne réelle ou identité légale, les quatre badges et ce que chacun ne prouve pas.",
     },
     creators: {
       title: "Réservations, soutien et questions",
-      summary: "Réservations chiffrées, pourboires versés directement sur votre compte et questions anonymes encadrées.",
+      summary:
+        "Réservations chiffrées, pourboires versés directement sur votre compte et questions anonymes encadrées.",
     },
     workspaces: {
       title: "Workspaces et tarifs",
-      summary: "Gratuit pour les particuliers, quatre formules, cinq rôles d'équipe et des domaines vérifiés.",
+      summary:
+        "Gratuit pour les particuliers, quatre formules, cinq rôles d'équipe et des domaines vérifiés.",
     },
     developers: {
       title: "Développeurs et agents IA",
-      summary: "OpenID Connect avec PKCE, webhooks signés, un serveur MCP et des guides lisibles par machine.",
+      summary:
+        "OpenID Connect avec PKCE, webhooks signés, un serveur MCP et des guides lisibles par machine.",
     },
     privacy: {
       title: "Confidentialité et sécurité",
-      summary: "Ce que ROUT conserve, ce qu'il chiffre, où résident les données et quels fournisseurs il nomme.",
+      summary:
+        "Ce que ROUT conserve, ce qu'il chiffre, où résident les données et quels fournisseurs il nomme.",
     },
     "open-source": {
       title: "Open source et auto-hébergement",
-      summary: "AGPL-3.0-or-later, ce que signifie le copyleft réseau et ce qu'exige votre propre instance.",
+      summary:
+        "AGPL-3.0-or-later, ce que signifie le copyleft réseau et ce qu'exige votre propre instance.",
     },
   },
 };

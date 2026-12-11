@@ -1,0 +1,807 @@
+{
+  "baseUrl": "http://localhost:8080",
+  "generatedAt": "2026-12-11T08:10:53.081Z",
+  "routesChecked": 72,
+  "routesPassing": 72,
+  "sitemapEntries": 72,
+  "totals": {
+    "issues": 0,
+    "critical": 0,
+    "byCategory": {}
+  },
+  "routes": [
+    {
+      "path": "/en",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/nl",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/fr",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/en/stack",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/nl/infrastructuur",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/fr/infrastructure",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/en/security",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/nl/beveiliging",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/fr/securite",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/en/onboarding",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/nl/onboarding",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/fr/integration",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/en/faq",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/nl/faq",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/fr/faq",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/en/gateway",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/nl/gateway",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/fr/gateway",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/en/rout",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/nl/rout",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/fr/rout",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/en/contact",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/nl/contact",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/fr/contact",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/en/legal",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/nl/juridisch",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/fr/mentions-legales",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/en/privacy",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/nl/privacy",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/fr/confidentialite",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/en/cloud/hosting",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/nl/cloud/hosting",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/fr/cloud/hosting",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/en/cloud/vps",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/nl/cloud/vps",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/fr/cloud/vps",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/en/cloud/ksuite",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/nl/cloud/ksuite",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/fr/cloud/ksuite",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/en/cloud/storage",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/nl/cloud/storage",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/fr/cloud/storage",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/en/rout/sign-in-with-rout",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/nl/rout/inloggen-met-rout",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/fr/rout/connexion-avec-rout",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/en/rout/rout-card-and-wallet",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/nl/rout/rout-card-en-wallet",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/fr/rout/rout-card-et-wallet",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/en/rout/profile-hub",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/nl/rout/profielhub",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/fr/rout/hub-de-profil",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/en/rout/qr-codes-and-short-links",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/nl/rout/qr-codes-en-korte-links",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/fr/rout/qr-codes-et-liens-courts",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/en/rout/verification-and-badges",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/nl/rout/verificatie-en-badges",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/fr/rout/verification-et-badges",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/en/rout/bookings-support-and-questions",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/nl/rout/boekingen-steun-en-vragen",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/fr/rout/reservations-soutien-et-questions",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/en/rout/workspaces-and-pricing",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/nl/rout/workspaces-en-prijzen",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/fr/rout/workspaces-et-tarifs",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/en/rout/developers-and-ai-agents",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/nl/rout/developers-en-ai-agents",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/fr/rout/developpeurs-et-agents-ia",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/en/rout/privacy-and-security",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/nl/rout/privacy-en-beveiliging",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/fr/rout/confidentialite-et-securite",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/en/rout/open-source-and-self-hosting",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/nl/rout/open-source-en-zelf-hosten",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    },
+    {
+      "path": "/fr/rout/open-source-et-auto-hebergement",
+      "status": "pass",
+      "checks": {
+        "canonical": "pass",
+        "hreflang": "pass",
+        "xDefault": "pass",
+        "sitemap": "pass"
+      },
+      "issues": []
+    }
+  ],
+  "criticalIssues": []
+}

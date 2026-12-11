@@ -112,9 +112,7 @@ export function RoutPage({ locale }: { locale: Locale }) {
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className="mt-3 text-xl leading-tight text-ebony">{product.name}</h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-muted-ink">
-                {r.products.items[i]}
-              </p>
+              <p className="mt-2.5 text-sm leading-relaxed text-muted-ink">{r.products.items[i]}</p>
               <a
                 href={product.href}
                 target="_blank"
@@ -213,7 +211,12 @@ export function RoutPage({ locale }: { locale: Locale }) {
               key={href}
               className="flex min-w-0 flex-col gap-1 border-b border-gridline py-3.5 text-sm"
             >
-              <a href={href} target="_blank" rel="noopener" className={`${extLinkClass} text-ebony`}>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener"
+                className={`${extLinkClass} text-ebony`}
+              >
                 {r.sources.labels[i] ?? href}
               </a>
               <span className="font-mono text-[10px] break-all text-muted-ink">
