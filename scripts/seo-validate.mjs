@@ -33,6 +33,22 @@ const SLUGS = {
 
 const CLOUD_TARGETS = ["hosting", "vps", "ksuite", "storage"];
 
+// ROUT topic pages: slugs are read from the registry so there is one source of truth.
+const { readFile } = await import("node:fs/promises");
+const topicSource = await readFile(new URL("../src/i18n/rout-topics.ts", import.meta.url), "utf8");
+const slugBlock = topicSource.slice(
+  topicSource.indexOf("export const routTopicSlugs"),
+  topicSource.indexOf("const r = ("),
+);
+const TOPIC_SLUGS = Object.fromEntries(
+  [
+    ...slugBlock.matchAll(
+      /(?:"([\w-]+)"|(\w+)):\s*\{\s*en:\s*"([^"]+)",\s*nl:\s*"([^"]+)",\s*fr:\s*"([^"]+)",?\s*\}/g,
+    ),
+  ].map((m) => [m[1] ?? m[2], { en: m[3], nl: m[4], fr: m[5] }]),
+);
+if (Object.keys(TOPIC_SLUGS).length === 0) throw new Error("No ROUT topic slugs found");
+
 const errors = [];
 const fail = (msg) => errors.push(msg);
 
@@ -41,6 +57,7 @@ const pagePath = (locale, page) => {
   return slug ? `/${locale}/${slug}` : `/${locale}`;
 };
 const cloudPath = (locale, target) => `/${locale}/cloud/${target}`;
+const topicPath = (locale, topic) => `/${locale}/rout/${TOPIC_SLUGS[topic][locale]}`;
 
 const routes = [
   ...Object.keys(SLUGS).flatMap((page) =>
@@ -48,6 +65,9 @@ const routes = [
   ),
   ...CLOUD_TARGETS.flatMap((target) =>
     LOCALES.map((l) => ({ path: cloudPath(l, target), locale: l, key: `cloud:${target}` })),
+  ),
+  ...Object.keys(TOPIC_SLUGS).flatMap((topic) =>
+    LOCALES.map((l) => ({ path: topicPath(l, topic), locale: l, key: `topic:${topic}` })),
   ),
 ];
 
@@ -81,7 +101,11 @@ async function checkRoute({ path, locale, key }) {
   const expected = new Map(
     LOCALES.map((l) => [
       l,
-      key.startsWith("cloud:") ? cloudPath(l, key.slice(6)) : pagePath(l, key.slice(5)),
+      key.startsWith("cloud:")
+        ? cloudPath(l, key.slice(6))
+        : key.startsWith("topic:")
+          ? topicPath(l, key.slice(6))
+          : pagePath(l, key.slice(5)),
     ]),
   );
 

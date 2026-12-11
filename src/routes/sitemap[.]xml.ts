@@ -10,6 +10,7 @@ import {
   type PageKey,
 } from "@/i18n/config";
 import { cloudTargets } from "@/i18n/cloud";
+import { ROUT_TOPIC_KEYS, routTopicPath } from "@/i18n/rout-topics";
 
 const pages = Object.keys(slugs) as PageKey[];
 
@@ -64,11 +65,29 @@ export const Route = createFileRoute("/sitemap.xml")({
           ),
         );
 
+        const routTopicUrls = ROUT_TOPIC_KEYS.flatMap((key) =>
+          locales.map((locale) =>
+            [
+              `  <url>`,
+              `    <loc>${SITE_URL}${routTopicPath(locale, key)}</loc>`,
+              ...locales.map(
+                (alt) =>
+                  `    <xhtml:link rel="alternate" hreflang="${htmlLang[alt]}" href="${SITE_URL}${routTopicPath(alt, key)}"/>`,
+              ),
+              `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}${routTopicPath("en", key)}"/>`,
+              `    <changefreq>monthly</changefreq>`,
+              `    <priority>0.7</priority>`,
+              `  </url>`,
+            ].join("\n"),
+          ),
+        );
+
         const xml = [
           `<?xml version="1.0" encoding="UTF-8"?>`,
           `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">`,
           ...urls,
           ...cloudUrls,
+          ...routTopicUrls,
           `</urlset>`,
         ].join("\n");
 
