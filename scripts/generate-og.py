@@ -163,6 +163,12 @@ PAGES = {
         "nl": ("Profiel / ROUT", "ROUT, de soevereine digitale identiteit", "Profielhub, QR-codes, korte links, inloggen met passkeys en de ROUT Card. Open source, Europees."),
         "fr": ("Profil / ROUT", "ROUT, l'identité numérique souveraine", "Hub de profil, QR codes, liens courts, connexion par passkeys et ROUT Card. Open source, européen."),
     },
+    "press": {
+        "accent": EBONY,
+        "en": ("Press / Brand kit", "Press & Brand Kit", "The logo as SVG and PNG, the colours, the typefaces and a description you can quote."),
+        "nl": ("Pers / Merkkit", "Pers & Merkkit", "Het logo als SVG en PNG, de kleuren, de lettertypes en een omschrijving die je mag overnemen."),
+        "fr": ("Presse / Kit de marque", "Presse & Kit de Marque", "Le logo en SVG et PNG, les couleurs, les polices et une description prête à citer."),
+    },
     "legal": {
         "accent": EBONY,
         "en": ("Legal", "Legal Impressum", "Publisher identification, jurisdiction and liability statement."),

@@ -26,6 +26,7 @@ const SLUGS = {
   faq: { en: "faq", nl: "faq", fr: "faq" },
   gateway: { en: "gateway", nl: "gateway", fr: "gateway" },
   rout: { en: "rout", nl: "rout", fr: "rout" },
+  press: { en: "press", nl: "pers", fr: "presse" },
   contact: { en: "contact", nl: "contact", fr: "contact" },
   legal: { en: "legal", nl: "juridisch", fr: "mentions-legales" },
   privacy: { en: "privacy", nl: "privacy", fr: "confidentialite" },

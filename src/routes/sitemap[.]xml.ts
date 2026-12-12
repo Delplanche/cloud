@@ -22,6 +22,7 @@ const priority: Partial<Record<PageKey, string>> = {
   faq: "0.8",
   gateway: "0.6",
   rout: "0.8",
+  press: "0.5",
   contact: "0.8",
   legal: "0.3",
   privacy: "0.3",

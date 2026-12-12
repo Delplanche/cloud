@@ -154,11 +154,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         type: "font/woff2",
         crossOrigin: "anonymous",
       },
-      { rel: "icon", type: "image/png", href: "/favicon.png" },
-      { rel: "shortcut icon", type: "image/png", href: "/favicon.png" },
+      // Vector first (follows the visitor's light or dark theme), .ico for older browsers.
+      { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
+      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg", sizes: "any" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
-      { rel: "icon", type: "image/png", href: "/icon-192.png", sizes: "192x192" },
-      { rel: "icon", type: "image/png", href: "/icon-512.png", sizes: "512x512" },
       { rel: "manifest", href: "/manifest.json" },
     ],
     scripts: [
@@ -180,8 +179,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           logo: {
             "@type": "ImageObject",
             url: "https://delplanche.cloud/logo.png",
-            width: 702,
-            height: 160,
+            width: 2824,
+            height: 640,
           },
           image: "https://delplanche.cloud/og-image.jpg",
           description:

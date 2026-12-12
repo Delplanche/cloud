@@ -4,6 +4,7 @@ import { Menu } from "lucide-react";
 import { LanguageSwitcher, LocaleLink, useDict, useLocale } from "@/i18n";
 import type { PageKey } from "@/i18n/config";
 import { getExtraDict } from "@/i18n/extra";
+import { Logo } from "@/components/site/Logo";
 
 const navPages: {
   page: PageKey;
@@ -26,13 +27,7 @@ export function BrandMark({ className }: { className?: string }) {
       className={`${className ?? ""} inline-flex min-h-11 items-center transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-moss`}
       aria-label="delplanche.cloud"
     >
-      <img
-        src="/logo.png"
-        alt="delplanche.cloud — Cloud Solutions"
-        className="h-7 w-auto md:h-8"
-        width={706}
-        height={160}
-      />
+      <Logo className="h-7 w-auto text-ebony md:h-8" />
     </Link>
   );
 }

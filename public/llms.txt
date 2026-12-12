@@ -10,6 +10,7 @@
 - [Onboarding](https://delplanche.cloud/en/onboarding): Infrastructure request.
 - [FAQ](https://delplanche.cloud/en/faq): Migration guide and answers.
 - [Contact](https://delplanche.cloud/en/contact): Direct contact and verification.
+- [Press and brand kit](https://delplanche.cloud/en/press): The official logo as SVG and PNG, brand colours, typefaces, facts and a description to quote. The name is always written delplanche.cloud, lowercase with the dot.
 
 ## ROUT
 

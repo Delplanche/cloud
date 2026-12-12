@@ -20,6 +20,8 @@ import { PrivacyPage } from "@/components/pages/PrivacyPage";
 import { FaqPage } from "@/components/pages/FaqPage";
 import { GatewayPage } from "@/components/pages/GatewayPage";
 import { RoutPage } from "@/components/pages/RoutPage";
+import { PressPage } from "@/components/pages/PressPage";
+import { PRESS_ASSETS, getPressDict } from "@/i18n/press";
 import {
   ROUT_APP_ID,
   ROUT_FOUNDER_ID,
@@ -56,7 +58,14 @@ export const Route = createFileRoute("/$lang/$slug")({
                 title: getRoutDict(locale).metaTitle,
                 description: getRoutDict(locale).metaDescription,
               }
-            : getDict(locale).meta[page as Exclude<PageKey, "home" | "faq" | "gateway" | "rout">];
+            : page === "press"
+              ? {
+                  title: getPressDict(locale).metaTitle,
+                  description: getPressDict(locale).metaDescription,
+                }
+              : getDict(locale).meta[
+                  page as Exclude<PageKey, "home" | "faq" | "gateway" | "rout" | "press">
+                ];
 
     return {
       meta: [
@@ -71,6 +80,7 @@ export const Route = createFileRoute("/$lang/$slug")({
       ],
       links: alternateLinks(locale, page),
       ...(page === "rout" ? { scripts: routStructuredData(locale) } : {}),
+      ...(page === "press" ? { scripts: pressStructuredData(locale) } : {}),
     };
   },
   component: SlugRoute,
@@ -174,6 +184,54 @@ function routStructuredData(locale: Locale) {
   ];
 }
 
+/** Structured data for the press page: the official logo files, tied to the organisation. */
+function pressStructuredData(locale: Locale) {
+  const p = getPressDict(locale);
+  const url = `${SITE_URL}${localePath(locale, "press")}`;
+  return [
+    {
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": `${url}#page`,
+            url,
+            name: p.metaTitle,
+            description: p.metaDescription,
+            inLanguage: locale,
+            about: { "@id": `${SITE_URL}/#organization` },
+            publisher: { "@id": `${SITE_URL}/#organization` },
+            hasPart: PRESS_ASSETS.map((asset) => ({
+              "@type": "ImageObject",
+              name: p.downloads.assets[asset.key].name,
+              description: p.downloads.assets[asset.key].note,
+              contentUrl: `${SITE_URL}/brand/${asset.file}.svg`,
+              encodingFormat: "image/svg+xml",
+              representativeOfPage: asset.key === "logoDark",
+              creator: { "@id": `${SITE_URL}/#organization` },
+              copyrightHolder: { "@id": `${SITE_URL}/#organization` },
+            })),
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: "delplanche.cloud",
+                item: `${SITE_URL}${localePath(locale, "home")}`,
+              },
+              { "@type": "ListItem", position: 2, name: p.title, item: url },
+            ],
+          },
+        ],
+      }),
+    },
+  ];
+}
+
 function SlugRoute() {
   const { lang, slug } = Route.useParams();
   const locale = toLocale(lang);
@@ -193,6 +251,8 @@ function SlugRoute() {
       return <GatewayPage locale={locale} />;
     case "rout":
       return <RoutPage locale={locale} />;
+    case "press":
+      return <PressPage locale={locale} />;
     case "contact":
       return <ContactPage t={t} />;
     case "legal":
