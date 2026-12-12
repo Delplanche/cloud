@@ -1080,7 +1080,7 @@ export const topics: Record<RoutTopicKey, RoutTopic> = {
       "ROUT is open source under the GNU Affero General Public License, version 3 or later (AGPL-3.0-or-later). Anyone can read the code in its public repository, and whoever runs a modified version as a network service must publish those modifications. ROUT also documents how to run your own instance on your own domain and database.",
     facts: [
       "Licence: AGPL-3.0-or-later, a network copyleft licence.",
-      "Source code: github.com/Routbe/routbe-main-website.",
+      "Source code: github.com/Routbe/rout.",
       "Self-hosting needs Node.js 18 or newer or Bun 1.0 or newer, a Postgres database and a domain with DNS access.",
       "A static QR code keeps working even if the service disappears.",
       "You can bring your own identity provider, such as Keycloak, Authentik or Authelia.",

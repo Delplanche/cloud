@@ -96,7 +96,7 @@ const en: RoutDict = {
         "A sovereign digital identity platform: profile hub, QR codes, short links, sign-in provider and wallet card",
       ],
       ["Licence", "Open source under AGPL-3.0-or-later"],
-      ["Source code", "github.com/Routbe/routbe-main-website"],
+      ["Source code", "github.com/Routbe/rout"],
       ["Sign-in", "Passkeys first; OpenID Connect for \"Sign in with ROUT\""],
       [
         "Data location",
@@ -374,7 +374,7 @@ const nl: RoutDict = {
         "Een platform voor soevereine digitale identiteit: profielhub, QR-codes, korte links, inlogdienst en walletkaart",
       ],
       ["Licentie", "Open source onder AGPL-3.0-or-later"],
-      ["Broncode", "github.com/Routbe/routbe-main-website"],
+      ["Broncode", "github.com/Routbe/rout"],
       ["Inloggen", "Eerst passkeys; OpenID Connect voor \"Inloggen met ROUT\""],
       [
         "Datalocatie",
@@ -652,7 +652,7 @@ const fr: RoutDict = {
         "Une plateforme d'identité numérique souveraine : hub de profil, QR codes, liens courts, fournisseur de connexion et carte wallet",
       ],
       ["Licence", "Open source sous AGPL-3.0-or-later"],
-      ["Code source", "github.com/Routbe/routbe-main-website"],
+      ["Code source", "github.com/Routbe/rout"],
       ["Connexion", "Passkeys d'abord ; OpenID Connect pour « Se connecter avec ROUT »"],
       [
         "Localisation des données",

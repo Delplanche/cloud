@@ -5,7 +5,7 @@
  */
 
 export const ROUT_URL = "https://rout.be";
-export const ROUT_REPO_URL = "https://github.com/Routbe/routbe-main-website";
+export const ROUT_REPO_URL = "https://github.com/Routbe/rout";
 
 /** Day the facts were last checked against ROUT's own publications. */
 export const ROUT_VERIFIED_ISO = "2026-12-09";
