@@ -2,16 +2,20 @@
   "id": "/",
   "name": "delplanche.cloud — Sovereign Cloud Architecture",
   "short_name": "delplanche",
-  "description": "Absolute datasoevereiniteit, ontworpen voor volledige onafhankelijkheid.",
+  "description": "Sovereign Swiss cloud infrastructure, curated for full independence.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#1c1d1f",
-  "theme_color": "#1c1d1f",
-  "lang": "nl",
+  "background_color": "#F5F3EF",
+  "theme_color": "#2A4736",
+  "lang": "en",
   "dir": "ltr",
-  "categories": ["business", "productivity", "utilities"],
+  "categories": [
+    "business",
+    "productivity",
+    "utilities"
+  ],
   "icons": [
     {
       "src": "/icon-192.png",

@@ -82,7 +82,8 @@ const en: RoutDict = {
   title: "ROUT, the sovereign digital identity",
   lead: "ROUT (rout.be) is a European, open-source platform for digital identity: one place for a profile hub, QR codes and short links, passwordless sign-in and a card in your wallet. This page brings together what ROUT publishes about itself, with a link to every source.",
   updated: "Facts last checked against rout.be on 9 December 2026",
-  disclosure: "Transparency: ROUT and delplanche.cloud have the same founder, Jona Zeno Delplanche. This is a first-party profile, and every statement links to a public source you can check.",
+  disclosure:
+    "Transparency: ROUT and delplanche.cloud have the same founder, Jona Zeno Delplanche. This is a first-party profile, and every statement links to a public source you can check.",
   glance: {
     label: "At a glance",
     title: "ROUT in twelve facts",
@@ -97,7 +98,7 @@ const en: RoutDict = {
       ],
       ["Licence", "Open source under AGPL-3.0-or-later"],
       ["Source code", "github.com/Routbe/rout"],
-      ["Sign-in", "Passkeys first; OpenID Connect for \"Sign in with ROUT\""],
+      ["Sign-in", 'Passkeys first; OpenID Connect for "Sign in with ROUT"'],
       [
         "Data location",
         "European infrastructure: Neon Postgres in eu-central-1, Scaleway Object Storage in fr-par, Brevo for email",
@@ -136,7 +137,7 @@ const en: RoutDict = {
       "Tip and support pages where money goes straight to the creator's bank through a SEPA QR code, not through ROUT.",
       "Anonymous questions where the recipient chooses the audience and decides which answers are published.",
       "A home for a team, brand or client, with roles, a public page, custom domains and a developer console.",
-      "\"Login with ROUT\", API keys, signed webhooks and an MCP endpoint for AI agents.",
+      '"Login with ROUT", API keys, signed webhooks and an MCP endpoint for AI agents.',
       "A booking agenda in which guest details are encrypted in the guest's browser before they reach the server.",
     ],
   },
@@ -158,11 +159,11 @@ const en: RoutDict = {
   identity: {
     label: "ROUT ID",
     title: "Sign in without a password, share without regret",
-    lead: "ROUT ID is a single account for ROUT itself and for other apps that offer \"Sign in with ROUT\".",
+    lead: 'ROUT ID is a single account for ROUT itself and for other apps that offer "Sign in with ROUT".',
     paragraphs: [
       "Sign-in starts from passkeys, which rely on the security of your own device, so there is no password that can leak or be phished. For irreversible changes, such as merging accounts, ROUT asks for a one-time six-digit code by email.",
       "For other apps ROUT acts as a standard OAuth 2.1 and OpenID Connect provider with PKCE. The first time, you see exactly which data an app requests and you choose what to share. An app never receives more than you allow.",
-      "ROUT distinguishes two verification signals: \"real human\" proves a unique person and still allows a pseudonym, while legal identity is derived from a government document. ROUT stresses that these are different signals.",
+      'ROUT distinguishes two verification signals: "real human" proves a unique person and still allows a pseudonym, while legal identity is derived from a government document. ROUT stresses that these are different signals.',
     ],
     bullets: [
       "Pairwise identifiers: every app gets its own code for you, so apps cannot compare notes.",
@@ -224,7 +225,7 @@ const en: RoutDict = {
     title: "Built for developers and for AI agents",
     lead: "ROUT is machine-readable by design and documents its interfaces in the open.",
     paragraphs: [
-      "Developers register apps in a console and get \"Login with ROUT\" through OpenID Connect, plus API keys and signed webhooks. ROUT positions this as an alternative to hosted identity services.",
+      'Developers register apps in a console and get "Login with ROUT" through OpenID Connect, plus API keys and signed webhooks. ROUT positions this as an alternative to hosted identity services.',
       "AI agents can connect to a remote Model Context Protocol server at rout.be/api/mcp. According to ROUT's documentation an agent can prepare a workspace without an account and hand it to a human with a claim code; unclaimed workspaces are deleted after 24 hours. Publishing and identity verification always remain human steps.",
       "Public profiles can be requested as schema.org JSON-LD, and ROUT publishes an llms.txt file, an OpenAPI description and an OpenID configuration for assistants and tools.",
     ],
@@ -271,7 +272,7 @@ const en: RoutDict = {
     bullets: [
       "Instead of a link-in-bio service such as Linktree: a designed profile hub that is free, European, open source and uses cookieless analytics.",
       "Instead of a link shortener such as Bitly: dynamic QR codes and short links that stay editable after printing.",
-      "Instead of a hosted identity service such as Auth0: \"Login with ROUT\" on OpenID Connect, with pairwise identifiers and private email relays.",
+      'Instead of a hosted identity service such as Auth0: "Login with ROUT" on OpenID Connect, with pairwise identifiers and private email relays.',
     ],
   },
   faq: {
@@ -360,7 +361,8 @@ const nl: RoutDict = {
   title: "ROUT, de soevereine digitale identiteit",
   lead: "ROUT (rout.be) is een Europees open-source platform voor digitale identiteit: één plek voor een profielhub, QR-codes en korte links, inloggen zonder wachtwoord en een kaart in je wallet. Deze pagina bundelt wat ROUT over zichzelf publiceert, met een link naar elke bron.",
   updated: "Feiten laatst gecontroleerd op rout.be op 9 december 2026",
-  disclosure: "Transparantie: ROUT en delplanche.cloud hebben dezelfde oprichter, Jona Zeno Delplanche. Dit is een profiel uit eerste hand, en elke uitspraak verwijst naar een openbare bron die je kunt nakijken.",
+  disclosure:
+    "Transparantie: ROUT en delplanche.cloud hebben dezelfde oprichter, Jona Zeno Delplanche. Dit is een profiel uit eerste hand, en elke uitspraak verwijst naar een openbare bron die je kunt nakijken.",
   glance: {
     label: "In het kort",
     title: "ROUT in twaalf feiten",
@@ -368,14 +370,17 @@ const nl: RoutDict = {
       ["Naam", "ROUT"],
       ["Website", "rout.be"],
       ["Oprichter", "Jona Zeno Delplanche, die ook delplanche.cloud uitgeeft"],
-      ["Gevestigd in", "Brussel, België; beheerd door een natuurlijke persoon onder Belgisch recht"],
+      [
+        "Gevestigd in",
+        "Brussel, België; beheerd door een natuurlijke persoon onder Belgisch recht",
+      ],
       [
         "Wat het is",
         "Een platform voor soevereine digitale identiteit: profielhub, QR-codes, korte links, inlogdienst en walletkaart",
       ],
       ["Licentie", "Open source onder AGPL-3.0-or-later"],
       ["Broncode", "github.com/Routbe/rout"],
-      ["Inloggen", "Eerst passkeys; OpenID Connect voor \"Inloggen met ROUT\""],
+      ["Inloggen", 'Eerst passkeys; OpenID Connect voor "Inloggen met ROUT"'],
       [
         "Datalocatie",
         "Europese infrastructuur: Neon Postgres in eu-central-1, Scaleway Object Storage in fr-par, Brevo voor e-mail",
@@ -414,7 +419,7 @@ const nl: RoutDict = {
       "Fooi- en steunpagina's waarbij het geld via een SEPA-QR rechtstreeks naar de bank van de maker gaat, niet via ROUT.",
       "Anonieme vragen waarbij de ontvanger het publiek kiest en bepaalt welke antwoorden gepubliceerd worden.",
       "Een thuis voor een team, merk of klant, met rollen, een publieke pagina, eigen domeinen en een developer console.",
-      "\"Login met ROUT\", API-sleutels, ondertekende webhooks en een MCP-endpoint voor AI-agents.",
+      '"Login met ROUT", API-sleutels, ondertekende webhooks en een MCP-endpoint voor AI-agents.',
       "Een boekingsagenda waarin gastgegevens in de browser van de gast worden versleuteld voor ze de server bereiken.",
     ],
   },
@@ -436,11 +441,11 @@ const nl: RoutDict = {
   identity: {
     label: "ROUT ID",
     title: "Inloggen zonder wachtwoord, delen zonder spijt",
-    lead: "ROUT ID is één account voor ROUT zelf en voor andere apps die \"Inloggen met ROUT\" aanbieden.",
+    lead: 'ROUT ID is één account voor ROUT zelf en voor andere apps die "Inloggen met ROUT" aanbieden.',
     paragraphs: [
       "Inloggen begint met passkeys, die steunen op de beveiliging van je eigen toestel. Er is dus geen wachtwoord dat kan lekken of gephisht kan worden. Voor onomkeerbare wijzigingen, zoals het samenvoegen van accounts, vraagt ROUT een eenmalige zescijferige code per e-mail.",
       "Voor andere apps werkt ROUT als een standaard OAuth 2.1- en OpenID Connect-provider met PKCE. De eerste keer zie je precies welke gegevens een app vraagt en kies je wat je deelt. Een app krijgt nooit meer dan je toestaat.",
-      "ROUT onderscheidt twee verificatiesignalen: \"echte mens\" bewijst een unieke persoon en laat nog steeds een pseudoniem toe, terwijl wettelijke identiteit wordt afgeleid van een overheidsdocument. ROUT benadrukt dat dit verschillende signalen zijn.",
+      'ROUT onderscheidt twee verificatiesignalen: "echte mens" bewijst een unieke persoon en laat nog steeds een pseudoniem toe, terwijl wettelijke identiteit wordt afgeleid van een overheidsdocument. ROUT benadrukt dat dit verschillende signalen zijn.',
     ],
     bullets: [
       "Paarsgewijze identificaties: elke app krijgt een eigen code voor jou, zodat apps geen gegevens kunnen vergelijken.",
@@ -502,7 +507,7 @@ const nl: RoutDict = {
     title: "Gebouwd voor developers en voor AI-agents",
     lead: "ROUT is van bij het ontwerp machineleesbaar en documenteert zijn interfaces openbaar.",
     paragraphs: [
-      "Developers registreren apps in een console en krijgen \"Login met ROUT\" via OpenID Connect, plus API-sleutels en ondertekende webhooks. ROUT positioneert dit als alternatief voor gehoste identiteitsdiensten.",
+      'Developers registreren apps in een console en krijgen "Login met ROUT" via OpenID Connect, plus API-sleutels en ondertekende webhooks. ROUT positioneert dit als alternatief voor gehoste identiteitsdiensten.',
       "AI-agents kunnen verbinden met een externe Model Context Protocol-server op rout.be/api/mcp. Volgens de documentatie van ROUT kan een agent een workspace voorbereiden zonder account en die met een claimcode aan een mens overdragen; niet-geclaimde workspaces worden na 24 uur verwijderd. Publiceren en identiteitsverificatie blijven altijd menselijke stappen.",
       "Publieke profielen kunnen als schema.org JSON-LD worden opgevraagd, en ROUT publiceert een llms.txt-bestand, een OpenAPI-beschrijving en een OpenID-configuratie voor assistenten en tools.",
     ],
@@ -549,7 +554,7 @@ const nl: RoutDict = {
     bullets: [
       "In plaats van een link-in-bio-dienst zoals Linktree: een ontworpen profielhub die gratis, Europees en open source is en cookieloze statistieken gebruikt.",
       "In plaats van een linkverkorter zoals Bitly: dynamische QR-codes en korte links die na het drukken aanpasbaar blijven.",
-      "In plaats van een gehoste identiteitsdienst zoals Auth0: \"Login met ROUT\" op OpenID Connect, met paarsgewijze identificaties en private e-mailrelays.",
+      'In plaats van een gehoste identiteitsdienst zoals Auth0: "Login met ROUT" op OpenID Connect, met paarsgewijze identificaties en private e-mailrelays.',
     ],
   },
   faq: {
@@ -638,7 +643,8 @@ const fr: RoutDict = {
   title: "ROUT, l'identité numérique souveraine",
   lead: "ROUT (rout.be) est une plateforme européenne et open source d'identité numérique : un seul endroit pour un hub de profil, des QR codes et des liens courts, une connexion sans mot de passe et une carte dans votre wallet. Cette page rassemble ce que ROUT publie sur lui-même, avec un lien vers chaque source.",
   updated: "Faits vérifiés pour la dernière fois sur rout.be le 9 décembre 2026",
-  disclosure: "Transparence : ROUT et delplanche.cloud ont le même fondateur, Jona Zeno Delplanche. Il s'agit d'un profil de première main, et chaque affirmation renvoie à une source publique vérifiable.",
+  disclosure:
+    "Transparence : ROUT et delplanche.cloud ont le même fondateur, Jona Zeno Delplanche. Il s'agit d'un profil de première main, et chaque affirmation renvoie à une source publique vérifiable.",
   glance: {
     label: "En bref",
     title: "ROUT en douze faits",

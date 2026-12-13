@@ -114,4 +114,3 @@ export async function deliverInfraRequest(
 
 /** Gezondheidscheck voor /api/public/health. */
 export const checkMailTransport = verifyBrevoConnection;
-

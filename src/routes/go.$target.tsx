@@ -15,8 +15,6 @@ export const Route = createFileRoute("/go/$target")({
         // Stateless: geen klik-opslag, enkel een systeem-event in de logs.
         console.log(`[system] affiliate_redirect key=${key}`);
 
-
-
         return new Response(null, {
           status: 302,
           headers: {

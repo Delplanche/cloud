@@ -1,11 +1,7 @@
 import { useRef, useState } from "react";
 import { Check, Copy, Loader2 } from "lucide-react";
 import { useLocale, type Dict } from "@/i18n";
-import {
-  CATEGORY_ORDER,
-  categoryLabel,
-  type ContactCategory,
-} from "@/lib/contact-categories";
+import { CATEGORY_ORDER, categoryLabel, type ContactCategory } from "@/lib/contact-categories";
 import {
   Arrow,
   Field,
@@ -163,7 +159,6 @@ export function ContactPage({ t }: { t: Dict }) {
     }
   };
 
-
   return (
     <PageShellLite index={p.index} title={p.title} lead={p.lead}>
       <section>
@@ -215,7 +210,6 @@ export function ContactPage({ t }: { t: Dict }) {
                     setState("idle");
                   }}
                 >
-
                   {p.again} <Arrow />
                 </button>
               </div>
@@ -246,7 +240,7 @@ export function ContactPage({ t }: { t: Dict }) {
                         aria-checked={active}
                         onClick={() => setCategory(key)}
                         className={`inline-flex min-h-11 items-center rounded-full border px-4 font-mono text-[10px] font-medium tracking-[0.16em] uppercase transition-all duration-200 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-moss ${
-                        active
+                          active
                             ? "border-ebony bg-ebony text-canvas font-semibold shadow-[0_1px_0_0_var(--ebony)] ring-1 ring-ebony"
                             : `bg-transparent text-muted-ink hover:border-ebony hover:text-ebony ${
                                 state === "error" && !category

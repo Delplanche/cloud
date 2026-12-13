@@ -2,7 +2,7 @@
  * Eén centrale intake voor het contactformulier.
  *
  * Server-only. Voert per inzending drie acties uit:
- *   1. desk-mail naar de eigenaar (SMTP, MAIL_TO)
+ *   1. desk-mail naar de eigenaar (Brevo, MAIL_TO)
  *   2. bevestigingsmail naar de bezoeker
  *   3. kChat-webhookmelding (KCHAT_WEBHOOK_URL)
  *
@@ -41,7 +41,6 @@ export type ContactResponse = {
   reference: string;
   replay?: boolean;
 };
-
 
 export async function handleContactRequest(request: Request): Promise<Response> {
   const requestId = newRequestId();
@@ -118,8 +117,7 @@ export async function handleContactRequest(request: Request): Promise<Response> 
     mailSettled.status === "fulfilled"
       ? mailSettled.value
       : { desk: { sent: false, messageId: null }, receipt: { sent: false, messageId: null } };
-  const chatResult =
-    chatSettled.status === "fulfilled" ? chatSettled.value : { sent: false };
+  const chatResult = chatSettled.status === "fulfilled" ? chatSettled.value : { sent: false };
 
   const result: ContactResponse = {
     ok: true,

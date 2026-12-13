@@ -4,14 +4,14 @@
  *   GET /api/public/health -> 200 { status: "operational", ... }
  *                          -> 503 { status: "degraded", ... }
  *
- * Controleert programmatorisch de SMTP-verbinding (nodemailer verify) en de
- * kChat-webhookconfiguratie. Geeft nooit hostnamen van credentials of PII vrij
- * buiten de reeds publieke SMTP-host.
+ * Controleert de verbinding met de Brevo-API en de kChat-webhookconfiguratie.
+ * Geeft nooit credentials of PII vrij. De sleutel `smtp` in het antwoord blijft
+ * zo heten voor bestaande uptime-monitors.
  */
 
 import { createFileRoute } from "@tanstack/react-router";
 
-// Node.js-runtime verplicht: SMTP heeft TCP-sockets nodig (geen Edge).
+// Vercel: draai deze route op de Node.js-runtime.
 export const runtime = "nodejs";
 
 type CheckResult = {

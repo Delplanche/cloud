@@ -11,7 +11,10 @@
         "http://localhost:4173/en/faq",
         "http://localhost:4173/en/gateway",
         "http://localhost:4173/en/cloud/vps",
-        "http://localhost:4173/en/legal"
+        "http://localhost:4173/en/legal",
+        "http://localhost:4173/en/rout",
+        "http://localhost:4173/en/rout/sign-in-with-rout",
+        "http://localhost:4173/en/press"
       ],
       "numberOfRuns": 3,
       "settings": {

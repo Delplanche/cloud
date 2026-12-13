@@ -140,14 +140,19 @@ export function contactEmail(data: {
   };
 }
 
-
 const RECEIPT_COPY = {
   en: {
     eyebrow: "Receipt / delplanche.cloud",
     title: "Thank you — your message is logged",
     intro:
       "Your message reached the infrastructure desk. A human reads it; you can expect a reply within one working day.",
-    rows: { name: "Name", subject: "Subject", received: "Received", category: "Topic", reference: "Reference" },
+    rows: {
+      name: "Name",
+      subject: "Subject",
+      received: "Received",
+      category: "Topic",
+      reference: "Reference",
+    },
     body: "Your message",
     cta: "Visit delplanche.cloud",
     preheader: "We received your message — a human will reply within one working day.",
@@ -158,7 +163,13 @@ const RECEIPT_COPY = {
     title: "Bedankt — uw bericht is geregistreerd",
     intro:
       "Uw bericht bereikte de infrastructuurdesk. Een mens leest het; u mag een antwoord verwachten binnen één werkdag.",
-    rows: { name: "Naam", subject: "Onderwerp", received: "Ontvangen", category: "Onderwerp-categorie", reference: "Referentie" },
+    rows: {
+      name: "Naam",
+      subject: "Onderwerp",
+      received: "Ontvangen",
+      category: "Onderwerp-categorie",
+      reference: "Referentie",
+    },
     body: "Uw bericht",
     cta: "Bezoek delplanche.cloud",
     preheader: "We ontvingen uw bericht — een mens antwoordt binnen één werkdag.",
@@ -169,7 +180,13 @@ const RECEIPT_COPY = {
     title: "Merci — votre message est enregistré",
     intro:
       "Votre message est arrivé au bureau d'infrastructure. Un humain le lit ; réponse sous un jour ouvrable.",
-    rows: { name: "Nom", subject: "Objet", received: "Reçu", category: "Catégorie", reference: "Référence" },
+    rows: {
+      name: "Nom",
+      subject: "Objet",
+      received: "Reçu",
+      category: "Catégorie",
+      reference: "Référence",
+    },
     body: "Votre message",
     cta: "Visiter delplanche.cloud",
     preheader: "Nous avons bien reçu votre message — réponse sous un jour ouvrable.",

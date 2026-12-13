@@ -1,5 +1,5 @@
 /**
- * Beveiligde diagnostische route om de SMTP-instellingen op Vercel te
+ * Beveiligde diagnostische route om de mailinstellingen (Brevo) op Vercel te
  * verifiëren. Stuurt één desk-notificatie én één auto-responder naar een
  * opgegeven adres en rapporteert per kanaal de uitkomst incl. Message-ID.
  *
@@ -20,7 +20,7 @@ import { checkRateLimit, clientIp } from "@/lib/anti-abuse.server";
 import { logMail, newRequestId } from "@/lib/mail-log.server";
 import { DESK_ADDRESS } from "@/lib/submissions.server";
 
-// Node.js-runtime verplicht: SMTP vereist TCP-sockets.
+// Vercel: draai deze route op de Node.js-runtime.
 export const runtime = "nodejs";
 
 const bodySchema = z.object({
@@ -76,11 +76,11 @@ export const Route = createFileRoute("/api/public/mail-selftest")({
         const probe = {
           category: "direct" as const,
           locale: parsed.data.locale,
-          name: "SMTP self-test",
+          name: "Mail self-test",
           email: parsed.data.to,
           subject: `Diagnostiek ${new Date().toISOString()}`,
           message:
-            "Dit is een geautomatiseerde testinzending om de SMTP-configuratie te verifiëren. Geen actie vereist.",
+            "Dit is een geautomatiseerde testinzending om de mailconfiguratie te verifiëren. Geen actie vereist.",
         };
 
         const { sendBrevoEmail } = await import("@/lib/brevo.server");
@@ -111,7 +111,6 @@ export const Route = createFileRoute("/api/public/mail-selftest")({
           }),
         ]);
 
-
         logMail({
           kind: deskResult.sent && receiptResult.sent ? "sent" : "failed",
           channel: "diagnostic",
@@ -130,7 +129,7 @@ export const Route = createFileRoute("/api/public/mail-selftest")({
           {
             ok: deskResult.sent && receiptResult.sent,
             requestId,
-            smtpConfigured: Boolean(process.env["SMTP_HOST"] && process.env["SMTP_USER"]),
+            mailConfigured: Boolean(process.env["BREVO_API_KEY"] && process.env["MAIL_FROM"]),
             devMock: Boolean(process.env["MAIL_DEV_MOCK"]),
             desk: {
               sent: deskResult.sent,

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// Node.js-runtime verplicht: nodemailer heeft TCP-sockets nodig (geen Edge).
+// Vercel: draai deze route op de Node.js-runtime.
 export const runtime = "nodejs";
 
 export const Route = createFileRoute("/api/public/contact")({

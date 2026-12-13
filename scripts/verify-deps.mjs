@@ -21,6 +21,9 @@ const BANNED = ["@supabase/supabase-js", "@supabase/ssr", "@supabase/auth-helper
 const REQUIRED_ASSETS = [
   "public/logo.png",
   "public/favicon.png",
+  "public/favicon.svg",
+  "public/favicon.ico",
+  "public/brand/delplanche-cloud-brand-kit.zip",
   "public/apple-touch-icon.png",
   "public/og-image.jpg",
   "public/icon-192.png",
@@ -101,7 +104,9 @@ for (const banned of BANNED) {
 }
 
 for (const [name, rel] of missing) {
-  errors.push(`Ontbrekend npm-pakket "${name}" (geïmporteerd in ${rel}) — voeg het toe met bun add`);
+  errors.push(
+    `Ontbrekend npm-pakket "${name}" (geïmporteerd in ${rel}) — voeg het toe met bun add`,
+  );
 }
 
 // Manifest-iconen moeten fysiek bestaan, anders faalt de PWA-installatie stil.
