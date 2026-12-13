@@ -42,18 +42,3 @@ export const submitContactMessage = createServerFn({ method: "POST" })
     if (delivery.desk.sent) rememberIdempotent(idempotencyKey, result);
     return { ...result, replay: false };
   });
-
-export const getSystemStatus = createServerFn({ method: "GET" }).handler(async () => {
-  // Stateless architectuur: geen database-probe. De statusbalk leest de
-  // gezondheid van de mail- en webhookketen via de service-laag.
-  const started = Date.now();
-  const { checkMailTransport } = await import("@/services/mailService");
-  const { checkChatWebhook } = await import("@/services/chatService");
-  const [smtp, chat] = [await checkMailTransport(), checkChatWebhook()];
-  return {
-    operational: smtp.ok && chat.ok,
-    latencyMs: Math.max(1, Date.now() - started),
-    region: "Genève — CH (Tier 3+)",
-    checkedAt: new Date().toISOString(),
-  };
-});

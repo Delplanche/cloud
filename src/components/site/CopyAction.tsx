@@ -1,6 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useLocale, type Locale } from "@/i18n";
+
+const copyText: Record<Locale, { copy: string; copied: string; failed: string; done: string }> = {
+  en: { copy: "[ COPY ]", copied: "[ ✓ COPIED ]", failed: "[ COPY FAILED ]", done: "copied to clipboard" },
+  nl: {
+    copy: "[ KOPIEER ]",
+    copied: "[ ✓ GEKOPIEERD ]",
+    failed: "[ KOPIE MISLUKT ]",
+    done: "gekopieerd naar klembord",
+  },
+  fr: { copy: "[ COPIER ]", copied: "[ ✓ COPIÉ ]", failed: "[ ÉCHEC ]", done: "copié dans le presse-papiers" },
+};
 
 export function CopyAction({
   value,
@@ -13,6 +25,7 @@ export function CopyAction({
   icon?: React.ReactNode;
   className?: string;
 }) {
+  const text = copyText[useLocale()];
   const [copied, setCopied] = useState(false);
   const [failed, setFailed] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -58,7 +71,6 @@ export function CopyAction({
       onClick={copy}
       data-testid="copy-action"
       data-copied={copied ? "true" : "false"}
-      aria-label={`Kopieer ${label ?? value}`}
       className={cn(
         "stamp-press group inline-flex items-center gap-2.5 rounded-full border-2 border-moss bg-card px-4 py-2.5 font-mono text-[10px] tracking-[0.16em] text-ebony uppercase transition-colors hover:bg-moss/[0.06]",
         copied && "border-moss bg-moss/[0.08]",
@@ -71,16 +83,16 @@ export function CopyAction({
       <span
         className={cn(
           "ml-1 inline-flex items-center gap-1",
-          failed ? "text-terracotta" : copied ? "text-moss" : "text-terracotta",
+          failed ? "text-ebony" : copied ? "text-moss" : "text-muted-ink",
         )}
       >
-        {copied ? <Check size={11} /> : <Copy size={11} />}
+        {copied ? <Check size={11} aria-hidden="true" /> : <Copy size={11} aria-hidden="true" />}
         <span className="text-[9px]">
-          {failed ? "[ KOPIE MISLUKT ]" : copied ? "[ ✓ GEKOPIEERD ]" : "[ COPY ]"}
+          {failed ? text.failed : copied ? text.copied : text.copy}
         </span>
       </span>
       <span aria-live="polite" className="sr-only">
-        {copied ? `${value} gekopieerd naar klembord` : failed ? "Kopiëren mislukt" : ""}
+        {copied ? `${value} ${text.done}` : ""}
       </span>
     </button>
   );

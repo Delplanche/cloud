@@ -2,7 +2,7 @@
  * Eén centrale intake voor het contactformulier.
  *
  * Server-only. Voert per inzending drie acties uit:
- *   1. desk-mail naar de eigenaar (SMTP, MAIL_TO)
+ *   1. desk-mail naar de eigenaar (Brevo, MAIL_TO)
  *   2. bevestigingsmail naar de bezoeker
  *   3. kChat-webhookmelding (KCHAT_WEBHOOK_URL)
  *
