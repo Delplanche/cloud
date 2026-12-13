@@ -66,7 +66,7 @@ const SPAM_PATTERNS: { signal: string; test: (text: string) => boolean }[] = [
   },
   {
     signal: "cyrillic_bulk",
-    test: (t) => ((t.match(/[\u0400-\u04FF]/g) ?? []).length / Math.max(t.length, 1)) > 0.3,
+    test: (t) => (t.match(/[\u0400-\u04FF]/g) ?? []).length / Math.max(t.length, 1) > 0.3,
   },
   {
     signal: "header_injection",

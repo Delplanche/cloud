@@ -42,7 +42,6 @@ export type ContactResponse = {
   replay?: boolean;
 };
 
-
 export async function handleContactRequest(request: Request): Promise<Response> {
   const requestId = newRequestId();
   const ip = clientIp(request);
@@ -118,8 +117,7 @@ export async function handleContactRequest(request: Request): Promise<Response> 
     mailSettled.status === "fulfilled"
       ? mailSettled.value
       : { desk: { sent: false, messageId: null }, receipt: { sent: false, messageId: null } };
-  const chatResult =
-    chatSettled.status === "fulfilled" ? chatSettled.value : { sent: false };
+  const chatResult = chatSettled.status === "fulfilled" ? chatSettled.value : { sent: false };
 
   const result: ContactResponse = {
     ok: true,

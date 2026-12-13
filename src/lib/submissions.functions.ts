@@ -19,9 +19,8 @@ export const submitContactMessage = createServerFn({ method: "POST" })
   .validator((data: unknown) => contactMessageSchema.parse(data))
   .handler(async ({ data }) => {
     const { deliverContactMessage } = await import("@/services/mailService");
-    const { fingerprint, recallIdempotent, rememberIdempotent, detectSpam } = await import(
-      "./anti-abuse.server"
-    );
+    const { fingerprint, recallIdempotent, rememberIdempotent, detectSpam } =
+      await import("./anti-abuse.server");
     const { newRequestId, logMail } = await import("./mail-log.server");
     const requestId = newRequestId();
 

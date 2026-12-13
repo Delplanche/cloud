@@ -103,6 +103,38 @@
     border-color: var(--gridline);
   }
 
+  /* Scrollbar in the house colours; the page never scrolls sideways. */
+  html {
+    scrollbar-color: color-mix(in oklab, var(--moss) 55%, var(--canvas)) var(--canvas);
+    accent-color: var(--moss);
+    caret-color: var(--moss);
+    overflow-x: clip;
+  }
+
+  /* Safari has no scrollbar-color yet. */
+  @supports not (scrollbar-color: auto) {
+    ::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--canvas);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: color-mix(in oklab, var(--moss) 55%, var(--canvas));
+      border: 3px solid var(--canvas);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--moss);
+    }
+  }
+
+  ::selection {
+    background-color: var(--moss);
+    color: var(--canvas);
+  }
+
   body {
     background-color: var(--canvas);
     color: var(--ebony);
@@ -122,6 +154,7 @@
     font-weight: 400;
     letter-spacing: -0.012em;
     line-height: 1.12;
+    text-wrap: balance;
   }
 
   p {

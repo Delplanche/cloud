@@ -9,7 +9,7 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
-// Outside the Lovable sandbox the repo also builds for Vercel (Node.js serverless).
+// On Vercel the site builds for Node.js serverless; elsewhere the default target applies.
 const isVercel = !!process.env["VERCEL"];
 
 export default defineConfig({

@@ -31,8 +31,6 @@ export function inspectEnv(env: NodeJS.ProcessEnv = process.env): EnvReport {
     (mocked ? warnings : missing).push({ name, reason: "ontbreekt" });
   }
 
-
-
   for (const name of RECOMMENDED) {
     if (!env[name]) warnings.push({ name, reason: "niet ingesteld — functie uitgeschakeld" });
   }

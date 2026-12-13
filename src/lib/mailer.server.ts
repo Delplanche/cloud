@@ -93,7 +93,13 @@ export async function verifySmtpConnection(): Promise<{
     const transport = await createTransport(config);
     await transport.verify();
     transport.close();
-    return { ok: true, configured: true, host: config.host, port: config.port, secure: config.port === 465 };
+    return {
+      ok: true,
+      configured: true,
+      host: config.host,
+      port: config.port,
+      secure: config.port === 465,
+    };
   } catch (error) {
     console.error("SMTP Error:", error);
     return {

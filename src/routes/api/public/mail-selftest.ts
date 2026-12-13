@@ -111,7 +111,6 @@ export const Route = createFileRoute("/api/public/mail-selftest")({
           }),
         ]);
 
-
         logMail({
           kind: deskResult.sent && receiptResult.sent ? "sent" : "failed",
           channel: "diagnostic",

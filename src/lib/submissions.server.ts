@@ -1,10 +1,6 @@
 import { z } from "zod";
 
-import {
-  CATEGORY_LABELS,
-  CONTACT_CATEGORIES,
-  type ContactCategory,
-} from "./contact-categories";
+import { CATEGORY_LABELS, CONTACT_CATEGORIES, type ContactCategory } from "./contact-categories";
 
 export const INBOX_ADDRESS = "core@delplanche.cloud";
 export const DESK_ADDRESS = "desk@delplanche.cloud";

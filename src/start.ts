@@ -20,8 +20,9 @@ const errorMiddleware = createMiddleware().server(async ({ next }) => {
 // Start installs this automatically when src/start.ts is absent; defining the
 // file opts out, so re-add it explicitly to keep server functions protected
 // from cross-site requests.
-// Basisbeveiligingsheaders voor elke respons. Geen X-Frame-Options /
-// frame-ancestors: de Lovable preview draait in een iframe.
+// Basisbeveiligingsheaders voor elke respons. X-Frame-Options en de
+// Content-Security-Policy staan in vercel.json, zodat ze alleen in productie
+// gelden en een preview in een iframe blijft werken.
 const securityHeadersMiddleware = createMiddleware().server(async ({ next }) => {
   const result = await next();
   const response = (result as { response?: Response }).response;

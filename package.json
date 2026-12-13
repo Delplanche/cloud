@@ -1,5 +1,5 @@
 {
-  "name": "tanstack_start_ts",
+  "name": "delplanche-cloud",
   "private": true,
   "sideEffects": false,
   "type": "module",
@@ -106,5 +106,17 @@
     "typescript-eslint": "^8.73.0",
     "vite": "8.1.7",
     "vitest": "^4.1.12"
+  },
+  "version": "1.0.0",
+  "description": "delplanche.cloud: sovereign Swiss cloud infrastructure desk, in English, Dutch and French.",
+  "homepage": "https://delplanche.cloud",
+  "license": "UNLICENSED",
+  "author": "Jona Zeno Delplanche (https://delplanche.cloud)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Delplanche/cloud.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Delplanche/cloud/issues"
   }
 }

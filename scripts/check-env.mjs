@@ -18,7 +18,6 @@ const mocked = Boolean(process.env["MAIL_DEV_MOCK"]);
 const missing = REQUIRED.filter((name) => !process.env[name]);
 const warnings = RECOMMENDED.filter((name) => !process.env[name]);
 
-
 for (const name of warnings) {
   console.warn(`\u26a0 check-env: ${name} ontbreekt — bijhorende functie is uitgeschakeld`);
 }
