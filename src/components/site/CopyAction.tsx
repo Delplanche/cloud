@@ -4,14 +4,24 @@ import { cn } from "@/lib/utils";
 import { useLocale, type Locale } from "@/i18n";
 
 const copyText: Record<Locale, { copy: string; copied: string; failed: string; done: string }> = {
-  en: { copy: "[ COPY ]", copied: "[ ✓ COPIED ]", failed: "[ COPY FAILED ]", done: "copied to clipboard" },
+  en: {
+    copy: "[ COPY ]",
+    copied: "[ ✓ COPIED ]",
+    failed: "[ COPY FAILED ]",
+    done: "copied to clipboard",
+  },
   nl: {
     copy: "[ KOPIEER ]",
     copied: "[ ✓ GEKOPIEERD ]",
     failed: "[ KOPIE MISLUKT ]",
     done: "gekopieerd naar klembord",
   },
-  fr: { copy: "[ COPIER ]", copied: "[ ✓ COPIÉ ]", failed: "[ ÉCHEC ]", done: "copié dans le presse-papiers" },
+  fr: {
+    copy: "[ COPIER ]",
+    copied: "[ ✓ COPIÉ ]",
+    failed: "[ ÉCHEC ]",
+    done: "copié dans le presse-papiers",
+  },
 };
 
 export function CopyAction({
