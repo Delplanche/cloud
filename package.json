@@ -69,7 +69,7 @@
   "version": "1.0.0",
   "description": "delplanche.cloud: sovereign Swiss cloud infrastructure desk, in English, Dutch and French.",
   "homepage": "https://delplanche.cloud",
-  "license": "UNLICENSED",
+  "license": "AGPL-3.0-or-later",
   "author": "Jona Zeno Delplanche (https://delplanche.cloud)",
   "repository": {
     "type": "git",

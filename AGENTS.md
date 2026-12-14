@@ -41,3 +41,6 @@ use the editor.
 - In-depth ROUT pages live at `/$lang/rout/$topic`: registry, slugs and sources in `src/i18n/rout-topics.ts`, long texts per language in `src/i18n/rout-topics/{en,nl,fr}.ts` (loaded one language at a time). Why: thirty long pages must not weigh on every other page.
 - `scripts/seo-validate.mjs` and `scripts/generate-og.py` read topic slugs and titles from `src/i18n/rout-topics.ts` by pattern; keep the `key: { en, nl, fr }` and `title`/`summary` layout there and re-run `generate-og.py` (needs `pip install brotli`) after changing a title. Why: one source of truth for addresses and share images.
 - Every ROUT page names the founder as author (visible byline + `ROUT_FOUNDER_ID` in structured data) and repeats ROUT's own stated limits. Why: first-party transparency is what the pages' trust rests on.
+- The logo, icons and press kit come only from `scripts/generate-brand.py` (writes `src/components/site/logo-paths.ts` and `public/brand/`); never edit those outputs or add a raster logo. Why: site, icons and downloads must stay identical.
+- Add a UI primitive or package only together with its first use; no unused component library. Why: the repository is published and must stay lean.
+- README screenshots live in `docs/readme/`; the README banner reuses `public/brand/` SVGs. Why: one source for brand artwork.

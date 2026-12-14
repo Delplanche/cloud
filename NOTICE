@@ -1,0 +1,31 @@
+delplanche.cloud
+Copyright (C) 2025-2026 Jona Zeno Delplanche
+
+Source code
+-----------
+The source code in this repository is free software: you can redistribute it
+and/or modify it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version. It is distributed WITHOUT ANY WARRANTY.
+The full text is in the LICENSE file.
+
+Not covered by that licence
+---------------------------
+The following remain the property of their owner, all rights reserved, and may
+only be used as the brand guidelines at https://delplanche.cloud/en/press allow:
+
+  - the name "delplanche.cloud" and the delplanche.cloud logo and monogram,
+    including the files in public/brand/, the icons in public/ and the share
+    images in public/og/;
+  - the editorial texts of the site in src/i18n/ and the e-mail copy in
+    emails/ and src/lib/mail-templates.server.ts.
+
+If you run a modified copy, replace the name, the logo and the texts with
+your own.
+
+Third-party material
+--------------------
+Inter, Instrument Serif, JetBrains Mono and Caveat (public/fonts/) are licensed
+under the SIL Open Font License 1.1 by their respective authors.
+"ROUT" is the name of a separate project (https://rout.be); the pages about it
+quote its own publications, listed on each page.

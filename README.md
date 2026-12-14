@@ -1,97 +1,177 @@
-# delplanche.cloud — Sovereign Infrastructure Hub
+<p align="center">
+  <a href="https://delplanche.cloud">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="public/brand/delplanche-cloud-logo-light.svg">
+      <img src="public/brand/delplanche-cloud-logo-dark.svg" alt="delplanche.cloud — Cloud Solutions" width="440">
+    </picture>
+  </a>
+</p>
 
-> **Production Master Specification & Technical Dossier**  
-> *Absolute data sovereignty, Swiss jurisdiction (FADP), and 100% renewable infrastructure.*  
-> **Live System:** [https://delplanche.cloud](https://delplanche.cloud)
+<p align="center">
+  Sovereign Swiss cloud infrastructure, explained and set up for you.<br>
+  <a href="https://delplanche.cloud"><strong>delplanche.cloud</strong></a>
+  · <a href="https://delplanche.cloud/en/press">Press &amp; brand kit</a>
+  · <a href="https://delplanche.cloud/en/rout">About ROUT</a>
+</p>
 
----
+<p align="center">
+  <a href="https://github.com/Delplanche/cloud/actions/workflows/ci.yml"><img src="https://github.com/Delplanche/cloud/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-AGPL--3.0--or--later-2A4736" alt="Licence: AGPL-3.0-or-later"></a>
+  <img src="https://img.shields.io/badge/languages-EN%20%C2%B7%20NL%20%C2%B7%20FR-1C1D1F" alt="Languages: English, Dutch, French">
+  <img src="https://img.shields.io/badge/trackers-0-C26D52" alt="Zero trackers">
+</p>
 
-## 1. Executive Summary & Mission Scope
+![The delplanche.cloud home page](docs/readme/home.png)
 
-`delplanche.cloud` is an elite, high-performance, minimalist cloud infrastructure and advisory hub engineered for businesses, creators, and organizations demanding absolute digital autonomy. The platform curates certified European and Swiss infrastructure stacks (powered by Infomaniak) to eliminate reliance on US-based hyperscalers and mitigate legal exposure to extra-territorial legislation, specifically the US Cloud Act.
+## What this is
 
----
+The website of **delplanche.cloud**: an independent desk that helps businesses and creators move to
+Swiss and European infrastructure (hosted by Infomaniak in Geneva) instead of US hyperscalers. It
+explains the stack, compares it honestly, takes onboarding requests and publishes a sourced
+knowledge centre about [ROUT](https://rout.be), a project by the same founder.
 
-## 2. Technical Architecture & Tech Stack
+It is a server-rendered site in three languages. It sets no cookies, loads no third-party scripts
+or fonts, and has no database: a contact request is relayed by e-mail and to a chat channel, and
+nothing is stored.
 
-The application is structured as a modern, high-speed single-page application (SPA) with declarative client-side routing, built to ensure optimal performance, modular scalability, and strict design integrity.
+## Pages
 
-* **Frontend Framework:** React with Vite (Enabling optimized asset bundling and instant Hot Module Replacement)
-* **Styling & Layout Engine:** Tailwind CSS (Utility-first styling adhering strictly to custom design tokens)
-* **Iconography & Components:** Lucide React vector icons integrated across modular UI components
-* **Routing System:** React Router DOM managing multi-route navigation and dynamic state views
-* **Hosting & CDN:** Vercel Global Edge Network ensuring low-latency worldwide content delivery
-* **DNS & Domain Infrastructure:** Infomaniak DNS Zone Management (`delplanche.cloud`)
+75 pages, each in English, Dutch and French with its own translated address, share image and
+`hreflang` links.
 
----
+| Section | English address | Content |
+| --- | --- | --- |
+| Home | `/en` | Positioning, data flow, curated stacks |
+| Stack | `/en/stack` | Sovereign stack against US hyperscalers |
+| Security | `/en/security` | Swiss FADP, ISO certifications, transport security |
+| Onboarding | `/en/onboarding` | Infrastructure request form |
+| FAQ | `/en/faq` | Questions and answers |
+| Gateway | `/en/gateway`, `/en/cloud/…` | Products with disclosed affiliate links (`/go/…`) |
+| ROUT | `/en/rout`, `/en/rout/…` | Hub and ten in-depth pages, every claim sourced |
+| Press | `/en/press` | Logo downloads, colours, typefaces, facts, usage rules |
+| Contact | `/en/contact` | Contact form, Matrix, PGP |
+| Legal | `/en/legal`, `/en/privacy` | Imprint and privacy policy |
 
-## 3. Comprehensive Route & Module Breakdown
+Machine-readable entry points: [`/sitemap.xml`](https://delplanche.cloud/sitemap.xml),
+[`/llms.txt`](https://delplanche.cloud/llms.txt), `/robots.txt`, `/.well-known/security.txt` and
+JSON-LD structured data on every page.
 
-The application divides its core capabilities across distinct structural routes, fully integrated with live navigation links:
+<table>
+  <tr>
+    <td width="50%"><img src="docs/readme/rout.png" alt="The ROUT knowledge centre"></td>
+    <td width="50%"><img src="docs/readme/press.png" alt="The press and brand kit page"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>ROUT knowledge centre</sub></td>
+    <td align="center"><sub>Press &amp; brand kit</sub></td>
+  </tr>
+</table>
 
-### 3.1 Executive Homepage ([/](https://delplanche.cloud))
-* **Hero Header:** Displays live telemetry status (`● SWISS DC ACTIVE (GENEVA)`) alongside primary calls-to-action directing users to curated stacks or onboarding workflows.
-* **Interactive Dataflow Schema:** Visually maps out the end-to-end cryptographic and physical transport path:
-  `[Client Browser] -> (TLS 1.3 Encryption) -> [Delplanche Edge] -> [Infomaniak DC (Genève)]`.
-* **Curated Stacks Grid:** A 3-column architectural showcase breaking down managed webhosting, bare-metal VPS, and enterprise privacy suites.
+## How it works
 
-### 3.2 Technical Specifications & Deep-Dive ([/stack](https://delplanche.cloud/stack))
-* **Comparative Matrix:** An analytical breakdown contrasting US Hyperscalers (AWS, Azure, GCP) against the sovereign European/Swiss stack across multiple operational vectors:
-  * *Jurisdiction & Law:* US Cloud Act vulnerability vs. Swiss FADP & EU-GDPR absolute immunity.
-  * *Datacenter Power:* Mixed/fossil offsets vs. 100% renewable Swiss hydropower.
-  * *Cooling & Thermal Efficiency:* Mechanical AC systems vs. 100% natural outside-air cooling achieving a PUE index < 1.1.
-  * *Egress Economics:* Punitive, unpredictable bandwidth billing vs. fixed, transparent pricing tiers.
-  * *Corporate Structure:* Traded US mega-corporations vs. an independent European family enterprise.
+```text
+ Browser ──TLS 1.3──▶ Server-rendered pages (TanStack Start, React 19)
+                          │
+                          ├─ /$lang/...            pages, copy from src/i18n
+                          ├─ /sitemap.xml          built from the page registry
+                          └─ /api/public/contact   validation, spam and rate checks
+                                   │
+                                   ├──▶ Brevo HTTP API   desk mail + confirmation to the sender
+                                   └──▶ kChat webhook    notice in the team channel
+```
 
-### 3.3 Client Protocol & Turn-Key Onboarding ([/onboarding](https://delplanche.cloud/onboarding))
-* Serves as an intake portal for enterprise infrastructure deployment requests.
-* Collects organization identifiers, domain names, stack preferences, and existing account statuses to streamline automated queue validation and managed setup within 24 hours.
+- **Framework:** [TanStack Start](https://tanstack.com/start) v1 on React 19 and Vite, TypeScript in strict mode.
+- **Styling:** Tailwind CSS v4 with design tokens in `src/styles.css`; self-hosted fonts.
+- **Mail:** the Brevo HTTP API, never SMTP, so it runs on serverless runtimes without TCP sockets.
+- **State:** none. No database, no sessions, no analytics.
+- **Logo and icons:** drawn as geometry by `scripts/generate-brand.py`, which writes the inline
+  logo, every icon and the press kit from one source.
 
-### 3.4 Security & Compliance Framework ([/security](https://delplanche.cloud/security))
-* **Legal Documentation:** Explores the Swiss Federal Act on Data Protection (FADP / DSG) advantages over foreign jurisdictions.
-* **ISO Certifications:** Validates standards including ISO 27001 (Information Security), ISO 14001 (Environmental Management), and ISO 50001 (Energy Efficiency).
-* **Cryptography & Transport:** Enforces mandatory TLS 1.3 encryption, DNSSEC validation, and HSTS preloading.
+## Project structure
 
-### 3.5 Sovereign Direct Contact Hub ([/contact](https://delplanche.cloud/contact))
-* **Encrypted Mail Vector:** `cloud@delplanche.cloud`
-* **Decentralized Matrix Protocol:** `@jona:delplanche.cloud`
-* **Verified PGP Fingerprint Box:** Includes an integrated copy feature for secure, direct communication channels.
+```text
+src/
+  routes/          file-based routes: /$lang pages, sitemap, /api/public endpoints
+  components/
+    pages/         one component per page
+    site/          header, footer, logo and shared building blocks
+  i18n/            all copy (en, nl, fr), page registry and translated addresses
+  lib/             server-only helpers (*.server.ts) and server functions
+  services/        mail and chat delivery
+  styles.css       design tokens and base styles
+emails/            standalone HTML e-mail templates
+public/            fonts, icons, share images (og/), brand kit (brand/)
+scripts/           brand and share-image generators, pre-deploy checks, SEO validation
+tests/             unit tests (vitest) and end-to-end tests (e2e/, Playwright)
+```
 
-### 3.6 Transparency, Privacy & Legal Impressum ([/privacy](https://delplanche.cloud/privacy) & [/legal](https://delplanche.cloud/legal))
-* **Zero-Tracking Policy:** Guarantees zero external marketing cookies, trackers, or telemetry pixels.
-* **Affiliate Stewardship Disclosures:** Transparently outlines authorized routing links (`/go/*`) that support infrastructure maintenance without altering end-user pricing.
+## Getting started
 
----
-
-## 4. Curated Sovereign Infrastructure Stacks & Authorized Routing Links
-
-| Stack Module | Core Specifications | Authorized Routing Link |
-| :--- | :--- | :--- |
-| **01. Managed Webhosting & Mail** | 100 GB NVMe Storage, 20 Professional Mailboxes, Unlimited Bandwidth, Free SSL / Let's Encrypt | [Access Hosting Route ↗](https://delplanche.cloud/go/hosting) |
-| **02. Cloud VPS & Bare-Metal** | Dedicated Compute Cores, Scalable RAM & NVMe Arrays, Custom Linux / Docker Support | [Access VPS Route ↗](https://delplanche.cloud/go/vps) |
-| **03. kSuite & Privacy Storage** | MS365 & Google Workspace alternative, end-to-end encrypted kDrive, kMail, and Swiss Transfer | [Access kSuite Route ↗](https://delplanche.cloud/go/ksuite) |
-
----
-
-## 5. Local Development & Setup
-
-To clone, configure, and execute this repository locally on your development workstation:
+Requires [Bun](https://bun.sh) 1.1 or newer.
 
 ```bash
-# 1. Clone the repository from GitHub
-git clone <repository-url>
+git clone https://github.com/Delplanche/cloud.git
+cd cloud
+bun install
+cp .env.example .env   # fill in the values, see below
+bun run dev
+```
 
-# 2. Navigate into the project root directory
-cd <repository-name>
+### Configuration
 
-# 3. Install all required project dependencies via npm
-npm install
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `BREVO_API_KEY` | yes | Brevo API key used to send mail |
+| `MAIL_FROM` | yes | Sender address, verified in Brevo |
+| `MAIL_TO` | yes | Inbox that receives contact requests |
+| `MAIL_FROM_NAME` | no | Sender name shown in the inbox |
+| `KCHAT_WEBHOOK_URL` | no | Incoming webhook of the kChat channel |
+| `MAIL_SELFTEST_TOKEN` | no | Protects `/api/public/mail-selftest` |
+| `MAIL_DEV_MOCK` | no | Any value: log mails instead of sending them |
 
-# 4. Initialize the local Vite development server
-npm run dev
+Without the required values the site runs, but the forms deliver nothing. `/api/public/health`
+reports which parts are configured, without revealing any value.
 
-6. Deployment & CI/CD Pipeline Architecture
- * Continuous Integration: Every code push directed to the main branch initializes an automated compilation cycle via GitHub.
- * Production Delivery: Vercel automatically compiles the application artifacts and distributes them across its global edge node network, ensuring zero-downtime updates for delplanche.cloud.
-Engineered for absolute digital autonomy. Hosted under strict European and Swiss jurisdiction.
+### Commands
 
+| Command | What it does |
+| --- | --- |
+| `bun run dev` | Local development server |
+| `bun run build` | Production build |
+| `bun run test` | Unit tests |
+| `bun run test:e2e` | End-to-end, accessibility and visual tests (Playwright) |
+| `bun run test:seo` | Checks canonicals, `hreflang` and the sitemap for every page |
+| `bun run lhci` | Lighthouse performance budgets |
+| `bun run lint` | ESLint and Prettier |
+| `bun run verify` | Pre-deploy guard: imports, assets and types |
+| `python3 scripts/generate-brand.py` | Regenerates the logo, icons and press kit |
+| `python3 scripts/generate-og.py` | Regenerates the share images |
+
+## Deployment
+
+Every push runs the tests, the build, the end-to-end suite and the Lighthouse budgets in GitHub
+Actions. Production is deployed on Vercel (`vercel.json` holds the build command and the security
+headers, including the Content-Security-Policy); the `Dockerfile` builds a container image for
+self-hosting.
+
+## Security
+
+Please report vulnerabilities privately, as described in
+[`security.txt`](https://delplanche.cloud/.well-known/security.txt). Do not open a public issue.
+
+## Licence
+
+The source code is licensed under the [GNU Affero General Public License v3.0 or later](LICENSE).
+The delplanche.cloud name, logo and editorial texts are not: see [NOTICE](NOTICE) and the
+[brand guidelines](https://delplanche.cloud/en/press).
+
+---
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/brand/delplanche-cloud-monogram-light.svg">
+    <img src="public/brand/delplanche-cloud-monogram-dark.svg" alt="" width="36">
+  </picture>
+  <br>
+  <sub>Built in Brussels by Jona Zeno Delplanche. Hosted under Swiss and European jurisdiction.</sub>
+</p>
