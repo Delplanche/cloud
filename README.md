@@ -39,18 +39,18 @@ nothing is stored.
 75 pages, each in English, Dutch and French with its own translated address, share image and
 `hreflang` links.
 
-| Section | English address | Content |
-| --- | --- | --- |
-| Home | `/en` | Positioning, data flow, curated stacks |
-| Stack | `/en/stack` | Sovereign stack against US hyperscalers |
-| Security | `/en/security` | Swiss FADP, ISO certifications, transport security |
-| Onboarding | `/en/onboarding` | Infrastructure request form |
-| FAQ | `/en/faq` | Questions and answers |
-| Gateway | `/en/gateway`, `/en/cloud/…` | Products with disclosed affiliate links (`/go/…`) |
-| ROUT | `/en/rout`, `/en/rout/…` | Hub and ten in-depth pages, every claim sourced |
-| Press | `/en/press` | Logo downloads, colours, typefaces, facts, usage rules |
-| Contact | `/en/contact` | Contact form, Matrix, PGP |
-| Legal | `/en/legal`, `/en/privacy` | Imprint and privacy policy |
+| Section    | English address              | Content                                                |
+| ---------- | ---------------------------- | ------------------------------------------------------ |
+| Home       | `/en`                        | Positioning, data flow, curated stacks                 |
+| Stack      | `/en/stack`                  | Sovereign stack against US hyperscalers                |
+| Security   | `/en/security`               | Swiss FADP, ISO certifications, transport security     |
+| Onboarding | `/en/onboarding`             | Infrastructure request form                            |
+| FAQ        | `/en/faq`                    | Questions and answers                                  |
+| Gateway    | `/en/gateway`, `/en/cloud/…` | Products with disclosed affiliate links (`/go/…`)      |
+| ROUT       | `/en/rout`, `/en/rout/…`     | Hub and ten in-depth pages, every claim sourced        |
+| Press      | `/en/press`                  | Logo downloads, colours, typefaces, facts, usage rules |
+| Contact    | `/en/contact`                | Contact form, Matrix, PGP                              |
+| Legal      | `/en/legal`, `/en/privacy`   | Imprint and privacy policy                             |
 
 Machine-readable entry points: [`/sitemap.xml`](https://delplanche.cloud/sitemap.xml),
 [`/llms.txt`](https://delplanche.cloud/llms.txt), `/robots.txt`, `/.well-known/security.txt` and
@@ -119,33 +119,33 @@ bun run dev
 
 ### Configuration
 
-| Variable | Required | Purpose |
-| --- | --- | --- |
-| `BREVO_API_KEY` | yes | Brevo API key used to send mail |
-| `MAIL_FROM` | yes | Sender address, verified in Brevo |
-| `MAIL_TO` | yes | Inbox that receives contact requests |
-| `MAIL_FROM_NAME` | no | Sender name shown in the inbox |
-| `KCHAT_WEBHOOK_URL` | no | Incoming webhook of the kChat channel |
-| `MAIL_SELFTEST_TOKEN` | no | Protects `/api/public/mail-selftest` |
-| `MAIL_DEV_MOCK` | no | Any value: log mails instead of sending them |
+| Variable              | Required | Purpose                                      |
+| --------------------- | -------- | -------------------------------------------- |
+| `BREVO_API_KEY`       | yes      | Brevo API key used to send mail              |
+| `MAIL_FROM`           | yes      | Sender address, verified in Brevo            |
+| `MAIL_TO`             | yes      | Inbox that receives contact requests         |
+| `MAIL_FROM_NAME`      | no       | Sender name shown in the inbox               |
+| `KCHAT_WEBHOOK_URL`   | no       | Incoming webhook of the kChat channel        |
+| `MAIL_SELFTEST_TOKEN` | no       | Protects `/api/public/mail-selftest`         |
+| `MAIL_DEV_MOCK`       | no       | Any value: log mails instead of sending them |
 
 Without the required values the site runs, but the forms deliver nothing. `/api/public/health`
 reports which parts are configured, without revealing any value.
 
 ### Commands
 
-| Command | What it does |
-| --- | --- |
-| `bun run dev` | Local development server |
-| `bun run build` | Production build |
-| `bun run test` | Unit tests |
-| `bun run test:e2e` | End-to-end, accessibility and visual tests (Playwright) |
-| `bun run test:seo` | Checks canonicals, `hreflang` and the sitemap for every page |
-| `bun run lhci` | Lighthouse performance budgets |
-| `bun run lint` | ESLint and Prettier |
-| `bun run verify` | Pre-deploy guard: imports, assets and types |
-| `python3 scripts/generate-brand.py` | Regenerates the logo, icons and press kit |
-| `python3 scripts/generate-og.py` | Regenerates the share images |
+| Command                             | What it does                                                 |
+| ----------------------------------- | ------------------------------------------------------------ |
+| `bun run dev`                       | Local development server                                     |
+| `bun run build`                     | Production build                                             |
+| `bun run test`                      | Unit tests                                                   |
+| `bun run test:e2e`                  | End-to-end, accessibility and visual tests (Playwright)      |
+| `bun run test:seo`                  | Checks canonicals, `hreflang` and the sitemap for every page |
+| `bun run lhci`                      | Lighthouse performance budgets                               |
+| `bun run lint`                      | ESLint and Prettier                                          |
+| `bun run verify`                    | Pre-deploy guard: imports, assets and types                  |
+| `python3 scripts/generate-brand.py` | Regenerates the logo, icons and press kit                    |
+| `python3 scripts/generate-og.py`    | Regenerates the share images                                 |
 
 ## Deployment
 
